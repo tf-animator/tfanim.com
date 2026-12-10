@@ -32,8 +32,8 @@ a { color: skyblue }
     linear-gradient(0deg, #222);
 }
 .nav-footer-center { margin-top: 0; margin-bottom: 0; }
-.nav-footer-left   { display: none; !important } /* Big ugly space on mobile if not removed. */
-.nav-footer-right  { display: none; !important } /* Big ugly space on mobile if not removed. */
+.nav-footer-left   { display: none; } /* Big ugly space on mobile if not removed. */
+.nav-footer-right  { display: none; } /* Big ugly space on mobile if not removed. */
 
 .dropdown-menu { border: 1px solid #555; background: #333; }
 .dropdown-item { background: #333; border-radius: 3px; }

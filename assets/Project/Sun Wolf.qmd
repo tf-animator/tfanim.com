@@ -98,4 +98,4 @@ How do you balance the pixel filter, resolution, sample count, and denoising to 
 
 ## Conclusion
 Overall I'm happy with it. It's good enough for a first portfolio piece and I was able to finish in a reasonable amount of time. It was also an excuse to learn about fundamentals I was missing (lighting and compositing).\
-On to the next project!
+On to the next!
