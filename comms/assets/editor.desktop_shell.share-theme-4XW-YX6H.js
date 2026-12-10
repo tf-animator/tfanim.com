@@ -1,0 +1,1 @@
+var e={"\\differentialD":`\\mathrm{d}`,"\\capitalDifferentialD":`\\mathrm{D}`,"\\exponentialE":`\\mathrm{e}`,"\\imaginaryI":`\\mathrm{i}`,"\\imaginaryJ":`\\mathrm{j}`,"\\questeq":`\\stackrel{?}{=}`,"\\Colon":`\\dblcolon`};export{e as t};

@@ -1,0 +1,101 @@
+---
+title: Sun Wolf <a href="TODO.blend">{{< iconify simple-icons:blender >}}</a>
+categories: Project Files
+image: '/site_assets/images/testrender.avif'
+mtime: 2026-12-09
+---
+
+My first serious piece ever!
+
+![](/site_assets/images/testrender.avif){.lightbox}
+
+## Technical breakdown
+### Fur Color
+Inspiration for this piece came from experimenting with coloring fur by different attributes to help me groom (see [Groomviz](/assets/Node/Shader/Groomviz.qmd)). I mapped a rainbow gradient to the hair and it looked so cool, like rays of light. ![](/site_assets/images/rainbow_example.webp)
+
+I want to make a realistic wolf, but haven't finished texturing and I was itching to make an artpiece already! So I figured I could make something stylized using these colors.
+
+### Fur Styling
+TODO
+
+<!--The wrist and lower leg fur need work, and I will fix it as I keep working on this wolf character. But the current state was _good enough_ to get this first piece out the door, and that's all that matters.-->
+
+### Wind
+::: {layout=[1.5,1]}
+The wind effect is done using my [Hair Puff](/assets/Node/Geo/Hair Puff.qmd) nodegroup, using a scrolling wave texture as the mask. I made a 2nd UVmap specifically for the wave texture, so that I could rotate the UVs to control the direction of the ripples to make them radiate out from the vortex in the center.\
+![](/site_assets/images/sunwolf_wind_nodes.webp){.lightbox group=wind}
+
+![](/site_assets/images/sunwolf_wind.webp){.lightbox group=wind}
+:::
+
+### Heat Distortion
+::: {layout=[2.5,1]}
+This is a compositor Displace node with an upwards-scrolling noise texture. I masked the effect to only the hair tips, using an AOV to bring the hair "intercept" value into the compositor.
+![](/site_assets/images/displacement_flame_nodes.webp){.lightbox}
+
+![](/site_assets/images/sunwolf_heatdistortion.webp){.lightbox group=flame}
+:::
+
+::: {layout=[5,1]}
+I had an issue with the Displace node, where the outline of the original location of the fur was still visible. Reducing the pixel filter size to 0 fixes it, but that makes the render too crunchy. Instead, I used the Dilate node to increase the mask slightly and that worked ok.
+
+![](/site_assets/images/displace_outline_problem.webp){.lightbox group=flame}
+:::
+
+### Lighting
+The frontal light is just the the builtin `sunrise.exr` HDRI. I didn't even rotate it.
+
+The fur is backlit by a single strong white point light. The light has some radius to avoid harsh shadows.\
+I wanted nice rimlit/backlit fur, but I also wanted to turn shadows off on the fur b/c it doubles my rendertime :(\
+So I explored a few ways to light non-selfshadowing fur:
+
+* First I compared SSS vs. the Translucent BSDF. Translucency had a harsh shadow terminator. SSS has a nicer smooth terminator, easily adjustable with the SSS Scale input. I was expecting SSS to be expensive but surprisingly rendertime was not so different. SSS wins! ![](/site_assets/images/sss_vs_translucent_falloff.webp){.lightbox group=sss}
+* Then I compared SSS vs. a Diffuse BSDF + replacing the hair normals with the mesh surface normals. This is a popular trick for stylized fur. Basically it applies the rimlight of the body mesh directly onto the hair. The problem is that often hairs stick out beyond the silhouette of the mesh and should technically be catching the light, but with that approach they won't. SSS wins again! ![](/site_assets/images/sss_vs_diffuse_custom_normals.webp){.lightbox group=sss}
+
+In the end, I mixed the SSS and diffuse + custom normals shaders together. The SSS contributes the backlight but looks too flat in the frontal light by itself.
+![](/site_assets/images/sss_diffuse_mix.webp){.lightbox group=sss}
+
+### Eyes
+The eyes are a textured ball with a transparent cornea around it. Cool trick: make a simple hand-painted texture, extract the X/Y/Z channel (whichever looks coolest), then use that as the bumpmap. Free detail!\
+(Left: Base texture. Middle: Z channel. Right: Final result.)\
+![](/site_assets/images/sunwolf_eye_basecolor.webp){width=30% .lightbox group=eye}
+![](/site_assets/images/sunwolf_eye_zcolor.webp){width=30% .lightbox group=eye}
+![](/site_assets/images/sunwolf_eye_finalcolor.webp){width=30% .lightbox group=eye}
+![](/site_assets/images/sunwolf_iris_shader.webp){width=50%}\
+
+The eyes are lit by only a single point light, using light linking. This way I had full control over those two little white dots on the eyes — they're the two most important pixels in the image! The shape of the cornea mesh is important.\
+A little problem I ran into: I had to increase raytracing resolution to 1:1 otherwise the eyes became foggy.
+
+### Nose
+See my dog nose shader here: [Dog Nose](/assets/Node/Shader/Dog Nose.qmd).
+
+### Background Particles
+The particles were made using the Insydium NeXus add-on, inspired by this tutorial:
+{{< video https://youtu.be/SLUkMBqGfZg?si=36CshsRiYEJSNdRU >}}
+
+I hate to use paid add-ons because it makes it harder to share, but this addon is just so tasty. I am very conflicted. Anyway, the setup is simple, just an nxEmitter circle emitting outwards, with nxTurbulence and nxRotate modifiers. The particles have the simplest possible emission material.
+
+How did I make the simulation loop seamlessly? I used a similar trick to how Path of Exile 2 loops flowing materials. Basically I crossfade the vortex to itself a few frames in the past, except the crossfade is masked with noise. Same idea for the heat distortion and wind ripples by the way.
+{{< video https://youtu.be/TrHHTQqmAaM?si=qPRYnH-G43lOpPPc&t=54 >}}
+
+### Posing
+The rig is a simple Rigify rig. I spent as little time on it as possible because I'm making a custom rig soon anyway. <span style="color:#777">The hind paws are definitely not supposed to bend like that... but I was too lazy to weightpaint.</span>
+
+Even with Blender 5.2's improved Hair Dynamics modifier, I still ended up with some intersecting fur. I discovered that puffing the fur where the mesh has strong concave curvature is a fast and effective band-aid. Again see my [Hair Puff](/assets/Node/Geo/Hair Puff.qmd) nodegroup.
+
+### Compositing
+
+Of course I threw an absolute truckload of bloom on there because everyone knows more bloom more better. The Glare node definitely carries this piece.\
+TODO node implementation and before/after img
+
+TODO color grading
+
+### Rendering and Optimization
+Rendered with EEVEE. This is necessary because I'm on a laptop, and hitting render and immediately seeing how the final thing looks is very important to my speed and morale. I was able to get my rendertime under 2s/frame on my M1 MacBook Pro.
+
+How do you balance the pixel filter, resolution, sample count, and denoising to get the best quality renders in least time? I don't know. I did a bunch of random tests and found simply rendering at higher resolution got the best quality fastest. I wish I knew some books to read about rendering optmization.
+![](/site_assets/images/sunwolf_supersampling_test.webp){.lightbox}
+
+## Conclusion
+Overall I'm happy with it. It's good enough for a first portfolio piece and I was able to finish in a reasonable amount of time. It was also an excuse to learn about fundamentals I was missing (lighting and compositing).\
+On to the next project!

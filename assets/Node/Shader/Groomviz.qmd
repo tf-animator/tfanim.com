@@ -1,0 +1,72 @@
+---
+title: Groomviz <a href="/assets/Node/Shader/Groomviz.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
+categories: Shader nodes
+image: '/assets/Node/Shader/Groomviz_thumbnails/Nodetree/groomviz.webp'
+v: v2
+mtime: 2026-12-08
+Blender Ver.: 5.3+
+Changes: '• Add plain Color Output<br>• Add Tangent mode Tippiness input'
+listing:
+  id: vs
+  type: table
+  sort-ui: false
+  filter-ui: false
+  fields: [v, title, Blender Ver., Changes, mtime]
+  contents:
+    - Groomviz_versions/*.qmd
+    - ./Groomviz.qmd
+  field-display-names:
+    v: ' '
+    title: 'Links'
+    mtime: 'Modified'
+---
+
+This colors hairs based on useful attributes, intended for use while working on a groom.
+
+## Modes
+### Hairtips
+[![](/site_assets/images/hairtip_nodegroup.webp)]{.aside .nomobile}
+Gives a good sense of hair density, volume, and direction while being easy on the eyes.
+![](/site_assets/images/hairtip_example.webp)
+
+### Tangent
+[![](/site_assets/images/tangent_nodegroup.webp)]{.aside .nomobile}
+Colors hair depending on the direction it's pointing. I have this active most of the time, it's my favorite!\
+Great way to spot abrupt changes in hair direction which usually look bad.
+![0.00 Tippiness](/site_assets/images/tangent_example.webp)
+
+### Hairlength (animated)
+[![](/site_assets/images/anim_hairlength_nodegroup.webp)]{.aside .nomobile}
+Great way to spot any abrupt changes in hair length which usually look bad.
+![](/site_assets/images/anim_hairlength_example.webp)
+
+### Rainbow
+[![](/site_assets/images/rainbow_nodegroup.webp)]{.aside .nomobile}
+Another way to visualize hair length. Not as useful but looks cool. 
+![](/site_assets/images/rainbow_example.webp)
+
+### Color Attribute
+[![](/site_assets/images/color_attrib_nodegroup.webp)]{.aside .nomobile}
+Color based on the attribute "Color" which you must define with a Store Named Attribute node in geonodes.\
+Below is an example of coloring clumps by their guide.
+![](/site_assets/images/color_attrib_example.webp)
+![](/site_assets/images/color_attrib_example_nodes.webp)
+
+### Passthrough
+Simply outputs the material given in the Passthrough input. This is so you can easily switch to your own hair material without the hassle of unplugging/replugging any connector noodles.
+
+## Implementation
+Click the image and scroll to see more.
+![Hairtips shader](/site_assets/images/hairtip_nodes.webp){.lightbox group='the_nodes'}
+<div style="display:none">
+![Animated Hairlength shader](/site_assets/images/animated_hairlength_nodes.webp){.lightbox group='the_nodes'}
+![Tangent shader](/site_assets/images/tangent_nodes.webp){.lightbox group='the_nodes'}
+![Rainbow Shader. Note: You may want to jump inside the nodegroup here to adjust the gradient of the rainbow using the greyscale color ramp.](/site_assets/images/rainbow_nodes.webp){.lightbox group='the_nodes'}
+![Color Attribute and Passthrough Shaders](/site_assets/images/color_attrib_and_passthrough_nodes.webp){.lightbox group='the_nodes'}
+</div>
+
+:::{.nomobile}
+### Other versions
+:::{#vs}
+:::
+:::

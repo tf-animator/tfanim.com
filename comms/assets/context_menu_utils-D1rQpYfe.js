@@ -1,0 +1,1 @@
+export{Jt as notePathMenuItem}from"./status-bar.desktop-1zPhgtAZ.js";

@@ -1,0 +1,1 @@
+var e=class{sections=[];add(...e){this.sections.push(...e)}};function t(t){let n=new e,r=t??void 0;for(;r;)r.getContextualShortcutHints?.(n),r=r.parent;return n.sections}export{t};

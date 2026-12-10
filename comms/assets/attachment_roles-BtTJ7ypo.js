@@ -1,0 +1,1 @@
+export{It as ATTACHMENT_ROLES,Lt as IMAGE_ATTACHMENT_ROLES,Rt as attachmentIcon,zt as attachmentRoleTraits,Bt as isDeduplicatedAttachmentRole,Vt as isDerivedAttachmentRole,Ht as isEmbeddedAttachmentRole,Ut as isFullWidthAttachment,Wt as isImageAttachmentRole}from"./note.desktop_shell.print-fLhVi2b1.js";

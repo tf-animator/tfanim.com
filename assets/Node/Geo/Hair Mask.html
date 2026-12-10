@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content=".blend (hair), .blend (mesh)">
 
-<title>Hair Mask – tfAnimator</title>
+<title>Hair Mask  – tfAnimator</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../../styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -94,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../../index.html"> 
-<span class="menu-text">Art</span></a>
+<span class="menu-text"><iconify-icon role="img" inline="" icon="pinhead:eaved-gabled-building-with-chimney-and-door" aria-label="Icon eaved-gabled-building-with-chimney-and-door from pinhead Iconify.design set." title="Home"></iconify-icon></span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -107,11 +106,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../../../extensions/listing.html">
- <span class="dropdown-text">Blender Extensions</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../kb/index.html">
- <span class="dropdown-text">Knowledgebase</span></a>
+ <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="https://tfanim.goatcounter.com">
@@ -159,35 +154,26 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Hair Mask</h1>
+<h1 class="title">Hair Mask <a href="../../../assets/Node/Geo/Hair Mask.blend"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title=".blend"></iconify-icon></a></h1>
   <div class="quarto-categories">
     <div class="quarto-category">Geo nodes</div>
   </div>
   </div>
 
-<div>
-  <div class="description">
-    <a href="../../../assets/Node/Geo/Hair Mask (Hair).blend">.blend (hair)</a>, <a href="../../../assets/Node/Geo/Hair Mask (Mesh).blend">.blend (mesh)</a>
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
 
     
   
-    <div>
-    <div class="quarto-title-meta-heading">Modified</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 16, 2026</p>
-    </div>
-  </div>
     
   </div>
   
@@ -196,15 +182,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This improves performance by deleting hairs based on distance to some “mask” empties. This allows you to groom small regions of fur with high density or heavy modifiers in real time, so you can immediately see how your grooming will affect the final look.</p>
-<section id="delete-hairs-by-distance" class="level3">
-<h3 class="anchored" data-anchor-id="delete-hairs-by-distance">Delete hairs by distance</h3>
-<p>Deletes hairs if their root is outside the mask.</p>
+<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside"><img src="../../../assets/Node/Geo/Hair Mask_thumbnails/Nodetree/hair-mask.webp" class="img-fluid"></span></div></div>
+<p>This improves performance by deleting hairs based on distance to some “mask” empties. This allows you to groom small regions of fur with high density or heavy modifiers in real time, so you can immediately see how it will affect the final look.</p>
+<section id="inputs" class="level2">
+<h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
+<ul>
+<li>Masks Collection: A collection of sphere empties. Hair will be deleted within a radius of 1m of each empty. Scale an empty to adjust its radius.</li>
+<li>Invert: Invert the masks, so instead only hair inside the radius of the empties is kept.</li>
+</ul>
 </section>
-<section id="delete-hairs-by-distance-to-surface-mesh" class="level3">
-<h3 class="anchored" data-anchor-id="delete-hairs-by-distance-to-surface-mesh">Delete hairs by distance to surface mesh</h3>
-<p>Deletes hairs if their root is stuck to a face of the surface mesh outside the mask. the This is a slightly less accurate, but probably faster approach since there are usually fewer vertices in the hairs’ surface mesh than in the hairs themselves.</p>
-<p>There are two versions of this nodegroup: one which is applied to the</p>
+<section id="improvements-for-a-future-version" class="level2">
+<h2 class="anchored" data-anchor-id="improvements-for-a-future-version">Improvements for a future version:</h2>
+<ul>
+<li>Option for box or spherical masks</li>
+<li>Camera culling (instead of checking whether hairs fall inside the frustum, maybe would be faster to make a vgroup based on what parts of the <em>surface mesh</em> are inside the frustum. And then Sample UV Surface that vgroup.)</li>
+</ul>
 
 
 </section>

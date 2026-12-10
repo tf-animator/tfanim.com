@@ -1,0 +1,1 @@
+export{b as runBackendScript}from"./startup.desktop-D-luOlhR.js";

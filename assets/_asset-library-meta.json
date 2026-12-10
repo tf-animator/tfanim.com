@@ -2,7 +2,7 @@
   "api_versions": {
     "v1": {
       "url": "_v1/asset-index.json",
-      "hash": "SHA256:ca57e4fc99c9e6c554ca9441fe6fc8a065a98b8d1679853bef9cf73b5d82969f"
+      "hash": "SHA256:eab72ff9aa8971586d1041ca0324b5cb393d80940c2648d226344711758f2d62"
     }
   },
   "name": "tfAnimator",

@@ -1,0 +1,1 @@
+export{Ms as decodePngMetadata,Ua as encodePngMetadata}from"./chunk-K2UTITRG-BfOcek3H.js";import"./chunk-SRAX5OIU-BXxJ5p9H.js";

@@ -1,0 +1,1 @@
+export{n as downloadFileNote,i as openNoteExternally}from"./startup.desktop_shell.setup.print-BkpNrJ1U.js";

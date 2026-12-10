@@ -1,14 +1,14 @@
 [
   {
-    "listing": "/assets/listing.html",
+    "listing": "/assets/Model/Wolf Basemesh.html",
     "items": [
-      "/assets/Project/Color Wolf.html",
-      "/assets/Model/Wolf.html",
-      "/assets/Node/Compositor/Dither Static.html",
-      "/assets/Node/Geo/Topo Marks.html",
-      "/assets/Node/Geo/Hair Mask.html",
-      "/assets/Node/Geo/Hair Puff.html",
-      "/assets/Node/Shader/Hair Attrs.html"
+      "/assets/Model/Wolf Basemesh.html"
+    ]
+  },
+  {
+    "listing": "/assets/Character/Red Wolf.html",
+    "items": [
+      "/assets/Character/Red Wolf.html"
     ]
   },
   {
@@ -18,6 +18,36 @@
       "/extensions/pcloudstream.html",
       "/extensions/sticky_gp.html",
       "/extensions/one_hand.html"
+    ]
+  },
+  {
+    "listing": "/assets/listing.html",
+    "items": [
+      "/assets/Project/Sun Wolf.html",
+      "/assets/Node/Shader/Groomviz.html",
+      "/assets/Node/Compositor/Glare Export.html",
+      "/assets/Node/Shader/Hair Strand UV.html",
+      "/assets/Node/Shader/Dog Nose.html",
+      "/assets/Character/Red Wolf.html",
+      "/assets/Model/Wolf Basemesh.html",
+      "/assets/Node/Geo/Hair Puff.html",
+      "/assets/Node/Geo/Topo Marks.html",
+      "/assets/Node/Geo/Hair Flatten.html",
+      "/assets/Node/Geo/Hair Mask.html"
+    ]
+  },
+  {
+    "listing": "/assets/Node/Shader/Groomviz_versions/Groomviz_v1.html",
+    "items": [
+      "/assets/Node/Shader/Groomviz.html",
+      "/assets/Node/Shader/Groomviz_versions/Groomviz_v1.html"
+    ]
+  },
+  {
+    "listing": "/assets/Node/Shader/Groomviz.html",
+    "items": [
+      "/assets/Node/Shader/Groomviz.html",
+      "/assets/Node/Shader/Groomviz_versions/Groomviz_v1.html"
     ]
   }
 ]

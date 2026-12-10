@@ -1,22 +1,84 @@
 {
-  "asset_count": 5,
-  "file_count": 5,
+  "asset_count": 15,
+  "file_count": 10,
   "assets": [
     {
-      "name": "Color Hairlength",
-      "id_type": "NODETREE",
+      "name": "CH-Red Wolf",
+      "id_type": "COLLECTION",
       "files": [
-        "Node/Geo/Color Hairlength.blend"
+        "Character/CH-Red Wolf.blend"
       ],
       "bl_versions": {
         "min": "5.2"
       },
       "thumbnail": {
-        "url": "Node/Geo/Color%20Hairlength_thumbnails/Nodetree/color-hairlength.webp",
-        "hash": "SHA256:459ae39f58656820cbb4aa6835e25fc80ed1987a8d9cdaebc185110b082fb533"
+        "url": "Character/CH-Red%20Wolf_thumbnails/Collection/ch-red-wolf.webp",
+        "hash": "SHA256:9e3a26941002579f2f1d3bc6f0cbee633195e2c1f2f69903bf6ff9557ee28bce"
       },
       "meta": {
-        "catalog_id": "262059f7-b82c-473a-b8af-caab6a23ab41",
+        "catalog_id": "e31a3eeb-8da9-4a56-aee7-e1381f35f68b"
+      }
+    },
+    {
+      "name": "Groomviz",
+      "id_type": "NODETREE",
+      "files": [
+        "Character/CH-Red Wolf.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Character/CH-Red%20Wolf_thumbnails/Nodetree/groomviz.webp",
+        "hash": "SHA256:345a60fbb50dcc3f3f6e074dc528ea80b8c530bc77bc526ffc3790a0d8dbdc57"
+      },
+      "meta": {
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hair Flatten",
+      "id_type": "NODETREE",
+      "files": [
+        "Character/CH-Red Wolf.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Character/CH-Red%20Wolf_thumbnails/Nodetree/hair-flatten.webp",
+        "hash": "SHA256:4faca3dc4edd989f8e51f02079c65da3742c32264082034c12869201d7effc5d"
+      },
+      "meta": {
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hair Mask",
+      "id_type": "NODETREE",
+      "files": [
+        "Character/CH-Red Wolf.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Character/CH-Red%20Wolf_thumbnails/Nodetree/hair-mask.webp",
+        "hash": "SHA256:8ba94989a9c66637016192b058191fc1be82d8d0621bfbffec8a07b0f943bbca"
+      },
+      "meta": {
         "properties": [
           {
             "name": "type",
@@ -32,20 +94,42 @@
       }
     },
     {
-      "name": "Color Hairtips",
+      "name": "Hair Puff",
       "id_type": "NODETREE",
       "files": [
-        "Node/Geo/Color Hairtips.blend"
+        "Character/CH-Red Wolf.blend"
       ],
       "bl_versions": {
         "min": "5.2"
       },
       "thumbnail": {
-        "url": "Node/Geo/Color%20Hairtips_thumbnails/Nodetree/color-hairtips.webp",
-        "hash": "SHA256:204bacc122c0fd0a0cfdc6437df246e1bf270689508ce4e439ab9a321c20aa52"
+        "url": "Character/CH-Red%20Wolf_thumbnails/Nodetree/hair-puff.webp",
+        "hash": "SHA256:b262e6d9cf9194e406ed73cf45d2b4d41083419c9904d23c8c6c1505974fc33e"
       },
       "meta": {
-        "catalog_id": "262059f7-b82c-473a-b8af-caab6a23ab41",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Topo Marks",
+      "id_type": "NODETREE",
+      "files": [
+        "Character/CH-Red Wolf.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Character/CH-Red%20Wolf_thumbnails/Nodetree/topo-marks.webp",
+        "hash": "SHA256:3b94e3fe46e2a4fa9eb9b1402b2edfeeafbf500225db5fa0d4402468671540dd"
+      },
+      "meta": {
         "preferred_import_method": "APPEND",
         "properties": [
           {
@@ -62,16 +146,88 @@
       }
     },
     {
-      "name": "Hair Mask (Hair)",
+      "name": "Glare Export",
       "id_type": "NODETREE",
       "files": [
-        "Node/Geo/Hair Mask (Hair).blend"
+        "Glare Export.blend"
       ],
       "bl_versions": {
         "min": "5.2"
       },
       "thumbnail": {
-        "url": "Node/Geo/Hair%20Mask%20%28Hair%29_thumbnails/Nodetree/hair-mask-hair.webp",
+        "url": "Glare%20Export_thumbnails/Nodetree/glare-export.webp",
+        "hash": "SHA256:76f8dbc27410382631fc576cdf482ea843c18ce246922b811b86803da97ebc03"
+      },
+      "meta": {
+        "catalog_id": "0810a137-e0d0-483c-9b54-ed30477f1008",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Glare Export",
+      "id_type": "NODETREE",
+      "files": [
+        "Node/Compositor/Glare Export.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Node/Compositor/Glare%20Export_thumbnails/Nodetree/glare-export.webp",
+        "hash": "SHA256:76f8dbc27410382631fc576cdf482ea843c18ce246922b811b86803da97ebc03"
+      },
+      "meta": {
+        "catalog_id": "f8689651-1c81-4922-ac70-763f321bbefe",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hair Flatten",
+      "id_type": "NODETREE",
+      "files": [
+        "Node/Geo/Hair Flatten.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Node/Geo/Hair%20Flatten_thumbnails/Nodetree/hair-flatten.webp",
+        "hash": "SHA256:4faca3dc4edd989f8e51f02079c65da3742c32264082034c12869201d7effc5d"
+      },
+      "meta": {
+        "catalog_id": "262059f7-b82c-473a-b8af-caab6a23ab41",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hair Mask",
+      "id_type": "NODETREE",
+      "files": [
+        "Node/Geo/Hair Mask.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Node/Geo/Hair%20Mask_thumbnails/Nodetree/hair-mask.webp",
         "hash": "SHA256:8ba94989a9c66637016192b058191fc1be82d8d0621bfbffec8a07b0f943bbca"
       },
       "meta": {
@@ -91,17 +247,17 @@
       }
     },
     {
-      "name": "Hair Mask (Mesh)",
+      "name": "Hair Puff",
       "id_type": "NODETREE",
       "files": [
-        "Node/Geo/Hair Mask (Mesh).blend"
+        "Node/Geo/Hair Puff.blend"
       ],
       "bl_versions": {
         "min": "5.2"
       },
       "thumbnail": {
-        "url": "Node/Geo/Hair%20Mask%20%28Mesh%29_thumbnails/Nodetree/hair-mask-mesh.webp",
-        "hash": "SHA256:34fe45a1f8af2335f9ac5627967a7be710dc2e400e201b56231bdc26117e9115"
+        "url": "Node/Geo/Hair%20Puff_thumbnails/Nodetree/hair-puff.webp",
+        "hash": "SHA256:b262e6d9cf9194e406ed73cf45d2b4d41083419c9904d23c8c6c1505974fc33e"
       },
       "meta": {
         "catalog_id": "262059f7-b82c-473a-b8af-caab6a23ab41",
@@ -110,27 +266,22 @@
             "name": "type",
             "type": "IDP_INT",
             "value": 3
-          },
-          {
-            "name": "geometry_node_asset_traits_flag",
-            "type": "IDP_INT",
-            "value": 64
           }
         ]
       }
     },
     {
-      "name": "Topo Markers",
+      "name": "Topo Marks",
       "id_type": "NODETREE",
       "files": [
-        "Node/Geo/Topo Markers.blend"
+        "Node/Geo/Topo Marks.blend"
       ],
       "bl_versions": {
         "min": "5.2"
       },
       "thumbnail": {
-        "url": "Node/Geo/Topo%20Markers_thumbnails/Nodetree/topo-markers.webp",
-        "hash": "SHA256:d3ae69f000e1fbc8fd9cf17b6fd5badd31df1d618c8e34dd69f498d12838e177"
+        "url": "Node/Geo/Topo%20Marks_thumbnails/Nodetree/topo-marks.webp",
+        "hash": "SHA256:3b94e3fe46e2a4fa9eb9b1402b2edfeeafbf500225db5fa0d4402468671540dd"
       },
       "meta": {
         "catalog_id": "262059f7-b82c-473a-b8af-caab6a23ab41",
@@ -148,43 +299,149 @@
           }
         ]
       }
+    },
+    {
+      "name": "Dog Nose",
+      "id_type": "NODETREE",
+      "files": [
+        "Node/Shader/Dog Nose.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Node/Shader/Dog%20Nose_thumbnails/Nodetree/dog-nose.webp",
+        "hash": "SHA256:a500e5d11464b07a86c3897312355811883930377eb2076c891b41185ee1c65b"
+      },
+      "meta": {
+        "catalog_id": "bd810b03-2dfb-4900-ac93-8c94b6e9c002",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Groomviz",
+      "id_type": "NODETREE",
+      "files": [
+        "Node/Shader/Groomviz.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Node/Shader/Groomviz_thumbnails/Nodetree/groomviz.webp",
+        "hash": "SHA256:345a60fbb50dcc3f3f6e074dc528ea80b8c530bc77bc526ffc3790a0d8dbdc57"
+      },
+      "meta": {
+        "catalog_id": "bd810b03-2dfb-4900-ac93-8c94b6e9c002",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hair Strand UV",
+      "id_type": "NODETREE",
+      "files": [
+        "Node/Shader/Hair Strand UV.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "Node/Shader/Hair%20Strand%20UV_thumbnails/Nodetree/hair-strand-uv.webp",
+        "hash": "SHA256:e3c2ba2ec4346e2ed76311800001414502bb6aa90f3909fb20efd25618f9c7ed"
+      },
+      "meta": {
+        "catalog_id": "bd810b03-2dfb-4900-ac93-8c94b6e9c002",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 0
+          }
+        ]
+      }
     }
   ],
   "files": [
     {
-      "path": "Node/Geo/Color Hairlength.blend",
-      "size_in_bytes": 423541,
-      "hash": "SHA256:fa39b0dbe095d9f30b375ce4a18c72842c2549c21765d43fa61df7951f4d5f75",
+      "path": "Character/CH-Red Wolf.blend",
+      "size_in_bytes": 13697080,
+      "hash": "SHA256:31696338fd07f2179fb0ea03a2ba522acc4b0912f91a180681705f6fc92a2b84",
       "blender_version": "5.2.44",
-      "url": "Node/Geo/Color%20Hairlength.blend"
+      "url": "Character/CH-Red%20Wolf.blend"
     },
     {
-      "path": "Node/Geo/Color Hairtips.blend",
-      "size_in_bytes": 507449,
-      "hash": "SHA256:b52322e063ba6c572135377724b48b107d096ed4ead5477753234ce90e6f4b95",
+      "path": "Glare Export.blend",
+      "size_in_bytes": 201568,
+      "hash": "SHA256:d696f631b683eed7c9d7e12ef6e11a720f3d3da48b1ce670f9e2e9681867c702",
       "blender_version": "5.2.44",
-      "url": "Node/Geo/Color%20Hairtips.blend"
+      "url": "Glare%20Export.blend"
     },
     {
-      "path": "Node/Geo/Hair Mask (Hair).blend",
-      "size_in_bytes": 246547,
-      "hash": "SHA256:9b44e5e43cb258c2c93d465e47de4d112a6d78f6ebdcea5668bb68e2d092d3e8",
+      "path": "Node/Compositor/Glare Export.blend",
+      "size_in_bytes": 201554,
+      "hash": "SHA256:47342414fc5329b27c9f944589b27880eae6c68f6bd2890dd7d0ff16246d562d",
       "blender_version": "5.2.44",
-      "url": "Node/Geo/Hair%20Mask%20%28Hair%29.blend"
+      "url": "Node/Compositor/Glare%20Export.blend"
     },
     {
-      "path": "Node/Geo/Hair Mask (Mesh).blend",
-      "size_in_bytes": 163383,
-      "hash": "SHA256:71ffca086cfcf47d1f9733cc8ed6bf6905fd7d2de2d977262de28bf8a3a6ba71",
+      "path": "Node/Geo/Hair Flatten.blend",
+      "size_in_bytes": 311937,
+      "hash": "SHA256:95d68b48f0c2d3b451c4db37b77ce942e33a7f58c0691f50a2802a1e1f378ebc",
       "blender_version": "5.2.44",
-      "url": "Node/Geo/Hair%20Mask%20%28Mesh%29.blend"
+      "url": "Node/Geo/Hair%20Flatten.blend"
     },
     {
-      "path": "Node/Geo/Topo Markers.blend",
-      "size_in_bytes": 202495,
-      "hash": "SHA256:da8d9af7eccde6aff0aee8917c4e3e020223a05fadd533e4a5fbda36001168b6",
+      "path": "Node/Geo/Hair Mask.blend",
+      "size_in_bytes": 242534,
+      "hash": "SHA256:47875cc04ad7268e7841c734969bc290b08964f01ca64509c3788560f5c45a5c",
       "blender_version": "5.2.44",
-      "url": "Node/Geo/Topo%20Markers.blend"
+      "url": "Node/Geo/Hair%20Mask.blend"
+    },
+    {
+      "path": "Node/Geo/Hair Puff.blend",
+      "size_in_bytes": 349638,
+      "hash": "SHA256:5f40aebb361db0d5788e200a3ebdd5562d46e722da8630cd7d7cabbe1734ba63",
+      "blender_version": "5.2.44",
+      "url": "Node/Geo/Hair%20Puff.blend"
+    },
+    {
+      "path": "Node/Geo/Topo Marks.blend",
+      "size_in_bytes": 137167,
+      "hash": "SHA256:17a383fe450839d793fc7560b3c532de6aefd653c91a045568063ad1245885e1",
+      "blender_version": "5.2.44",
+      "url": "Node/Geo/Topo%20Marks.blend"
+    },
+    {
+      "path": "Node/Shader/Dog Nose.blend",
+      "size_in_bytes": 196712,
+      "hash": "SHA256:10bd7e954c99b4b6b97e1542c30bae191141ec2459ef2d42ebe76ed424aaf02c",
+      "blender_version": "5.2.44",
+      "url": "Node/Shader/Dog%20Nose.blend"
+    },
+    {
+      "path": "Node/Shader/Groomviz.blend",
+      "size_in_bytes": 215370,
+      "hash": "SHA256:3bbf36838ba46891b7aeda98fd367c26513ad640f8d197f979d98110bf7a351c",
+      "blender_version": "5.2.44"
+    },
+    {
+      "path": "Node/Shader/Hair Strand UV.blend",
+      "size_in_bytes": 169863,
+      "hash": "SHA256:eaa03cc06bd7741645c71975c8d8d8d6f5d3ef64900e4f18999c7a0a51b4d59e",
+      "blender_version": "5.2.44",
+      "url": "Node/Shader/Hair%20Strand%20UV.blend"
     }
   ]
 }

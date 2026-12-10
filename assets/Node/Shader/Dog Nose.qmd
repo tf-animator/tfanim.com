@@ -1,0 +1,40 @@
+---
+title: Dog Nose <a href="/assets/Node/Shader/Dog Nose.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
+categories: Shader nodes
+image: '/site_assets/images/dog_nose.webp'
+v: v1
+mtime: 2026-11-27
+---
+
+Dog nose for Cycles and EEVEE.
+[![](/site_assets/images/dog_nose_nodegroup.webp)]{.aside .nomobile}
+[A spiffy sniffer! ![](/site_assets/images/dog_nose.webp){.lightbox group=gal1}]{.aside}
+[[Reference](https://www.youtube.com/shorts/nitWU23UiQU): ![](/site_assets/images/abby_nose_ref.webp){.lightbox}]{.aside .nomobile}
+
+### Inputs
+
+* Vector: hook this up to a Texture Coordinate node.
+* Wetness: How shiny the nose is overall. Elevated parts dry out faster than the ravines.\
+  ![](/site_assets/images/nose_wetness.webp){.lightbox group=gal1}
+* Microbump scale: size of microbump detail.\
+  ![](/site_assets/images/nose_microbump.webp){.lightbox group=gal1}
+* Microbump strength
+* Use SSS: whether to use subsurf or not. Good for pink noses but not black ones.
+
+## Implementation
+To get voronoi cells, you can either use "Distance to Edge" mode, or subtract "F1" mode from "Smooth F1" mode.\
+The former approach has edges that look too sharp. The latter has rounder edges but suffers occassional gaps.\
+To get the best of both worlds, I compute both and Overlay them.\
+![](/site_assets/images/dog_nose_nodes.webp){.lightbox}
+
+## Areas for improvement for future version:
+
+* Finer control over the of the voronoi bumps' bevel/profile (using a closure input w/ a float curve node?)
+* Finer control over the depth of the divots at the center of each voronoi cell
+* Finer control over ravine shinyness individually
+* Also add a control for an overall shiny coat of moisture, like a clearcoat
+* Support displacement
+* Ravines too straight. Add noise to make them waver a little (or better, distort the voronoi's texture coords)
+* SSS needs a lot more tuning (I just slapped it on last minute so pink noses don't look like _total_ garbage)
+* Layering of multiple scales of microbumps with a repeat zone?
+* Maybe I can somehow eliminate one of the voronoi noise texture nodes to make it more performant

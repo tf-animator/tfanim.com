@@ -1,0 +1,1 @@
+.tn-progress-bar{background-color:var(--main-border-color);border-radius:3px;height:6px;overflow:hidden}.tn-progress-bar:after{content:"";width:var(--tn-progress);background-color:var(--main-text-color);height:100%;transition:width .2s ease-out;display:block}.database-file-badge{--color:var(--muted-text-color);flex-shrink:0}

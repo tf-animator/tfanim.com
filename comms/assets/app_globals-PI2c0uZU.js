@@ -1,0 +1,1 @@
+import{n as e,t}from"./tree.desktop_shell.runtime-Hl2X64Sc.js";t(),Object.assign(window,{$:e,jQuery:e});

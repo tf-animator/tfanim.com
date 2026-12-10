@@ -1,0 +1,1 @@
+export{_t as default}from"./shell.desktop.mobile.login.setup.set_password.print-DUKLvqtr.js";

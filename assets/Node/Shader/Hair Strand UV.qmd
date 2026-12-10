@@ -1,0 +1,32 @@
+---
+title: Hair Strand UV <a href="/assets/Node/Shader/Hair Strand UV.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
+categories: Shader nodes
+image: '/assets/Node/Shader/Hair Strand UV_thumbnails/Nodetree/hair-strand-uv.webp'
+v: v1
+mtime: 2026-12-02
+---
+
+[![](/assets/Node/Shader/Hair Strand UV_thumbnails/Nodetree/hair-strand-uv.webp)]{.aside}
+
+This nodegroup returns UV coordinates per hair strand. Can be used to apply textures to hair strands!!\
+Works in both Cycles and EEVEE. <span style="color:#777">(Obviously not needed in EEVEE's Strand mode where hairs are 1px thick.)</span>
+
+## Inputs
+
+* U Mode: In all cases, the V (vertical) coordinate is equal to the strand Intercept (i.e. 0 at base and 1 at tip). The mode changes the definition of the U coordinate though.
+  * <span style="color:#39f">Incoming</span>: U coordinate is relative to Incoming view vector; 0 at the left of the strand, 1 at the right.
+  * <span style="color:#39f">Custom</span>: U coordinate wraps radially around the strand.
+* <span style="color:#39f">Radial Reference</span>: Only used in <span style="color:#39f">Custom</span> mode. Influences where around each strand the UV seam is.
+  * Doesn't really matter what vector you use as long as it's not (0,0,0). I may recommend using the hairs' `surface_normal` attribute, which will tend to hide the UV seam in the inward bend of each hair.
+* <span style="color:#39f">Scale U/V</span>: multiplies the U/V coordinate by a value.
+* <span style="color:#39f">Length-normalize</span>: If true, multiplies the V coordinate by hair length. This is to avoid textures being stretched/squished on long/short hairs.
+  * You'll likely have to crank up <span style="color:#39f">Scale V</span> to compensate.
+* <span style="color:#39f">Random Offset</span>: If 0, every hair will have the same UV coordinates. If 1 or above, each strand will have a random offset applied to the UV coordinates.
+
+Scale X/Y and Length-normalize are just for convenience, you can achieve the same very simply with a Mapping node.
+
+## Notes
+
+The hair strands look funky when looked at very oblique angles along their length e.g. top-down. <!--There is no way to fix this.-->
+
+The UV coords of bent hairs can twist a bit from the bottom to the top of the strand. Maybe fixable with advanced math ("parallel transport frames" A.K.A. "Bishop frames", literally sounds like sci-fi nonsense terms lol). However... I don't feel like it! Anyway, you usually texture strands with a repetitive tilable/noise texture where the twisting isn't noticable.

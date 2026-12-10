@@ -1,0 +1,1 @@
+export{t as FLASH_DURATION_MS,n as MIN_TOP_GAP,r as flashBlocks,i as getBlockBoxes,a as getBlockRangeElements,o as getScrollContainer,s as showAnchor,c as showAnchorElement,l as showBlockReference,u as showBlocks}from"./note.desktop_lazy-12a245j.share-theme-BNatEpee.js";

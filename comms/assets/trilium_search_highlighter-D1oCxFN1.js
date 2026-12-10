@@ -1,0 +1,1 @@
+export{O as triliumSearchHighlighter}from"./launch-bar.desktop.mobile-CK9L82uI.js";

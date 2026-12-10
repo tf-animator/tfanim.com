@@ -1,0 +1,1 @@
+export{t as initVim}from"./vim-ogXaGr6v.js";

@@ -1,17 +1,60 @@
 ---
-title: Topo Marks
+title: Topo Marks <a href="/assets/Node/Geo/Topo Marks.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
 categories: Geo nodes
-image: '/assets/Node/Geo/Topo Markers_thumbnails/Nodetree/topo-markers.webp'
-description: '<a href="/assets/Node/Geo/Topo Markers.blend">.blend</a>'
-date-modified: 2026-11-16
+image: '/assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp'
+v: v1
+mtime: 2026-11-24
 ---
 
-This nodegroup helps visualize topology. I find it most useful to highlight poles while I'm retopologizing.
+::: {.nomobile layout=[50,30,-20]}
+This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.<br>\
+For colors to show, create a color attribute named Color, and select it. Then in Solid view viewport shading options, set Object color to Attribute.<br>\
+![](/assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp)
 
-### Visualize individual faceloops
+![](/site_assets/images/select_Color_attr.png){.lightbox group='gal1'}<br>\
+![](/site_assets/images/solid_attr_colors.png){.lightbox group='gal1'}
+:::
 
-I'm not sure if this is useful but... TODO GIF
+:::{.nodesktop}
+This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.
+:::
 
-### Color faceloops based on length
+### <u>Pole Mark modes</u>
 
-My favorite. Assigns faceloops a color, grouped by length. This can give a better idea of how faceloops wrap around the mesh, even just looking from one angle.
+:::{layout=[80,20]}
+![](/site_assets/images/polemark_types.webp)
+
+<span style="color:#f99">Red</span> = 3-pole\
+<span style="color:#ff9">Yellow</span> = 5-pole\
+<span style="color:#9b9">Green</span> = 6-pole\
+<span style="color:#777">Black</span> = ≥7pole
+:::
+
+### <u>Loop Color modes</u>
+
+* None
+* Individual loop
+* Random: Gives every faceloop a random color.
+* Grouped by length: gives every faceloop a random color, grouped by length. Can give a better idea of how faceloops wrap around the mesh, even just looking from one angle. The most useful mode. 
+* No poles touched: colors faceloops that never touch a pole. More color == simpler cylinder-like topology. 
+
+### <u>Highlight modes</u>
+
+* None
+* Face area: useful to check face area uniformness.
+* Loop length: useful to identify any unintentionally long faceloops, such as a spiral loop running up a limb.
+
+## Usage during retopology
+
+1. Make a vertex group called `pole_weight`, and __select it in the vertex group listing__.\
+   ![](/site_assets/images/pole_weight_vg.png)
+2. Set the Topo Marks modifier to be visible in edit mode, but not on cage.\
+   ![](/site_assets/images/topo_marks_modifier_enable_in_editmode.png)
+3. In edit mode, turn on solid view, and the Retopology & Vertex Group Weights overlays.\
+   ![](/site_assets/images/editmode_overlays.png)
+4. Put a subdivision modifier __before__ the Topo Marks modifier, and enable it for edit mode.\
+   Simple mode and 1 subdiv level is sufficient.\
+   ![](/site_assets/images/subdiv_mod_b4.png)
+5. Set the topo marks Show Poles mode to Cyl, with sufficient cylinder height so that it doesn't disappear behind the Retopology overlay.
+
+Now poles and n-gons/tris are marked in real-time as you retopologize! (Since #-gons become #-poles when subdivided and we added a subdivision modifier, n-gons and tris become marked with a cylinder at the center of the face.)

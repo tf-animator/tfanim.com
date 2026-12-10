@@ -1,0 +1,31 @@
+---
+title: Red Wolf <a href="/assets/Character/CH-Red Wolf.blend">{{< iconify simple-icons:blender >}}</a> <a href='TODO.fbx'>.fbx</a>
+categories: Characters
+#image: '/assets/Character/CH-Wolf_thumbnails/Collection/ch-wolf.webp'
+image: '/site_assets/images/Wolf.webp'
+v: v1
+mtime: 2026-11-25
+Blender Ver.: 3.5+<br>(uses hair nodes)
+Changes: 'Initial release:<br>Basemesh, UVMap, fur, Rigify rig.<br>No oral cavity.'
+listing:
+  id: vs
+  type: table
+  sort-ui: false
+  filter-ui: false
+  fields: [v, title, Blender Ver., Changes, mtime]
+  contents:
+    - Red Wolf_versions/*.qmd
+    - ./Red Wolf.qmd
+  field-display-names:
+    v: ' '
+    title: 'Links'
+    mtime: 'Modified'
+---
+
+My first character ever! Still working on texturing so it's not a "_red_" wolf yet though.
+
+If you just want the basemesh: [Wolf Basemesh](/assets/Model/Wolf Basemesh.qmd)
+
+### Other versions
+:::{#vs}
+:::

@@ -1,0 +1,1 @@
+export{t as default}from"./shell.desktop.mobile.setup.print_lazy-bg4n5a.share-theme-BXoPR7WT.js";

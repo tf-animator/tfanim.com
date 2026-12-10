@@ -1,0 +1,1 @@
+var e=Promise.resolve();function t(t){let n=document.createElement(`link`);return n.rel=`stylesheet`,n.href=t,e=new Promise(e=>{n.addEventListener(`load`,()=>e(),{once:!0}),n.addEventListener(`error`,()=>e(),{once:!0})}),document.head.appendChild(n),e}function n(){return e}export{n,t};

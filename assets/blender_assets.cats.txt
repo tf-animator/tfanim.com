@@ -9,3 +9,5 @@ VERSION 1
 40f9b2d6-0843-491f-ac99-985800a3c329:Node:Node
 262059f7-b82c-473a-b8af-caab6a23ab41:Node/Geo:Node-Geo
 bd810b03-2dfb-4900-ac93-8c94b6e9c002:Node/Shader:Node-Shader
+e31a3eeb-8da9-4a56-aee7-e1381f35f68b:Character:Character
+f8689651-1c81-4922-ac70-763f321bbefe:Node/Compositor:Compositor

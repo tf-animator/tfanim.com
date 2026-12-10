@@ -1,0 +1,23 @@
+---
+title: Glare Export <a href="/assets/Node/Compositor/Glare Export.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
+categories: Compositor nodes
+image: '/site_assets/images/export_w_glare.webp'
+v: v1
+mtime: 2026-12-02
+Blender Ver.: 3.5+<br>(uses Set Alpha node)
+ligtbox: true
+---
+
+[![](/site_assets/images/glare_export_nodegroup.webp){.lightbox group=gal1}]{.aside}
+[Before / after: ![Before/after](/site_assets/images/export_w_glare.webp){.lightbox group=gal1}]{.aside}
+
+Manipulates the alpha mask to allow you to export an image with glare.
+
+<span style="color:#39f">Extra Spread</span> adds some extra spread to the alpha mask to capture even more of the glare.\
+But beware, values near the max can start to darken the edges and look bad:\
+![](/site_assets/images/glare_extra_spread.webp){.lightbox group=gal1}
+
+
+## Credit
+
+Initial implementation stolen from [https://blender.stackexchange.com/a/337771](https://blender.stackexchange.com/a/337771).

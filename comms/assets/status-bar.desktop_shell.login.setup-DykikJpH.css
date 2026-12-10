@@ -1,0 +1,1 @@
+.tn-filter-scope:not(:has(.tn-filter-match)){display:none!important}

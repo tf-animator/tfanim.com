@@ -1,0 +1,1 @@
+function e(e){if(e){for(let t of e.querySelectorAll(`video, audio`))t.pause();for(let n of e.querySelectorAll(`figure.media iframe, .link-embed-video iframe`)){let e=n.src;e&&(n.src=t(e))}}}function t(e){if(!e.includes(`autoplay=1`))return e;try{let t=new URL(e);return t.searchParams.delete(`autoplay`),t.toString()}catch{return e}}export{e as stopBackgroundMedia};

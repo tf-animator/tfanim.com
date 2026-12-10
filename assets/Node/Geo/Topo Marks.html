@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content=".blend">
 
-<title>Topo Marks – tfAnimator</title>
+<title>Topo Marks  – tfAnimator</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -48,6 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../../site_libs/bootstrap/bootstrap-d963cf78b8f781499540ef70ed993aa4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,7 +96,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../../index.html"> 
-<span class="menu-text">Art</span></a>
+<span class="menu-text"><iconify-icon role="img" inline="" icon="pinhead:eaved-gabled-building-with-chimney-and-door" aria-label="Icon eaved-gabled-building-with-chimney-and-door from pinhead Iconify.design set." title="Home"></iconify-icon></span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -107,11 +109,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../../../extensions/listing.html">
- <span class="dropdown-text">Blender Extensions</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../kb/index.html">
- <span class="dropdown-text">Knowledgebase</span></a>
+ <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="https://tfanim.goatcounter.com">
@@ -165,29 +163,18 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Topo Marks</h1>
+<h1 class="title">Topo Marks <a href="../../../assets/Node/Geo/Topo Marks.blend"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title=".blend"></iconify-icon></a></h1>
   <div class="quarto-categories">
     <div class="quarto-category">Geo nodes</div>
   </div>
   </div>
 
-<div>
-  <div class="description">
-    <a href="../../../assets/Node/Geo/Topo Markers.blend">.blend</a>
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
 
     
   
-    <div>
-    <div class="quarto-title-meta-heading">Modified</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 16, 2026</p>
-    </div>
-  </div>
     
   </div>
   
@@ -196,14 +183,74 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This nodegroup helps visualize topology. I find it most useful to highlight poles while I’m retopologizing.</p>
-<section id="visualize-individual-faceloops" class="level3">
-<h3 class="anchored" data-anchor-id="visualize-individual-faceloops">Visualize individual faceloops</h3>
-<p>I’m not sure if this is useful but… TODO GIF</p>
+<div class="nomobile quarto-layout-panel" data-layout="[50,30,-20]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.<br><br>
+For colors to show, create a color attribute named Color, and select it. Then in Solid view viewport shading options, set Object color to Attribute.<br><br>
+<img src="../../../assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 30.0%;justify-content: flex-start;">
+<p><a href="../../../site_assets/images/select_Color_attr.png" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/select_Color_attr.png" class="img-fluid"></a><br><br>
+<a href="../../../site_assets/images/solid_attr_colors.png" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/solid_attr_colors.png" class="img-fluid"></a></p>
+</div>
+<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 20.0%;justify-content: flex-start;">
+<p>&nbsp;</p>
+</div>
+</div>
+</div>
+<div class="nodesktop">
+<p>This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.</p>
+</div>
+<section id="pole-mark-modes" class="level3">
+<h3 class="anchored" data-anchor-id="pole-mark-modes"><u>Pole Mark modes</u></h3>
+<div class="quarto-layout-panel" data-layout="[80,20]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 80.0%;justify-content: center;">
+<p><img src="../../../site_assets/images/polemark_types.webp" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 20.0%;justify-content: flex-start;">
+<p><span style="color:#f99">Red</span> = 3-pole<br>
+<span style="color:#ff9">Yellow</span> = 5-pole<br>
+<span style="color:#9b9">Green</span> = 6-pole<br>
+<span style="color:#777">Black</span> = ≥7pole</p>
+</div>
+</div>
+</div>
 </section>
-<section id="color-faceloops-based-on-length" class="level3">
-<h3 class="anchored" data-anchor-id="color-faceloops-based-on-length">Color faceloops based on length</h3>
-<p>My favorite. Assigns faceloops a color, grouped by length. This can give a better idea of how faceloops wrap around the mesh, even just looking from one angle.</p>
+<section id="loop-color-modes" class="level3">
+<h3 class="anchored" data-anchor-id="loop-color-modes"><u>Loop Color modes</u></h3>
+<ul>
+<li>None</li>
+<li>Individual loop</li>
+<li>Random: Gives every faceloop a random color.</li>
+<li>Grouped by length: gives every faceloop a random color, grouped by length. Can give a better idea of how faceloops wrap around the mesh, even just looking from one angle. The most useful mode.</li>
+<li>No poles touched: colors faceloops that never touch a pole. More color == simpler cylinder-like topology.</li>
+</ul>
+</section>
+<section id="highlight-modes" class="level3">
+<h3 class="anchored" data-anchor-id="highlight-modes"><u>Highlight modes</u></h3>
+<ul>
+<li>None</li>
+<li>Face area: useful to check face area uniformness.</li>
+<li>Loop length: useful to identify any unintentionally long faceloops, such as a spiral loop running up a limb.</li>
+</ul>
+</section>
+<section id="usage-during-retopology" class="level2">
+<h2 class="anchored" data-anchor-id="usage-during-retopology">Usage during retopology</h2>
+<ol type="1">
+<li>Make a vertex group called <code>pole_weight</code>, and <strong>select it in the vertex group listing</strong>.<br>
+<img src="../../../site_assets/images/pole_weight_vg.png" class="img-fluid"></li>
+<li>Set the Topo Marks modifier to be visible in edit mode, but not on cage.<br>
+<img src="../../../site_assets/images/topo_marks_modifier_enable_in_editmode.png" class="img-fluid"></li>
+<li>In edit mode, turn on solid view, and the Retopology &amp; Vertex Group Weights overlays.<br>
+<img src="../../../site_assets/images/editmode_overlays.png" class="img-fluid"></li>
+<li>Put a subdivision modifier <strong>before</strong> the Topo Marks modifier, and enable it for edit mode.<br>
+Simple mode and 1 subdiv level is sufficient.<br>
+<img src="../../../site_assets/images/subdiv_mod_b4.png" class="img-fluid"></li>
+<li>Set the topo marks Show Poles mode to Cyl, with sufficient cylinder height so that it doesn’t disappear behind the Retopology overlay.</li>
+</ol>
+<p>Now poles and n-gons/tris are marked in real-time as you retopologize! (Since #-gons become #-poles when subdivided and we added a subdivision modifier, n-gons and tris become marked with a cylinder at the center of the face.)</p>
 
 
 </section>
@@ -627,6 +674,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

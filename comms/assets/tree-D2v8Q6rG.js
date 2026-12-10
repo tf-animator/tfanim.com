@@ -1,0 +1,1 @@
+export{xt as NOTE_PATH_TITLE_SEPARATOR,St as default}from"./shell.desktop.mobile.print-CTTlBUXU.js";

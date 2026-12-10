@@ -1,0 +1,1 @@
+export{t as CollectionControls}from"./CollectionProperties-DXH0unjb.js";

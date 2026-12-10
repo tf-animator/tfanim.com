@@ -1,0 +1,1 @@
+export{Dt as copyImageReferenceToClipboard,Ot as copyImageToClipboard,jt as default,kt as downloadImage,At as getFileNameFromSrc,Mt as isImageCopySupported}from"./note.desktop_shell.print-fLhVi2b1.js";

@@ -2,7 +2,7 @@
 title: (WIP) Sticky GP
 description: '<a href="https://codeberg.org/tfAnimator/sticky-gp">Source code</a>'
 #image: /site_assets/images/leapsc.png
-date-modified: 2026-11-17
+mtime: 2026-11-17
 ---
 
 Lets you draw Grease Pencil on a deformed mesh, and have it stick as the mesh deforms further.

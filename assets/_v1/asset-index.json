@@ -1,21 +1,35 @@
 {
   "schema_version": "1.0.0",
-  "asset_size_bytes": 1543415,
-  "asset_count": 5,
-  "file_count": 5,
+  "asset_size_bytes": 15723423,
+  "asset_count": 15,
+  "file_count": 10,
   "pages": [
     {
       "url": "_v1/assets-00000.json",
-      "hash": "SHA256:3e1f9c3a059dcc9118b585183b3ca5e09dfb36317a40067b0f654c417e2bee76"
+      "hash": "SHA256:b32ec5ac4363a5e4ed4dcc816c010aa288160ac1c61b4729d8f522a18f7691c0"
     }
   ],
   "catalogs": [
+    {
+      "path": "Character",
+      "uuids": [
+        "e31a3eeb-8da9-4a56-aee7-e1381f35f68b"
+      ],
+      "simple_name": "Character"
+    },
     {
       "path": "Node",
       "uuids": [
         "40f9b2d6-0843-491f-ac99-985800a3c329"
       ],
       "simple_name": "Node"
+    },
+    {
+      "path": "Node/Compositor",
+      "uuids": [
+        "f8689651-1c81-4922-ac70-763f321bbefe"
+      ],
+      "simple_name": "Compositor"
     },
     {
       "path": "Node/Geo",

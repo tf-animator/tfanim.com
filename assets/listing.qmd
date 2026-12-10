@@ -1,11 +1,24 @@
 ---
 title: 3D Assets (CC0 license)
+format:
+  html:
+    page-layout: full
+    grid:
+      #gutter-width: 1.5em
+      #margin-width: 250px
+      #sidebar-width: 250px 
+      body-width: 1200px
 listing:
-  type: grid
-  fields: [image, title, categories, description]
-  categories: unnumbered
-  grid-columns: 5
-  sort: date-modified
+    type: grid
+    sort: mtime desc
+    grid-columns: 5
+    image-height: '1'
+    categories: unnumbered
+    fields: [image, title, categories]
+    contents:
+      - "*.qmd"
+      - "!**/*_versions/*.qmd"
+    #filter-ui: true # Maybe enable later when there are more assets.
 ---
 
-Add `https://assets.tfanim.com` as a remote asset library to see these directly in your Blender asset browser!
+Blender users: add `https://assets.tfanim.com` as a remote asset library to see these directly in your asset browser!

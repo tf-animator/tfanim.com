@@ -1,0 +1,1 @@
+export{p as default}from"./shell.desktop.mobile.setup.print-C_ndqO-P.js";

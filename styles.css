@@ -5,6 +5,18 @@
   font-style: normal;
 }
 
+code {
+  background-color: #222 !important;
+  color: #aaa;
+}
+
+@media screen and (max-width: 767px) {
+  .nomobile  { display: none !important; }
+}
+@media screen and (min-width: 768px) {
+  .nodesktop { display: none !important; }
+}
+
 a { color: skyblue }
 
 .quarto-grid-item { background: #222 }
@@ -20,6 +32,8 @@ a { color: skyblue }
     linear-gradient(0deg, #222);
 }
 .nav-footer-center { margin-top: 0; margin-bottom: 0; }
+.nav-footer-left   { display: none; } /* Big ugly space on mobile if not removed. */
+.nav-footer-right  { display: none; } /* Big ugly space on mobile if not removed. */
 
 .dropdown-menu { border: 1px solid #555; background: #333; }
 .dropdown-item { background: #333; border-radius: 3px; }
@@ -29,3 +43,8 @@ a { color: skyblue }
 /* Hide footnotes in footer */
 section#footnotes { display: none !important; }
 #quarto-appendix.default { border-top: none !important; }
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0.4em;
+  margin-bottom: 0.2em;
+}

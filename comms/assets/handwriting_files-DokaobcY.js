@@ -1,0 +1,1 @@
+export{t as annotatePdf}from"./handwriting_files-DEeEmxFv.js";

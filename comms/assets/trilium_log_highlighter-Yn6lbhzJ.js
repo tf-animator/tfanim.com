@@ -1,0 +1,1 @@
+export{t as MAX_HIGHLIGHTED_LINES,n as triliumLogHighlighter}from"./trilium_log_highlighter-DkUejwxU.js";

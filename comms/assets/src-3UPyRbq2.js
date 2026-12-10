@@ -1,0 +1,1 @@
+export{nt as AttributeEditor,ut as CHAT_INPUT_PLUGINS,Wn as assignBlockId,Mt as attributeChangeAffectsHeading,Qt as getHeadings,ot as registerCkTranslations}from"./editor.desktop-DrFtq-ZL.js";

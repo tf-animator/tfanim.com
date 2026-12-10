@@ -1,0 +1,1 @@
+export{u as syncNativeWindowWithTheme}from"./shell.setup-DxJRmSZY.js";

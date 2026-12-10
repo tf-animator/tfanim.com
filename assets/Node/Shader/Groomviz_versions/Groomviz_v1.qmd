@@ -1,0 +1,55 @@
+---
+title: Groomviz <a href="/assets/Node/Shader/Groomviz_versions/Groomviz_v1.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
+categories: Shader nodes
+image: '/assets/Node/Shader/Groomviz_thumbnails/Nodetree/groomviz.webp'
+v: v1
+mtime: 2026-11-16
+Blender Ver.: 3.5 - 5.2
+Changes: ''
+listing:
+  type: table
+  sort: mtime desc
+  sort-ui: false
+  filter-ui: false
+  fields: [v, title, Blender Ver., Changes, mtime]
+  contents:
+    - ./*.qmd
+    - ./Groomviz_v1.qmd
+    - ../Groomviz.qmd
+  field-display-names:
+    v: ' '
+    title: 'Links'
+    mtime: 'Modified'
+---
+
+This colors hairs based on useful attributes, intended for use while working on a groom.
+
+## Modes
+### Hairtips
+
+Gives a good sense of hair density, volume, and direction while being easy on the eyes.
+
+### Tangent
+
+Colors hair depending on the direction it's pointing. I have this active most of the time, it's my favorite!\
+Great way to spot abrupt changes in hair direction which usually look bad.
+
+### Hairlength (animated)
+
+Great way to spot any abrupt changes in hair length which usually look bad.
+
+
+### Rainbow
+
+Another way to visualize hair length. Not as useful but looks cool. 
+
+### Color Attribute
+
+Color based on the attribute "Color" which you must define with a Store Named Attribute node in geonodes.\
+Below is an example of coloring clumps by their guide.
+
+### Passthrough
+
+Simply outputs the material given in the Passthrough input. This is so you can easily switch to your own hair material without the hassle of unplugging/replugging any connector noodles.
+
+### Other versions

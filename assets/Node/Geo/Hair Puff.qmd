@@ -1,13 +1,34 @@
 ---
-title: Hair Puff
+title: Hair Puff <a href="/assets/Node/Geo/Hair Puff.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
 categories: Geo nodes
-#image: '/assets/Node/Geo/Hair Puff_thumbnails/Nodetree/hair-puff.webp'
-description: '<a href="/assets/Node/Geo/Topo Markers.blend">TODO</a>'
-date-modified: 2026-11-16
+image: '/assets/Node/Geo/Hair Puff_thumbnails/Nodetree/hair-puff.webp'
+v: v1
+mtime: 2026-11-24
 ---
 
-Makes hair stick straight out from its surface normal. Most useful when used alongside an animated vertex group.
+[![](/assets/Node/Geo/Hair Puff_thumbnails/Nodetree/hair-puff.webp)]{.aside}
 
-Useful for hackles-raising or static electricity type effects. It is also useful to help avoid hairs intersecting each other or the surface mesh if the surface bends at extreme angles, while being much lighter than hair physics. An advanced usecase could be to combine this with tension mapping to help avoid fur intersecting on the inside of elbows, etc..
+Makes hair stick straight out from its surface normal. Length is preserved.\
+Useful with an animated vertex group to create hackles-raising or static electricity effects.\
+Also useful to avoid hairs intersecting each other or the surface mesh when the surface bends at concave angles, while being much lighter and more deterministic than hair physics.
 
-Also, when used after Hair Curl, it uncurls the hairs. This can be used to fake springiness.
+When used after Hair Curl, it uncurls the hairs. This can be used to fake springiness.
+
+### Resting Surface
+
+Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.\
+Either configuration is stable during animation.
+
+### Factor
+
+Mix factor between the hair's original position and puffed position.
+
+### Concavity Mask
+
+Whether to multiply the Factor by a concavity mask. The mask is 0 where the hair's surface mesh is flat or convex, and 1 where it is ≥ Concavity Angle.
+
+### Concavity Angle
+
+The angle ∈ (0,180] which is maps to a concavity mask value of 1.\
+I.e. where the surface mesh's concavity is greater than this angle and Factor == 1, the hair will be fully puffed.
+

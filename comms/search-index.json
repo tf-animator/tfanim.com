@@ -2,7 +2,7 @@
     {
         "id": "Commissions.html",
         "title": "Commissions",
-        "content": "Welcome to the commissions listing. Here I post updates of each commission I am working on for anyone interested in seeing the process. 🔒s denote clients who wished to remain anonymous. Progress updates on these pages are more limited to avoid identifying the clients. (I.e. WIP images of only parts of a 3D model, placeholder fur colors instead of the real thing, etc..) Clients: you can peek here for progress updates but please wait to provide review comments until I email you asking for review; more efficient that way.",
+        "content": "Welcome to the commissions listing. Here I post updates of each commission I am working on for anyone interested in seeing the process. 🔒s denote clients who wished to remain anonymous. Progress updates on these pages are more limited to avoid identifying the clients. (I.e. WIP images of only parts of a 3D model, placeholder fur colors instead of the real thing, etc..) Clients: you can peek here for early progress updates but please wait to provide review comments until I email you asking for review; more efficient that way.",
         "path": "root2 / pps / TFnim / Commissions"
     },
     {
@@ -34,18 +34,6 @@
         "title": "Completed",
         "content": "",
         "path": "root2 / pps / TFnim / Commissions / Completed"
-    },
-    {
-        "id": "Completed/Goober.html",
-        "title": "Goober",
-        "content": "",
-        "path": "root2 / pps / TFnim / Commissions / Completed / Goober"
-    },
-    {
-        "id": "Completed/Beans.html",
-        "title": "Beans",
-        "content": "",
-        "path": "root2 / pps / TFnim / Commissions / Completed / Beans"
     },
     {
         "id": "Cancelled.html",
