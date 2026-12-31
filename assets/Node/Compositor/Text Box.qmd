@@ -1,0 +1,46 @@
+---
+title: Text Box <a href="/assets/Node/Compositor/Text Box.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
+categories: Compositor nodes
+image: '/assets/Node/Compositor/Text Box_thumbnails/Nodetree/text-box.webp'
+v: v1
+mtime: 2026-12-13
+Blender Ver.: 5.2+<br>(uses Object Info node)
+lightbox: true
+exclude : true
+---
+
+[![](/site_assets/images/textbox_nodegroup.webp){.lightbox group=gal1}]{.aside}
+
+[Example of Depth overlay mode: ![](/assets/Node/Compositor/Text Box_thumbnails/Nodetree/text-box.webp){.lightbox group=gal1}]{.aside}
+
+This is a compositor-based text box that can be manipulated in 3D space. It can also be used more generally as a content box e.g. by using an image as the Background input.
+
+What's the advantage over 3D text objects?:\
+
+* Easier to control text effects like write-on because the compositor has the [Time Curve node](https://docs.blender.org/manual/en/latest/compositing/types/input/scene/time_curve.html).
+* With the [Map UV node](https://docs.blender.org/manual/en/5.3/compositing/types/transform/map_uv.html?utm_source=blender-5.3.0#bpy-types-compositornodemapuv) you can apply text decals to objects. [(You'll have the slickest watermarks in town!)]{.grey}
+* More efficient because of automatic caching by the compositor & don't have to rerender after every change.
+* Simpler to use if you just need simple text stuck to the screen. No need to parent 3D text to the camera, make a material, turn of its shadows, etc....
+
+### Notes
+The text is left-justified and auto-scales to fit the longest line.
+
+The effect breaks if you are not snapped to camera view or if you zoom in beyond the camera frame. Unfortunately there is no sane fix because the viewport camera's data cannot be accessed in the compositor.
+
+## Examples
+Watermark (simple overlaid watermark, repeating watermark, then also Map UV'd repeating watermark)\
+Image of the render overlayed on itself. You could use this to do easy comparison of various different compositing thingies simultaneously by literally placing the two composited images side by side in 3d space and updating them in realtime...!\
+bingus
+
+## Implementation
+Who knew a simple text box would be so hard to make!
+
+![](/site_assets/images/textbox_nodes.webp){.lightbox group=gal1}
+
+## TODO
+* make camera an input instead of assuming active cam\
+* gif example(s) better showing capabilities and cool stuff you can do (write-on effect, watermark decals, images, overlay vs. depth mode, etc.)
+* Support simpler 2d overlay transform mode too, not just 3d transform
+* Images showing most important example setups e.g. pluggin in an object info node for the transform matrix input, or adding a compositor transform node after the nodegroup if you just want simple overlaid transforms, etc.
+* Complicated to add, but maybe support all text justification options
+* Make an option where text scale stays constant as you type (impossible w/o viewport camera data? I really tried)

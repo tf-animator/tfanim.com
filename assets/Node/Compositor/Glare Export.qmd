@@ -1,23 +1,31 @@
 ---
 title: Glare Export <a href="/assets/Node/Compositor/Glare Export.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
 categories: Compositor nodes
-image: '/site_assets/images/export_w_glare.webp'
+image: '/site_assets/images/glare_export_sunvortex_compare.avif'
 v: v1
 mtime: 2026-12-02
 Blender Ver.: 3.5+<br>(uses Set Alpha node)
 ligtbox: true
 ---
 
-[![](/site_assets/images/glare_export_nodegroup.webp){.lightbox group=gal1}]{.aside}
-[Before / after: ![Before/after](/site_assets/images/export_w_glare.webp){.lightbox group=gal1}]{.aside}
+[![](/site_assets/images/glare_export_nodegroup.webp){.lightbox group=gal1}]{.aside .nomobile}
+[![](/site_assets/images/glare_export_sunvortex_compare.avif){.lightbox group=gal1}]{.aside}
 
-Manipulates the alpha mask to allow you to export an image with glare.
+Manipulate the alpha mask to export a transparent image with glare.
 
-<span style="color:#39f">Extra Spread</span> adds some extra spread to the alpha mask to capture even more of the glare.\
-But beware, values near the max can start to darken the edges and look bad:\
-![](/site_assets/images/glare_extra_spread.webp){.lightbox group=gal1}
+## Inputs
+* [Extra Spread]{.blue}: adds some extra spread to the alpha mask to capture even more of the glare. But beware, high values may darken the edges and look bad (especially on light backgrounds). Try to increase the strength/size of the glare in the Glare node itself before depending too much on this Extra Spread.\
+![](/site_assets/images/glare_export_sunwolf_gradual.avif){.lightbox group=gal1}
+
+## Example
+Sometimes it helps to use the group multiple times. Here the particles should have red Sun Beams, but with only one Glare Export node they're still a bit washed out. After applying a second Glare Export targetted at the problem and adding the alpha channels, you can see the red streaks much better.\
+![](/site_assets/images/glare_export_sunvortex_bad.avif){.lightbox group=sun_example width=49%}
+![](/site_assets/images/glare_export_sunvortex_good.avif){.lightbox group=sun_example width=49%}\
+![](/site_assets/images/glare_export_sunbeam_nodes.webp){.lightbox group=sun_example width=100%}\
 
 
-## Credit
+## Implementation
+The Glare node itself does not affect the alpha channel. However, after applying glare we can take the alpha channel and mix in some extra white where the colors in the image are bright (presumably where the glare is). This mixing step is repeated a couple times to get a smoother falloff. It's not an exact science or anything, but it works!
+![](/site_assets/images/glare_export_nodes.webp){.lightbox}
 
 Initial implementation stolen from [https://blender.stackexchange.com/a/337771](https://blender.stackexchange.com/a/337771).

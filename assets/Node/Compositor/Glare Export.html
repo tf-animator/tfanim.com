@@ -104,11 +104,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../../../assets/listing.html">
+    <a class="dropdown-item" href="../../../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../extensions/listing.html">
+    <a class="dropdown-item" href="../../../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -185,13 +185,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="page-columns page-full"><p> </p><div class="no-row-height column-margin column-container"><span class="margin-aside"><a href="../../../site_assets/images/glare_export_nodegroup.webp" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/glare_export_nodegroup.webp" class="img-fluid"></a></span><span class="margin-aside">Before / after: <a href="../../../site_assets/images/export_w_glare.webp" class="lightbox" data-gallery="gal1" title="Before/after"><img src="../../../site_assets/images/export_w_glare.webp" class="img-fluid" alt="Before/after"></a></span></div></div>
-<p>Manipulates the alpha mask to allow you to export an image with glare.</p>
-<p><span style="color:#39f">Extra Spread</span> adds some extra spread to the alpha mask to capture even more of the glare.<br>
-But beware, values near the max can start to darken the edges and look bad:<br>
-<a href="../../../site_assets/images/glare_extra_spread.webp" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/glare_extra_spread.webp" class="img-fluid"></a></p>
-<section id="credit" class="level2">
-<h2 class="anchored" data-anchor-id="credit">Credit</h2>
+<div class="page-columns page-full"><p> </p><div class="no-row-height column-margin column-container"><span class="nomobile margin-aside"><a href="../../../site_assets/images/glare_export_nodegroup.webp" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/glare_export_nodegroup.webp" class="img-fluid"></a></span><span class="margin-aside"><a href="../../../site_assets/images/glare_export_sunvortex_compare.avif" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/glare_export_sunvortex_compare.avif" class="img-fluid"></a></span></div></div>
+<p>Manipulate the alpha mask to export a transparent image with glare.</p>
+<section id="inputs" class="level2">
+<h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
+<ul>
+<li><span class="blue">Extra Spread</span>: adds some extra spread to the alpha mask to capture even more of the glare. But beware, high values may darken the edges and look bad (especially on light backgrounds). Try to increase the strength/size of the glare in the Glare node itself before depending too much on this Extra Spread.<br>
+<a href="../../../site_assets/images/glare_export_sunwolf_gradual.avif" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/glare_export_sunwolf_gradual.avif" class="img-fluid"></a></li>
+</ul>
+</section>
+<section id="example" class="level2">
+<h2 class="anchored" data-anchor-id="example">Example</h2>
+<p>Sometimes it helps to use the group multiple times. Here the particles should have red Sun Beams, but with only one Glare Export node they’re still a bit washed out. After applying a second Glare Export targetted at the problem and adding the alpha channels, you can see the red streaks much better.<br>
+<a href="../../../site_assets/images/glare_export_sunvortex_bad.avif" class="lightbox" data-gallery="sun_example"><img src="../../../site_assets/images/glare_export_sunvortex_bad.avif" class="img-fluid" style="width:49.0%"></a> <a href="../../../site_assets/images/glare_export_sunvortex_good.avif" class="lightbox" data-gallery="sun_example"><img src="../../../site_assets/images/glare_export_sunvortex_good.avif" class="img-fluid" style="width:49.0%"></a><br>
+<a href="../../../site_assets/images/glare_export_sunbeam_nodes.webp" class="lightbox" data-gallery="sun_example"><img src="../../../site_assets/images/glare_export_sunbeam_nodes.webp" class="img-fluid" style="width:100.0%"></a><br>
+</p>
+</section>
+<section id="implementation" class="level2">
+<h2 class="anchored" data-anchor-id="implementation">Implementation</h2>
+<p>The Glare node itself does not affect the alpha channel. However, after applying glare we can take the alpha channel and mix in some extra white where the colors in the image are bright (presumably where the glare is). This mixing step is repeated a couple times to get a smoother falloff. It’s not an exact science or anything, but it works! <a href="../../../site_assets/images/glare_export_nodes.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="../../../site_assets/images/glare_export_nodes.webp" class="img-fluid"></a></p>
 <p>Initial implementation stolen from <a href="https://blender.stackexchange.com/a/337771">https://blender.stackexchange.com/a/337771</a>.</p>
 
 

@@ -2,83 +2,95 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tfanim.com/prices.html</loc>
-    <lastmod>2026-12-10T20:52:04.241Z</lastmod>
+    <lastmod>2026-12-31T03:57:00.745Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Shader/Dog Nose.html</loc>
-    <lastmod>2026-12-09T02:05:56.800Z</lastmod>
+    <lastmod>2026-12-23T02:24:38.717Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Shader/Hair Strand UV.html</loc>
-    <lastmod>2026-12-10T20:03:33.991Z</lastmod>
+    <lastmod>2026-12-23T15:32:03.044Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Geo/Hair Flatten.html</loc>
-    <lastmod>2026-12-10T19:56:07.097Z</lastmod>
+    <lastmod>2026-12-23T15:38:38.326Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Geo/Topo Marks.html</loc>
-    <lastmod>2026-12-09T02:58:01.363Z</lastmod>
+    <lastmod>2026-12-25T02:53:09.235Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/assets/Model/Wolf Basemesh.html</loc>
-    <lastmod>2026-12-09T02:16:50.241Z</lastmod>
+    <loc>https://tfanim.com/assets/Node/Compositor/Glare Export.html</loc>
+    <lastmod>2026-12-29T17:19:50.916Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tfanim.com/assets/Environment/Transparent.html</loc>
+    <lastmod>2026-12-24T02:44:46.009Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tfanim.com/assets/Project/Sun Wolf.html</loc>
+    <lastmod>2026-12-31T03:46:49.503Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Character/Red Wolf.html</loc>
-    <lastmod>2026-12-10T19:52:15.017Z</lastmod>
+    <lastmod>2026-12-29T04:33:02.933Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/tos.html</loc>
-    <lastmod>2026-12-10T15:24:54.060Z</lastmod>
+    <loc>https://tfanim.com/extensions/one_hand.html</loc>
+    <lastmod>2026-12-13T23:48:24.961Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/extensions/sticky_gp.html</loc>
-    <lastmod>2026-12-10T15:19:33.931Z</lastmod>
+    <loc>https://tfanim.com/extensions/index.html</loc>
+    <lastmod>2026-12-14T01:57:58.537Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/extensions/listing.html</loc>
-    <lastmod>2026-11-25T23:17:29.020Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tfanim.com/index.html</loc>
-    <lastmod>2026-12-10T19:42:28.694Z</lastmod>
+    <loc>https://tfanim.com/extensions/leap4blender.html</loc>
+    <lastmod>2026-12-13T23:51:48.337Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/art/listing.html</loc>
     <lastmod>2026-11-25T23:08:46.295Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/extensions/leap4blender.html</loc>
-    <lastmod>2026-12-10T15:19:25.681Z</lastmod>
+    <loc>https://tfanim.com/index.html</loc>
+    <lastmod>2026-12-27T17:35:23.587Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/extensions/pcloudstream.html</loc>
     <lastmod>2026-12-10T15:19:43.189Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/extensions/one_hand.html</loc>
-    <lastmod>2026-12-10T15:19:14.030Z</lastmod>
+    <loc>https://tfanim.com/extensions/sticky_gp.html</loc>
+    <lastmod>2026-12-14T01:57:56.376Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/assets/listing.html</loc>
-    <lastmod>2026-12-10T15:15:15.742Z</lastmod>
+    <loc>https://tfanim.com/tos.html</loc>
+    <lastmod>2026-12-31T04:17:53.016Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/assets/Project/Sun Wolf.html</loc>
-    <lastmod>2026-12-10T20:54:28.259Z</lastmod>
+    <loc>https://tfanim.com/assets/index.html</loc>
+    <lastmod>2026-12-29T04:52:45.275Z</lastmod>
   </url>
   <url>
-    <loc>https://tfanim.com/assets/Node/Compositor/Glare Export.html</loc>
-    <lastmod>2026-12-09T02:28:41.645Z</lastmod>
+    <loc>https://tfanim.com/assets/Environment/Sun Vortex.html</loc>
+    <lastmod>2026-12-25T05:55:29.604Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tfanim.com/assets/Environment/Image_or_HDRI.html</loc>
+    <lastmod>2026-12-29T04:35:49.338Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tfanim.com/assets/Node/Compositor/Text Box.html</loc>
+    <lastmod>2026-12-14T08:08:48.633Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Geo/Hair Mask.html</loc>
-    <lastmod>2026-12-10T20:04:29.320Z</lastmod>
+    <lastmod>2026-12-23T02:24:00.867Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Geo/Hair Puff.html</loc>
-    <lastmod>2026-12-10T19:58:18.571Z</lastmod>
+    <lastmod>2026-12-23T15:32:44.339Z</lastmod>
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Shader/Groomviz_versions/Groomviz_v1.html</loc>
@@ -86,6 +98,6 @@
   </url>
   <url>
     <loc>https://tfanim.com/assets/Node/Shader/Groomviz.html</loc>
-    <lastmod>2026-12-10T20:15:26.547Z</lastmod>
+    <lastmod>2026-12-23T01:12:28.529Z</lastmod>
   </url>
 </urlset>

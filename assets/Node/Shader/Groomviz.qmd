@@ -21,12 +21,12 @@ listing:
     mtime: 'Modified'
 ---
 
-This colors hairs based on useful attributes, intended for use while working on a groom.
+Colors hairs with useful attributes to help you while grooming.
 
 ## Modes
 ### Hairtips
 [![](/site_assets/images/hairtip_nodegroup.webp)]{.aside .nomobile}
-Gives a good sense of hair density, volume, and direction while being easy on the eyes.
+Gives a good sense of hair density, volume, length, and direction while being easy on the eyes.
 ![](/site_assets/images/hairtip_example.webp)
 
 ### Tangent
@@ -47,8 +47,8 @@ Another way to visualize hair length. Not as useful but looks cool.
 
 ### Color Attribute
 [![](/site_assets/images/color_attrib_nodegroup.webp)]{.aside .nomobile}
-Color based on the attribute "Color" which you must define with a Store Named Attribute node in geonodes.\
-Below is an example of coloring clumps by their guide.
+Color based on the attribute "Color" which defined by a Store Named Attribute node in geonodes.\
+Below is an example coloring clumps by their guide.
 ![](/site_assets/images/color_attrib_example.webp)
 ![](/site_assets/images/color_attrib_example_nodes.webp)
 
@@ -66,7 +66,7 @@ Click the image and scroll to see more.
 </div>
 
 :::{.nomobile}
-### Other versions
+### Versions
 :::{#vs}
 :::
 :::

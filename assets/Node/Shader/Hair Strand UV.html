@@ -47,6 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../../site_libs/bootstrap/bootstrap-d963cf78b8f781499540ef70ed993aa4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -101,11 +104,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../../../assets/listing.html">
+    <a class="dropdown-item" href="../../../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../extensions/listing.html">
+    <a class="dropdown-item" href="../../../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -182,34 +185,46 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside"><img src="../../../assets/Node/Shader/Hair Strand UV_thumbnails/Nodetree/hair-strand-uv.webp" class="img-fluid"></span></div></div>
+<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="nomobile margin-aside"><img src="../../../site_assets/images/hair_uv_nodegroup.webp" class="img-fluid"></span></div></div>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <p>This nodegroup returns UV coordinates per hair strand. Can be used to apply textures to hair strands!!<br>
-Works in both Cycles and EEVEE. <span style="color:#777">(Obviously not needed in EEVEE’s Strand mode where hairs are 1px thick.)</span></p>
+Works in Cycles and EEVEE.<br><br>
+Here’s an example applying a voronoi texture to hairs. Such close-up detail is absolutely unnecessary, but kind of cool right?</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="../../../site_assets/images/hair_uv_example.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../../../site_assets/images/hair_uv_example.webp" class="img-fluid"></a></p>
+</div>
+</div>
+</div>
 <section id="inputs" class="level2">
 <h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
 <ul>
-<li>U Mode: In all cases, the V (vertical) coordinate is equal to the strand Intercept (i.e.&nbsp;0 at base and 1 at tip). The mode changes the definition of the U coordinate though.
+<li><span class="blue">Mode</span>: In both modes the V (vertical) coordinate is equal to the strand Intercept (i.e.&nbsp;0 at base and 1 at tip).<br>
+As for the U coordinate:
 <ul>
-<li><span style="color:#39f">Incoming</span>: U coordinate is relative to Incoming view vector; 0 at the left of the strand, 1 at the right.</li>
-<li><span style="color:#39f">Custom</span>: U coordinate wraps radially around the strand.</li>
+<li><span class="blue">Incoming</span>: U coordinate is relative to your view; 0 at the left of the strand, 1 at the right.</li>
+<li><span class="blue">Custom</span>: U coordinate wraps radially around the strand.</li>
+<li><a href="../../../site_assets/images/hair_uv_modes.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../../site_assets/images/hair_uv_modes.webp" class="img-fluid" style="width:50.0%"></a></li>
 </ul></li>
-<li><span style="color:#39f">Radial Reference</span>: Only used in <span style="color:#39f">Custom</span> mode. Influences where around each strand the UV seam is.
+<li><span class="blue">Radial Reference</span>: only used in Custom mode. Influences where around each strand the UV seam is.
 <ul>
-<li>Doesn’t really matter what vector you use as long as it’s not (0,0,0). I may recommend using the hairs’ <code>surface_normal</code> attribute, which will tend to hide the UV seam in the inward bend of each hair.</li>
+<li>Doesn’t really matter what vector you use as long as it’s not (0,0,0). I recommend using the hairs’ <code>surface_normal</code> attribute, which will tend to hide the UV seam under each hair.</li>
 </ul></li>
-<li><span style="color:#39f">Scale U/V</span>: multiplies the U/V coordinate by a value.</li>
-<li><span style="color:#39f">Length-normalize</span>: If true, multiplies the V coordinate by hair length. This is to avoid textures being stretched/squished on long/short hairs.
-<ul>
-<li>You’ll likely have to crank up <span style="color:#39f">Scale V</span> to compensate.</li>
-</ul></li>
-<li><span style="color:#39f">Random Offset</span>: If 0, every hair will have the same UV coordinates. If 1 or above, each strand will have a random offset applied to the UV coordinates.</li>
+<li><span class="blue">Scale U/V</span>: multiplies the U/V coordinate by a value.</li>
+<li><span class="blue">Length-normalize</span>: If true, multiplies the V coordinate by hair length to avoid textures being stretched on long hairs and squished on short hairs. You’ll likely have to crank up <span class="blue">Scale V</span> to compensate since hairs are small.</li>
+<li><span class="blue">Random Offset</span>: If 0, every hair will have the same UV coordinates. If 1 or above, each strand will have a random offset applied to the UV coordinates.</li>
 </ul>
-<p>Scale X/Y and Length-normalize are just for convenience, you can achieve the same very simply with a Mapping node.</p>
 </section>
-<section id="notes" class="level2">
-<h2 class="anchored" data-anchor-id="notes">Notes</h2>
-<p>The hair strands look funky when looked at very oblique angles along their length e.g.&nbsp;top-down. <!--There is no way to fix this.--></p>
-<p>The UV coords of bent hairs can twist a bit from the bottom to the top of the strand. Maybe fixable with advanced math (“parallel transport frames” A.K.A. “Bishop frames”, literally sounds like sci-fi nonsense terms lol). However… I don’t feel like it! Anyway, you usually texture strands with a repetitive tilable/noise texture where the twisting isn’t noticable.</p>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>The UV seam of bent hairs may twist slightly, especially if viewed directly from the top down. Maybe fixable with advanced math (<a href="https://toadstorm.com/blog/?p=1168">parallel transport frames</a>). However, the twist is barely noticable so I am unlikely to implement this.</p>
+</section>
+<section id="implementation" class="level2">
+<h2 class="anchored" data-anchor-id="implementation">Implementation</h2>
+<p>Blender does not give us strand UVs directly, but the renderer constructs fake normals (to make hair strands appear cylindrical even if they are a flat strip). This normal is the only available source of strand “left-to-right” information. Thus we reverse reverse-engineer the U coordinate by doing some vector math on the hair normal &amp; tangent.<br>
+<a href="../../../site_assets/images/hair_uv_nodes.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../../../site_assets/images/hair_uv_nodes.webp" class="img-fluid"></a></p>
 
 
 </section>
@@ -633,6 +648,38 @@ Works in both Cycles and EEVEE. <span style="color:#777">(Obviously not needed i
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -1,5 +1,6 @@
 ---
-title: Red Wolf <a href="/assets/Character/CH-Red Wolf.blend">{{< iconify simple-icons:blender >}}</a> <a href='TODO.fbx'>.fbx</a>
+exclude: true
+title: Red Wolf <a href="/assets/Character/CH-Red Wolf.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
 categories: Characters
 #image: '/assets/Character/CH-Wolf_thumbnails/Collection/ch-wolf.webp'
 image: '/site_assets/images/Wolf.webp'
@@ -22,10 +23,8 @@ listing:
     mtime: 'Modified'
 ---
 
-My first character ever! Still working on texturing so it's not a "_red_" wolf yet though.
+My first character! Still working on texturing so it's not quite a "_red_" wolf yet; come back soon!
 
-If you just want the basemesh: [Wolf Basemesh](/assets/Model/Wolf Basemesh.qmd)
-
-### Other versions
+### Versions
 :::{#vs}
 :::

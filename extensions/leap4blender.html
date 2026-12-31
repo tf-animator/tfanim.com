@@ -102,11 +102,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../assets/listing.html">
+    <a class="dropdown-item" href="../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../extensions/listing.html">
+    <a class="dropdown-item" href="../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -186,22 +186,19 @@ ul.task-list li input[type="checkbox"] {
 <p>Remember those LeapMotion hand trackers? Well now you can use them to livestream hand mocap into Blender! Even nowadays with AI, Leap trackers are the best hand mocap you can get for the $10-$100 pricerange. Arguably it’s even better than mocap gloves which are multiple times that price. Unfortunately the company went out of business, but you can still get a device pretty easily. All you need is some patience on EBay.</p>
 <p>The advantage of accellerometer-based devices like gloves over optical devices like Leap, is you don’t have to worry about your palm blocking the device’s line of sight to your fingers. However, if you can work around this limitation, there is no better accuracy than optical mocap. You get sub-milimeter precision and no jittering.</p>
 <p>Demo below (the GIF is at 10FPS which doesn’t do it justice, in reality it’s a smooth 60FPS). <img src="../site_assets/images/leap2.webp" class="img-fluid"></p>
-<section id="todo" class="level3">
-<h3 class="anchored" data-anchor-id="todo">TODO</h3>
-<ul>
-<li>Can’t bundle/redistrib the Leap SDK so I have to make an auto-downloader that grabs the SDK from their site. Has to work for Mac/Linux/Windows (pain)</li>
-<li>Make the “possession” code not laggy and fiddly:
-<ul>
-<li>Don’t check every timer update, only check every now and then.</li>
-<li>Don’t check if the hands haven’t moved</li>
-<li>Make it toggleable so that the user doesn’t accidentlally possess bones when hovering over them</li>
-<li>Also make it so that you have to hold-hover over a bone for some interval before possession happens</li>
-<li>Also make it so that only the “tippiest” bone of each finger is able to possess, before the lower knuckles are allowed to possess.</li>
-</ul></li>
-</ul>
+<!--
+### TODO
+
+* Can't bundle/redistrib the Leap SDK so I have to make an auto-downloader that grabs the SDK from their site. Has to work for Mac/Linux/Windows (pain)
+* Make the "possession" code not laggy and fiddly:
+  * Don't check every timer update, only check every now and then.
+  * Don't check if the hands haven't moved
+  * Make it toggleable so that the user doesn't accidentlally possess bones when hovering over them
+  * Also make it so that you have to hold-hover over a bone for some interval before possession happens
+  * Also make it so that only the "tippiest" bone of each finger is able to possess, before the lower knuckles are allowed to possess.
+-->
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

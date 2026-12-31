@@ -1,8 +1,10 @@
 [
   {
-    "listing": "/assets/Model/Wolf Basemesh.html",
+    "listing": "/prices.html",
     "items": [
-      "/assets/Model/Wolf Basemesh.html"
+      "/assets/Environment/Transparent.html",
+      "/assets/Environment/Image_or_HDRI.html",
+      "/assets/Environment/Sun Vortex.html"
     ]
   },
   {
@@ -12,26 +14,22 @@
     ]
   },
   {
-    "listing": "/extensions/listing.html",
+    "listing": "/extensions/index.html",
     "items": [
       "/extensions/leap4blender.html",
-      "/extensions/pcloudstream.html",
-      "/extensions/sticky_gp.html",
-      "/extensions/one_hand.html"
+      "/extensions/pcloudstream.html"
     ]
   },
   {
-    "listing": "/assets/listing.html",
+    "listing": "/assets/index.html",
     "items": [
+      "/assets/Node/Geo/Topo Marks.html",
       "/assets/Project/Sun Wolf.html",
       "/assets/Node/Shader/Groomviz.html",
       "/assets/Node/Compositor/Glare Export.html",
       "/assets/Node/Shader/Hair Strand UV.html",
       "/assets/Node/Shader/Dog Nose.html",
-      "/assets/Character/Red Wolf.html",
-      "/assets/Model/Wolf Basemesh.html",
       "/assets/Node/Geo/Hair Puff.html",
-      "/assets/Node/Geo/Topo Marks.html",
       "/assets/Node/Geo/Hair Flatten.html",
       "/assets/Node/Geo/Hair Mask.html"
     ]

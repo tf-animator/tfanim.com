@@ -3,6 +3,7 @@ title: (WIP) One Hand
 description: '<a href="https://codeberg.org/tfAnimator/one-hand">Source code</a>'
 #image: /site_assets/images/leapsc.png
 mtime: 2026-11-16
+exclude: true
 ---
 
 Pie menus and special navigation, selection, and transformation controls that let you use Blender with ONLY one hand and a mouse or tablet! You'll probably want an on-screen keyboard to help you type vertex group names, enter numbers, etc., but besides that, trust me, it's epic.

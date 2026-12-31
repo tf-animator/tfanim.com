@@ -10,6 +10,14 @@ code {
   color: #aaa;
 }
 
+.red    {color:#f99}
+.yellow {color:#ff9}
+.green  {color:#9b9}
+.blue   {color:#59d}
+.purple {color:#939}
+.grey   {color:#777}
+.center {text-align:center;}
+
 @media screen and (max-width: 767px) {
   .nomobile  { display: none !important; }
 }
@@ -23,12 +31,12 @@ a { color: skyblue }
 
 .navbar {
   background:
-    linear-gradient(185deg, #000, transparent 20%),
+    linear-gradient(200deg, #000, transparent 10%),
     linear-gradient(0deg, #222);
 }
 .nav-footer {
   background:
-    linear-gradient(-5deg, #000, transparent 20%),
+    linear-gradient(-20deg, #000, transparent 10%),
     linear-gradient(0deg, #222);
 }
 .nav-footer-center { margin-top: 0; margin-bottom: 0; }

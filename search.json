@@ -4,21 +4,21 @@
     "href": "prices.html",
     "title": "Prices",
     "section": "",
-    "text": "$50: 3D artwork, using one of my existing characters or a 3D model I previously made for you.\n\n4k resolution (3840×2160 by default).\n+$20: Alternate format of the same render (adjusted to fit phone screen, profile picture, etc.).\nYour choice of a transparent, image, or panoramic background.\n+$30: Stylized background (e.g. particle effects).\nMore complex backgrounds/environments priced case-by-case.\n+$80: Fur/wings billowing in wind (e.g.)"
+    "text": "There are 6 steps to making a 3D animal:\n1. Body modelling + 2. Fur/feathers/scales + 3. Coloring. Times 2, because head and body are done separately.\nI can alter existing characters for $200 per step, or make a totally new character for $800 (33% discount).\nWings, accessories, etc. beyond a typical quadruped may cost extra depending on complexity.\nOnce I have a character on file, you can commission 3D artwork of it."
   },
   {
     "objectID": "prices.html#turnaround-times",
     "href": "prices.html#turnaround-times",
     "title": "Prices",
     "section": "Turnaround times",
-    "text": "Turnaround times\n\n3D artwork: ~1-2 weeks.\n3D models: ~4-12 weeks depending on whether it is partial or full-body.\n\nTurnaround times vary widely depending on the project’s complexity, but these are roughly what you can expect. I will be able to give a better estimate once I hear your idea."
+    "text": "Turnaround times\n\n3D characters: ~12 weeks.\nStill pieces: ~1-2 weeks, if using a pre-made environment.\n\nTime taken varies depending on project complexity. I can give a better estimate once I hear your idea."
   },
   {
     "objectID": "prices.html#technical-notes",
     "href": "prices.html#technical-notes",
     "title": "Prices",
     "section": "Technical notes",
-    "text": "Technical notes\n\n3D model topology will be suitable for animation, but not necessarily videogames/VRChat.\n3D models come with a Rigify rig. If you plan to make your own Blender animations with it and require more functionality, let me know and we can discuss further."
+    "text": "Technical notes\n\n3D model topology will be suitable for animation, but probably not videogames/VRChat.\n3D models come with a Rigify rig. If you plan to make your own Blender animations with it and require more functionality, let me know and we can discuss further."
   },
   {
     "objectID": "assets/Node/Shader/Dog Nose.html",
@@ -35,158 +35,137 @@
     "text": "Implementation\nTo get voronoi cells, you can either use “Distance to Edge” mode, or subtract “F1” mode from “Smooth F1” mode.\nThe former approach has edges that look too sharp. The latter has rounder edges but suffers occassional gaps.\nTo get the best of both worlds, I compute both and Overlay them."
   },
   {
-    "objectID": "assets/Node/Shader/Dog Nose.html#areas-for-improvement-for-future-version",
-    "href": "assets/Node/Shader/Dog Nose.html#areas-for-improvement-for-future-version",
-    "title": "Dog Nose ",
-    "section": "Areas for improvement for future version:",
-    "text": "Areas for improvement for future version:\n\nFiner control over the of the voronoi bumps’ bevel/profile (using a closure input w/ a float curve node?)\nFiner control over the depth of the divots at the center of each voronoi cell\nFiner control over ravine shinyness individually\nAlso add a control for an overall shiny coat of moisture, like a clearcoat\nSupport displacement\nRavines too straight. Add noise to make them waver a little (or better, distort the voronoi’s texture coords)\nSSS needs a lot more tuning (I just slapped it on last minute so pink noses don’t look like total garbage)\nLayering of multiple scales of microbumps with a repeat zone?\nMaybe I can somehow eliminate one of the voronoi noise texture nodes to make it more performant"
-  },
-  {
-    "objectID": "assets/Node/Shader/Hair Strand UV.html",
-    "href": "assets/Node/Shader/Hair Strand UV.html",
-    "title": "Hair Strand UV ",
-    "section": "",
-    "text": "This nodegroup returns UV coordinates per hair strand. Can be used to apply textures to hair strands!!\nWorks in both Cycles and EEVEE. (Obviously not needed in EEVEE’s Strand mode where hairs are 1px thick.)"
-  },
-  {
     "objectID": "assets/Node/Shader/Hair Strand UV.html#inputs",
     "href": "assets/Node/Shader/Hair Strand UV.html#inputs",
     "title": "Hair Strand UV ",
     "section": "Inputs",
-    "text": "Inputs\n\nU Mode: In all cases, the V (vertical) coordinate is equal to the strand Intercept (i.e. 0 at base and 1 at tip). The mode changes the definition of the U coordinate though.\n\nIncoming: U coordinate is relative to Incoming view vector; 0 at the left of the strand, 1 at the right.\nCustom: U coordinate wraps radially around the strand.\n\nRadial Reference: Only used in Custom mode. Influences where around each strand the UV seam is.\n\nDoesn’t really matter what vector you use as long as it’s not (0,0,0). I may recommend using the hairs’ surface_normal attribute, which will tend to hide the UV seam in the inward bend of each hair.\n\nScale U/V: multiplies the U/V coordinate by a value.\nLength-normalize: If true, multiplies the V coordinate by hair length. This is to avoid textures being stretched/squished on long/short hairs.\n\nYou’ll likely have to crank up Scale V to compensate.\n\nRandom Offset: If 0, every hair will have the same UV coordinates. If 1 or above, each strand will have a random offset applied to the UV coordinates.\n\nScale X/Y and Length-normalize are just for convenience, you can achieve the same very simply with a Mapping node."
+    "text": "Inputs\n\nMode: In both modes the V (vertical) coordinate is equal to the strand Intercept (i.e. 0 at base and 1 at tip).\nAs for the U coordinate:\n\nIncoming: U coordinate is relative to your view; 0 at the left of the strand, 1 at the right.\nCustom: U coordinate wraps radially around the strand.\n\n\nRadial Reference: only used in Custom mode. Influences where around each strand the UV seam is.\n\nDoesn’t really matter what vector you use as long as it’s not (0,0,0). I recommend using the hairs’ surface_normal attribute, which will tend to hide the UV seam under each hair.\n\nScale U/V: multiplies the U/V coordinate by a value.\nLength-normalize: If true, multiplies the V coordinate by hair length to avoid textures being stretched on long hairs and squished on short hairs. You’ll likely have to crank up Scale V to compensate since hairs are small.\nRandom Offset: If 0, every hair will have the same UV coordinates. If 1 or above, each strand will have a random offset applied to the UV coordinates."
   },
   {
-    "objectID": "assets/Node/Shader/Hair Strand UV.html#notes",
-    "href": "assets/Node/Shader/Hair Strand UV.html#notes",
+    "objectID": "assets/Node/Shader/Hair Strand UV.html#limitations",
+    "href": "assets/Node/Shader/Hair Strand UV.html#limitations",
     "title": "Hair Strand UV ",
-    "section": "Notes",
-    "text": "Notes\nThe hair strands look funky when looked at very oblique angles along their length e.g. top-down. \nThe UV coords of bent hairs can twist a bit from the bottom to the top of the strand. Maybe fixable with advanced math (“parallel transport frames” A.K.A. “Bishop frames”, literally sounds like sci-fi nonsense terms lol). However… I don’t feel like it! Anyway, you usually texture strands with a repetitive tilable/noise texture where the twisting isn’t noticable."
+    "section": "Limitations",
+    "text": "Limitations\nThe UV seam of bent hairs may twist slightly, especially if viewed directly from the top down. Maybe fixable with advanced math (parallel transport frames). However, the twist is barely noticable so I am unlikely to implement this."
+  },
+  {
+    "objectID": "assets/Node/Shader/Hair Strand UV.html#implementation",
+    "href": "assets/Node/Shader/Hair Strand UV.html#implementation",
+    "title": "Hair Strand UV ",
+    "section": "Implementation",
+    "text": "Implementation\nBlender does not give us strand UVs directly, but the renderer constructs fake normals (to make hair strands appear cylindrical even if they are a flat strip). This normal is the only available source of strand “left-to-right” information. Thus we reverse reverse-engineer the U coordinate by doing some vector math on the hair normal & tangent."
   },
   {
     "objectID": "assets/Node/Geo/Hair Flatten.html",
     "href": "assets/Node/Geo/Hair Flatten.html",
     "title": "Hair Flatten ",
     "section": "",
-    "text": "Makes hair lay approximately flat along the surface mesh.\nUseful to fake wetness or hair being pressed down, without heavy physics simulation.\nA Restore Curve Segment Length node can be useful after this.\nFlattening hairs is an inexact science, so there are a few inputs to help fudge it into looking as nice as possible.\n\nResting Surface\nCheck/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.\nThe former is recommended for stability during animation.\n\n\nFactor\nMix factor between the hair’s original position and flattened position.\n\n\nGeoProxiness\nThis is the amount to which the hairs are shrunkwrap to the surface mesh (after some initial approximate flattening). This has pros and cons.\n+ Gets the hair to lay really flat.\n- Tips of hairs can jump across gaps and stick to the wrong part of the surface.\n- Roughly triples the performance cost. (If GeoProxiness == 0, it is skipped to avoid the the performance hit.)\nIf you’re trying to emulate wetness, in areas like the tip of a tail you want a droopy clump, not sticking to surface. GeoProxiness works against you here. Therefore, you may want to use a vertex group as input to remove GeoProxiness influence in the tip of the tail.\n\n\nSurface Offset\nLifts the hairs off the surface mesh a little bit (except for the hair root points). A little bit of helps avoid intersection."
+    "text": "Makes hair lay approximately flat along the surface mesh.\nUseful to fake wetness or hair being pressed down, without heavy physics simulation.\nA Restore Curve Segment Length node can be useful after this.\nFlattening hairs is an inexact science, so there are a few inputs to help fudge it into looking as nice as possible."
   },
   {
-    "objectID": "assets/Node/Geo/Topo Marks.html",
-    "href": "assets/Node/Geo/Topo Marks.html",
+    "objectID": "assets/Node/Geo/Hair Flatten.html#inputs",
+    "href": "assets/Node/Geo/Hair Flatten.html#inputs",
+    "title": "Hair Flatten ",
+    "section": "Inputs",
+    "text": "Inputs\n\nResting Surface: Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.\nThe former is recommended for stability during animation.\nFactor: Mix factor between the hair’s original position and flattened position.\nGeoProxiness: This is the amount to which the hairs are shrunkwrap to the surface mesh (after some initial approximate flattening). This has pros and cons.\n\n+ Gets the hair to lay really flat.\n\n- Tips of hairs can jump across gaps and stick to the wrong part of the surface.\n\n- Roughly triples performance cost. (If GeoProxiness == 0, it is skipped to avoid the the performance hit.)\nIf you’re trying to emulate wetness, in areas like the tip of a tail you want a droopy clump, not sticking to surface. GeoProxiness works against you here. Therefore, you may want to use a vertex group as input to remove GeoProxiness influence in the tip of the tail.\n\nSurface Offset: Lifts the hairs off the surface mesh a little bit (except for the hair root points). A little bit helps avoid intersection."
+  },
+  {
+    "objectID": "assets/Node/Geo/Topo Marks.html#pole-mark-modes",
+    "href": "assets/Node/Geo/Topo Marks.html#pole-mark-modes",
     "title": "Topo Marks ",
-    "section": "",
-    "text": "This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.\nFor colors to show, create a color attribute named Color, and select it. Then in Solid view viewport shading options, set Object color to Attribute."
+    "section": "Pole Mark modes",
+    "text": "Pole Mark modes\n\n\n\n\n\n\nRed = 3-pole\nYellow = 5-pole\nGreen = 6-pole\nBlack = ≥7pole"
+  },
+  {
+    "objectID": "assets/Node/Geo/Topo Marks.html#loop-color-modes",
+    "href": "assets/Node/Geo/Topo Marks.html#loop-color-modes",
+    "title": "Topo Marks ",
+    "section": "Loop Color modes",
+    "text": "Loop Color modes\n\nIndividual loop\n\nRandom: Gives every faceloop a random color. Can give a better idea of how faceloops wrap around the mesh, even just looking from one angle.\n\nGrouped by length: gives every faceloop a random color, but grouped by faceloop length. The most useful mode.\n\nNo poles touched: colors faceloops that never touch a pole. More color == simpler cylinder-like topology."
+  },
+  {
+    "objectID": "assets/Node/Geo/Topo Marks.html#highlight-modes",
+    "href": "assets/Node/Geo/Topo Marks.html#highlight-modes",
+    "title": "Topo Marks ",
+    "section": "Highlight modes",
+    "text": "Highlight modes\nCan be used in combination with a color mode.\n\nFace area: useful to check face area uniformness.\n\nLoop length: useful to identify any unintentionally long faceloops, such as a spiral loop running up a limb."
   },
   {
     "objectID": "assets/Node/Geo/Topo Marks.html#usage-during-retopology",
     "href": "assets/Node/Geo/Topo Marks.html#usage-during-retopology",
     "title": "Topo Marks ",
     "section": "Usage during retopology",
-    "text": "Usage during retopology\n\nMake a vertex group called pole_weight, and select it in the vertex group listing.\n\nSet the Topo Marks modifier to be visible in edit mode, but not on cage.\n\nIn edit mode, turn on solid view, and the Retopology & Vertex Group Weights overlays.\n\nPut a subdivision modifier before the Topo Marks modifier, and enable it for edit mode.\nSimple mode and 1 subdiv level is sufficient.\n\nSet the topo marks Show Poles mode to Cyl, with sufficient cylinder height so that it doesn’t disappear behind the Retopology overlay.\n\nNow poles and n-gons/tris are marked in real-time as you retopologize! (Since #-gons become #-poles when subdivided and we added a subdivision modifier, n-gons and tris become marked with a cylinder at the center of the face.)"
+    "text": "Usage during retopology\n\nMake a vertex group called pole_weight, and select it in the vertex group listing.\n\nSet the Topo Marks modifier to be visible in edit mode, but not on cage.\n\nIn edit mode, turn on solid view, and the Retopology & Vertex Group Weights overlays.\n\nPut a subdivision modifier before the Topo Marks modifier, and enable it for edit mode.\nSimple mode and 1 subdiv level is sufficient.\n\nSet the topo marks Show Poles mode to Cyl, with sufficient cylinder height so that it doesn’t disappear behind the Retopology overlay.\n\nNow poles and n-gons/tris are marked in real-time as you retopologize! (#-gons become #-poles when subdivided. We added a subdivision modifier, so n-gons and tris become marked at the center of their face.)"
   },
   {
-    "objectID": "assets/Model/Wolf Basemesh.html",
-    "href": "assets/Model/Wolf Basemesh.html",
-    "title": "Wolf Basemesh  .obj",
+    "objectID": "assets/Node/Geo/Topo Marks.html#implementation",
+    "href": "assets/Node/Geo/Topo Marks.html#implementation",
+    "title": "Topo Marks ",
+    "section": "Implementation",
+    "text": "Implementation\nThese nodes are a doozy! The most confusing part the edgeloop detection at the beginning.\nHow do you detect an edgeloop? Assume a quad-only mesh. The idea is to create a couple mesh lines for each vertex of the mesh, and set the position of the two ends of each mesh line to the index of the vertex’s 1st+3rd edge or 2nd+4th edge (the two directions along which an edgeloop can run). Yes, set the position to the index. That doesn’t make any sense right? But now we can Merge by Distance, and suddenly, we have Mesh Islands representing the edgeloops! After that, we just need to set the positions back to the original vertex positions, and we can transfer the edgeloop (mesh island index) information back onto the original mesh via Sample Nearest.\nIt’s confusing, but hopefully this opens your mind to the power of this Merge by Distance + Mesh Island idea — you can temporarily set points’ position to any attribute then Merge By Distance to create groups."
+  },
+  {
+    "objectID": "assets/Node/Compositor/Glare Export.html",
+    "href": "assets/Node/Compositor/Glare Export.html",
+    "title": "Glare Export ",
     "section": "",
-    "text": "This is my first model! It is modeled to the proportions of a red wolf, which are slightly smaller and lankier.\n\nOther versions\n\n\n\n\n\n\n \n\n\n\nLinks\n\n\n\nBlender Ver.\n\n\n\nChanges\n\n\n\nModified\n\n\n\n\n\n\n\n\nv1\n\n\nWolf Basemesh  .obj\n\n\n3.5+\n\n\nInitial release:Basemesh, UVMap, fur, Rigify rig.No oral cavity.\n\n\n2026-11-25\n\n\n\n\n\n\nNo matching items"
+    "text": "Manipulate the alpha mask to export a transparent image with glare."
+  },
+  {
+    "objectID": "assets/Node/Compositor/Glare Export.html#inputs",
+    "href": "assets/Node/Compositor/Glare Export.html#inputs",
+    "title": "Glare Export ",
+    "section": "Inputs",
+    "text": "Inputs\n\nExtra Spread: adds some extra spread to the alpha mask to capture even more of the glare. But beware, high values may darken the edges and look bad (especially on light backgrounds). Try to increase the strength/size of the glare in the Glare node itself before depending too much on this Extra Spread."
+  },
+  {
+    "objectID": "assets/Node/Compositor/Glare Export.html#example",
+    "href": "assets/Node/Compositor/Glare Export.html#example",
+    "title": "Glare Export ",
+    "section": "Example",
+    "text": "Example\nSometimes it helps to use the group multiple times. Here the particles should have red Sun Beams, but with only one Glare Export node they’re still a bit washed out. After applying a second Glare Export targetted at the problem and adding the alpha channels, you can see the red streaks much better."
+  },
+  {
+    "objectID": "assets/Node/Compositor/Glare Export.html#implementation",
+    "href": "assets/Node/Compositor/Glare Export.html#implementation",
+    "title": "Glare Export ",
+    "section": "Implementation",
+    "text": "Implementation\nThe Glare node itself does not affect the alpha channel. However, after applying glare we can take the alpha channel and mix in some extra white where the colors in the image are bright (presumably where the glare is). This mixing step is repeated a couple times to get a smoother falloff. It’s not an exact science or anything, but it works! \nInitial implementation stolen from https://blender.stackexchange.com/a/337771."
+  },
+  {
+    "objectID": "assets/Environment/Transparent.html",
+    "href": "assets/Environment/Transparent.html",
+    "title": "Transparent",
+    "section": "",
+    "text": "It’s see-through! That’s about it."
+  },
+  {
+    "objectID": "assets/Project/Sun Wolf.html#sappy-intro",
+    "href": "assets/Project/Sun Wolf.html#sappy-intro",
+    "title": "Sun Wolf ",
+    "section": "Sappy intro",
+    "text": "Sappy intro\nI always wanted to be an animator, but doubt made me pursue biology + programming instead (which I also love, but still). Then I found 3D art, the perfect intersection of all my interests. I absorbed many tutorials over the years and began thinking about it constantly. But I have no art talent, and art isn’t a stable career.\nThen academic funding cuts + A.I. happened, and suddenly science & software aren’t stable either. By now I knew enough 3D to make what I wanted… except the artsy parts like sculpting and texturing. If only I could sculpt my own stuff instead of relying on free models online. I’d be unstoppable… so I gave art a shot.\n\n\n\nI bought VFXGrace’s animal creation course. And I learned anyone can do art! The most important thing is to carefully study good references and keep turning your piece over, continually identifying what looks bad and why, and compare to reference to help fix it. With this and patience, you literally cannot lose. I was blown away by my first sculpt. My anatomy isn’t perfect but I’m still very proud and have no doubt I could learn to draw now as well. Reference analysis is everything.\nI love 3D with all my heart, and with this newfound confidence I’m determined to make it my career one way or another, so expect more from me!"
+  },
+  {
+    "objectID": "assets/Project/Sun Wolf.html#technical-breakdown",
+    "href": "assets/Project/Sun Wolf.html#technical-breakdown",
+    "title": "Sun Wolf ",
+    "section": "Technical breakdown",
+    "text": "Technical breakdown\n\nFur Color\nInspiration for this piece came from experimenting with coloring fur by different attributes to help me groom. I mapped a rainbow gradient to the hair and it looked cool, like rays of light. I want to make a realistic wolf, but haven’t finished texturing and I was itching to make an artpiece already! So I figured I could make something stylized using these colors. \n\n\nFur Styling\nMy general approach is Interpolate -&gt; big Clumps -&gt; small Clumps -&gt; length variation. Then it’s just a matter of doing arithmetic on some vertex groups to adjust each modifier’s intensity on this or that bodypart.\n \nFrizz was not done in geonodes but in the shader using vertex displacement. This is a special EEVEE-only trick; under the hood hairs are instances, and only rasterizing renderers can do per-instance displacement. All my hairs are only 3 vertices, but with the Set Spline Resolution node set to 20, this becomes 60 per hair on GPU. Thus can I get a ridiculous amount of bends in the strands for that nice wooly look, yet without my laptop exploding.\n \n\nThis project opened my eyes to the power of EEVEE for fur. I definitely want to implement other hair modifiers like Curl and Roll as shaders in the future.\n\n\nWind\n\n\n\nThe wind is done by puffing the hairs using a scrolling wave texture as the mask. I made a 2nd UVmap specifically for this wave texture and rotated the UVs to direct the ripples away from the sun in the center.\n\n\n\n\n\n\n\nHere’s the gist of the hair puff nodegroup:\n\n\n\nHeat Distortion\n\n\n\nThis is a compositor Displace node with an upwards-scrolling noise texture. The effect is masked to only the hair tips. \n\n\n\n\n\n\n\n\n\nI had an issue with the Displace node, where the outline of the original location of the fur was still visible. Reducing the pixel filter size to 0 fixes it, but that makes the render too crunchy. Instead, I used the Dilate node to widen the mask slightly and that worked ok.\n\n\n\n\n\n\n\n\nLighting\nThe frontal light is the the built-in sunrise.exr HDRI.\nThe fur is backlit by a single strong white point light. The light has radius to avoid harsh shadows. I really wanted to turn the fur’s shadows off because it doubled my rendertime, so I explored ways to light non-selfshadowing fur:\n\n\n\nI compared Subsurface Scattering (SSS) vs. the Translucent BSDF. Translucency had a harsh shadow terminator. SSS has a nicer terminator, easily adjustable with the SSS’s Scale input. I was expecting SSS to be expensive but surprisingly rendertime/noisiness was not so different. SSS wins!\n\n\n\n\n\n\n\nThen I tried a Diffuse BSDF + replacing the hair normals with the mesh’s surface normals. This is a popular trick for stylized fur. Problem is often hairtips stick out beyond the silhouette of the body and should be catching the light even when the body isn’t. SSS wins again!\n\n\n\n\n\n\nIn the end, I mixed custom normal diffuse and SSS shaders together. The SSS contributes the backlight but looks too flat in the frontal light by itself. \n\n\nEyes\nThe eyes are a textured ball with a transparent cornea around it. Cool trick: make a simple hand-painted texture, extract the R/G/B channel (whichever looks coolest), and use that as the bumpmap. Free detail!\n(Left: Base texture. Middle: blue (Z) channel. Right: Final result.)\n   \n\nThe eyes are lit by a single point light using light linking. This way I had full control over those two little white dots on the eyes — they’re the two most important pixels in the image! The shape of the cornea mesh is also important.\nLittle problem I ran into: I had to increase EEVEE’s raytracing resolution to 1:1 otherwise the eyes became foggy.\n\n\nNose\nProcedural material using voronoi, more details here: Dog Nose. This is how it looks up close:\n\n\n\nBackground Particles\nParticles made using the Insydium NeXus add-on, inspired by the tutorial below. I hate to use paid add-ons because it makes things harder to share, but this one is just so tasty… I am very conflicted. Anyways the setup is an nxEmitter disk emitting outwards, with nxTurbulence and nxRotate modifiers. The particles have the simplest possible emission material. \n\n\nSeamless looping\n\n\n\nI just crossfade the whole animation to itself a 21 frames in the past (which happens to be the period of one wind ripple in the fur). I tried masking the crossfade with noise as shown here so it would be less noticable, but actually a uniform crossfade looked better.\n\n\n\n\n\n\n\n\n\nPosing\nThe rig is a simple Rigify rig with a Corrective Smooth slapped ontop. I spent little time on it because I’m making a custom rig later anyway.\nEven with Blender 5.2’s improved Hair Dynamics modifier, I still ended up with some intersecting fur. I discovered puffing the fur where the mesh has strong concave curvature is a great band-aid.\n\n\nColor grading\nAt first I was a hater. “Grading can’t be that important. It’s just pushing some sliders around right? I can’t believe it’s some peoples’ entire job. But fine I guess I’ll learn a little about—wait OH MY GOsh that looks SO much better”\n \nThat was the improvement from a single Color Balance node!\nThen I switched to the ACES2.0 view transform and added more nodes….\n  \n The particles are greatly improved, but honestly I prefer the fur on the left. View transforms like ACES compress highlights so bright values don’t clip, to retain detail in bright areas. However, this guy is in front of the sun, the backlit fur should be clipping! IMO, left looks closer to what you would see with your own eyes, whereas right has that Hollywood “look”. Maybe I have bad taste but I think I’ll grade inside the Standard view transform next time.Example of backlit fur clipping to pure white: \n\n\nGlare\nOf course I threw a ton of Bloom on there because everyone knows more bloom = more better. Then Ghosts were critical to make the center look like the sun. Finally, the particles get red-tinted Sun Beams which I think look fabulous. The Glare node absolutely carries the piece.\n \nAlso turns out exporting images with glare is not straightforward. I made a nodegroup for this: Glare Export\n\n\nRendering and Optimization\nRendered with EEVEE. This is necessary because I’m on a laptop, and hitting render and immediately seeing how the final thing looks is very important to my speed and morale. On my M1 MacBook Pro I got my rendertime to &lt;8s/frame at 4k resolution (&lt;3s without the frizz shader).\nI don’t know much rendering theory, I just did random tests adjusting resolution, sample count, and pixel filter size until I got best quality in least time. I kept the pixel filter small (1px) and didn’t use denoising because those smoothed away nose and eye detail — I could’ve used a mask or separate layers for that but the extra work+rendertime was not worth it to me.\nTo optimize filesize, I rendered to .png then used avifenc sunwolf{01..21}.png sunwolf.avif to convert it to animated .avif which is the best image format for web AFAIK. I fiddled with settings for hours and finally managed to get pretty decent quality in 5.5MB."
+  },
+  {
+    "objectID": "assets/Project/Sun Wolf.html#conclusion",
+    "href": "assets/Project/Sun Wolf.html#conclusion",
+    "title": "Sun Wolf ",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nThe project file is CC0 license if you want it: . There are no big textures so the whole thing is only 5MB! The Insydium NeXus addon is required to animate the particles, but I baked them at a frame so you can at least render stills. Just open and press F12.\nThank you for reading. I hope this made you feel something or learn something. Onto the next!"
   },
   {
     "objectID": "assets/Character/Red Wolf.html",
     "href": "assets/Character/Red Wolf.html",
-    "title": "Red Wolf  .fbx",
+    "title": "Red Wolf ",
     "section": "",
-    "text": "My first character ever! Still working on texturing so it’s not a “red” wolf yet though.\nIf you just want the basemesh: Wolf Basemesh\n\nOther versions\n\n\n\n\n\n\n \n\n\n\nLinks\n\n\n\nBlender Ver.\n\n\n\nChanges\n\n\n\nModified\n\n\n\n\n\n\n\n\nv1\n\n\nRed Wolf  .fbx\n\n\n3.5+(uses hair nodes)\n\n\nInitial release:Basemesh, UVMap, fur, Rigify rig.No oral cavity.\n\n\n2026-11-25\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "tos.html",
-    "href": "tos.html",
-    "title": "Terms of Service",
-    "section": "",
-    "text": "✓ 3D animal art and models (non-anthropomorphic animals only, but I can quadruped-ify anthro characters)\n~ Copyrighted characters (depends on the copyright owner’s fan art policy)\n✕ NSFW\n\nCharacters must have an established design (i.e. a refsheet or real-life photos)."
-  },
-  {
-    "objectID": "tos.html#will-wont",
-    "href": "tos.html#will-wont",
-    "title": "Terms of Service",
-    "section": "",
-    "text": "✓ 3D animal art and models (non-anthropomorphic animals only, but I can quadruped-ify anthro characters)\n~ Copyrighted characters (depends on the copyright owner’s fan art policy)\n✕ NSFW\n\nCharacters must have an established design (i.e. a refsheet or real-life photos)."
-  },
-  {
-    "objectID": "tos.html#rights",
-    "href": "tos.html#rights",
-    "title": "Terms of Service",
-    "section": "Rights",
-    "text": "Rights\nYou retain copyright of your character concepts of course, but I reserve the right to release assets and project files resulting from your commission under a CC0 (public domain) license. If you wish to remain anonymous you can choose to not be credited as a sponsor. If your character is recognizable I can make a separate anonymized version for public release with fur recolored, unique accessories removed, etc. (this has no extra cost).\nYou are free to use the commission result for commercial purposes. Attribution is appreciated but not required; however, if you make edits to the artwork then please do not publicly attribute me."
-  },
-  {
-    "objectID": "tos.html#typical-process",
-    "href": "tos.html#typical-process",
-    "title": "Terms of Service",
-    "section": "Typical Process",
-    "text": "Typical Process\n\nYou fill out the commission form (recommended), or email/message me.\nI reply and we reach agreement on the price, terms, expected product, and turnaround time.\nI send you an invoice via PayPal or Stripe to pay 50% upfront. Once paid, I begin work.\nAfter some time I send WIP renders at the following stages, asking for revision comments:\n\n3D models:\n\nFirst pass (1 revision round) (e.g.)\nColor and detailing (1 revision round) (e.g.)\n\nPosed renders:\n\nPosing (1 revision round) (e.g.)\nPost-processing (1 revision round) (e.g.)\nPieces including animation or complex environments may get additional rounds.\n\n\nWhen done, I send a low-ish resolution, watermarked sample for final approval.\nIf you’re happy with it, you pay the remaining 50%, and then I send you the unmarked full-res product."
-  },
-  {
-    "objectID": "tos.html#revisions",
-    "href": "tos.html#revisions",
-    "title": "Terms of Service",
-    "section": "Revisions",
-    "text": "Revisions\nDon’t hesitate to be detailed in your revision notes! :)\nPlease describe all desired changes in one email/message so I can do them together more efficiently.\nBeyond the free revisions, an extra minor revision costs $20 USD. (Max 3 extra paid revisions per commission.)\nRevisions that need to be made due to failure to supply relevant info (e.g. descriptive text, reference photos, or refsheet) until after the commission has started will incur a fee relative to the amount of work needed to amend the commission to specifications."
-  },
-  {
-    "objectID": "tos.html#refunds",
-    "href": "tos.html#refunds",
-    "title": "Terms of Service",
-    "section": "Refunds",
-    "text": "Refunds\nFull refunds are available before the following breakpoints (I’ll remind you):\n\n3D models: Before starting the first revision round.\nPosed renders: Before moving on from the posing stage.\nAnimations: TBD \n\nI reserve the right to cancel the commission due to breach of these terms, poor communication, or inappropriate behavior on part of the commissioner. If cancellation occurs before the above breakpoints, I issue a full refund. Otherwise, I may issue a partial refund if the piece is still less than 50% finished.\nIf I am delayed or realize I mispredicted the turnaround time, I will let you know as soon as possible and offer a more generous partial refund in case you wish to cancel. In the unlikely event I need to cancel for my own personal reasons (my own fault or emergency), I refund in full."
-  },
-  {
-    "objectID": "tos.html#previous-versions",
-    "href": "tos.html#previous-versions",
-    "title": "Terms of Service",
-    "section": "Previous versions",
-    "text": "Previous versions\nSee here for a log of how these terms have changed. The latest version existing prior to a commission’s start date, are the terms that apply to that commission."
-  },
-  {
-    "objectID": "extensions/sticky_gp.html",
-    "href": "extensions/sticky_gp.html",
-    "title": "(WIP) Sticky GP",
-    "section": "",
-    "text": "Lets you draw Grease Pencil on a deformed mesh, and have it stick as the mesh deforms further.\nHow it works: similar to the hair system, it simply records the UV coordinate of the mesh where a GP point is drawn. Then there is an accompanying geonodes group that sets the position of each GP point to the 3D position corresponding to that UV coordinate. It’s so simple, and I’ve seen so many people ask for this functionality, and yet no one has done it yet as far as I can tell?! There are a few solutions out there but they all require you to draw on the resting position of the mesh. There was a PR for a GP surface deform modifier a couple years ago, but it fizzled out.\nEspecially in combination with the Build modifier allows you to animate vertex groups in a very art-directible way!"
-  },
-  {
-    "objectID": "extensions/listing.html",
-    "href": "extensions/listing.html",
-    "title": "Blender Extensions",
-    "section": "",
-    "text": "Add https://extensions.tfanim.com as a remote extensions repo to download/update directly from Blender!\nNOTE: None of these are complete yet, but you can still read a bit about them. Check again in a couple months and hopefully at least One Hand will be ready enough for a v1.0 release.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n(WIP) Leap 4 Blender\n\n\nSource code\n\n\n\n\n\n\n\n\n\n\n\n\n(WIP) pCloudstream\n\n\nSource code\n\n\n\n\n\n\n\n\n\n\n(WIP) Sticky GP\n\n\nSource code\n\n\n\n\n\n\n\n\n\n\n(WIP) One Hand\n\n\nSource code\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "tfAnimator",
-    "section": "",
-    "text": "Welcome to my site! I am an aspiring 3D animal artist. Currently I’m figuring out how to make animal transformation animations. In the meantime, I take commissions for regular 3D animal art (pet portraits, furry art, etc.). I release everything I can for free under a CC0/Public Domain license, enjoy!\nYour commissions sponsor new free assets for everyone.\n\n\n\nTechnical breakdown"
-  },
-  {
-    "objectID": "art/listing.html",
-    "href": "art/listing.html",
-    "title": "tfAnimator",
-    "section": "",
-    "text": "TODO: a collage of art I’m most proud of arranged nicely, as lightbox figures. Followed by a Quarto listing of all the art. You can put a listing after the main content like this https://quarto.org/docs/websites/website-listings.html#listing-location Or maybe I’ll find a better idea. But, yeah this seems like it could be cool."
-  },
-  {
-    "objectID": "extensions/leap4blender.html",
-    "href": "extensions/leap4blender.html",
-    "title": "(WIP) Leap 4 Blender",
-    "section": "",
-    "text": "Remember those LeapMotion hand trackers? Well now you can use them to livestream hand mocap into Blender! Even nowadays with AI, Leap trackers are the best hand mocap you can get for the $10-$100 pricerange. Arguably it’s even better than mocap gloves which are multiple times that price. Unfortunately the company went out of business, but you can still get a device pretty easily. All you need is some patience on EBay.\nThe advantage of accellerometer-based devices like gloves over optical devices like Leap, is you don’t have to worry about your palm blocking the device’s line of sight to your fingers. However, if you can work around this limitation, there is no better accuracy than optical mocap. You get sub-milimeter precision and no jittering.\nDemo below (the GIF is at 10FPS which doesn’t do it justice, in reality it’s a smooth 60FPS). \n\nTODO\n\nCan’t bundle/redistrib the Leap SDK so I have to make an auto-downloader that grabs the SDK from their site. Has to work for Mac/Linux/Windows (pain)\nMake the “possession” code not laggy and fiddly:\n\nDon’t check every timer update, only check every now and then.\nDon’t check if the hands haven’t moved\nMake it toggleable so that the user doesn’t accidentlally possess bones when hovering over them\nAlso make it so that you have to hold-hover over a bone for some interval before possession happens\nAlso make it so that only the “tippiest” bone of each finger is able to possess, before the lower knuckles are allowed to possess."
-  },
-  {
-    "objectID": "extensions/pcloudstream.html",
-    "href": "extensions/pcloudstream.html",
-    "title": "(WIP) pCloudstream",
-    "section": "",
-    "text": "Use an XBox Kinect to stream a 3D pointcloud directly into Blender, live!\nThe USB bandwidth of a single computer is limited, so I’m making it so that you can send data from Kinects connected to other computers over your local network.\nCurrently I can stream at about 5FPS. However, there are many optimizations still up for grabs:\n\nDon’t send dead points where xyz==0,0,0. These happen when a surface is too close/far to the Kinect.\nOptions to quantize XYZ and RGB data\nRandomly cull some proportion of the points before sending.\nSend info from the receiver (running Blender) to the senders (connected to Kinects) to:\n\nCull outside a camera’s frustom\nCull outside a certain box area (e.g. to only send a pointcloud of your body and not the walls of the room)\nCull points of a certain color (e.g. to precisely cull a room’s floor even if it is touching your feet)\n\nFix the memory leak in my current implementation…\n\nOverall these optimizations should easily quadruple the FPS at least, so I’m optimistic about being able to livestream pointclouds at high framerates and low performance cost.\nHere’s a picture of my room streamed into Blender. (The ugly striping will go away once I implement vsync.)"
+    "text": "My first character! Still working on texturing so it’s not quite a “red” wolf yet; come back soon!\n\nVersions\n\n\n\n\n\n\n \n\n\n\nLinks\n\n\n\nBlender Ver.\n\n\n\nChanges\n\n\n\nModified\n\n\n\n\n\n\n\n\nv1\n\n\nRed Wolf \n\n\n3.5+(uses hair nodes)\n\n\nInitial release:Basemesh, UVMap, fur, Rigify rig.No oral cavity.\n\n\n2026-11-25\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "extensions/one_hand.html",
@@ -196,53 +175,144 @@
     "text": "Pie menus and special navigation, selection, and transformation controls that let you use Blender with ONLY one hand and a mouse or tablet! You’ll probably want an on-screen keyboard to help you type vertex group names, enter numbers, etc., but besides that, trust me, it’s epic.\nInspired by Flow Navigation. I LOVE that addon (I recommend at least trying out the free Lite version, it will change your life). However, I had to edit it a bit to get it exactly how I want, plus it lags my viewport and I found its UI annoying. I wanted my own simpler alterative."
   },
   {
-    "objectID": "assets/listing.html",
-    "href": "assets/listing.html",
-    "title": "3D Assets (CC0 license)",
+    "objectID": "extensions/index.html",
+    "href": "extensions/index.html",
+    "title": "Blender Extensions",
     "section": "",
-    "text": "Blender users: add https://assets.tfanim.com as a remote asset library to see these directly in your asset browser!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun Wolf \n\n\n\nProject Files\n\n\n\n\n\n\n\n\n\n\n\n\n\nGroomviz \n\n\n\nShader nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nGlare Export \n\n\n\nCompositor nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Strand UV \n\n\n\nShader nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nDog Nose \n\n\n\nShader nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nRed Wolf  .fbx\n\n\n\nCharacters\n\n\n\n\n\n\n\n\n\n\n\n\n\nWolf Basemesh  .obj\n\n\n\n3D Models\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Puff \n\n\n\nGeo nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nTopo Marks \n\n\n\nGeo nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Flatten \n\n\n\nGeo nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Mask \n\n\n\nGeo nodes\n\n\n\n\n\n\nNo matching items"
+    "text": "Add https://extensions.tfanim.com as a remote extensions repo to download/update directly from Blender!\nSoon™.\nNOTE: These are not complete yet, but you can still read a bit about them. Check again in a few months!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n(WIP) Leap 4 Blender\n\n\nSource code\n\n\n\n\n\n\n\n\n\n\n\n\n(WIP) pCloudstream\n\n\nSource code\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "assets/Project/Sun Wolf.html",
-    "href": "assets/Project/Sun Wolf.html",
-    "title": "Sun Wolf ",
+    "objectID": "extensions/leap4blender.html",
+    "href": "extensions/leap4blender.html",
+    "title": "(WIP) Leap 4 Blender",
     "section": "",
-    "text": "My first serious piece ever!"
+    "text": "Remember those LeapMotion hand trackers? Well now you can use them to livestream hand mocap into Blender! Even nowadays with AI, Leap trackers are the best hand mocap you can get for the $10-$100 pricerange. Arguably it’s even better than mocap gloves which are multiple times that price. Unfortunately the company went out of business, but you can still get a device pretty easily. All you need is some patience on EBay.\nThe advantage of accellerometer-based devices like gloves over optical devices like Leap, is you don’t have to worry about your palm blocking the device’s line of sight to your fingers. However, if you can work around this limitation, there is no better accuracy than optical mocap. You get sub-milimeter precision and no jittering.\nDemo below (the GIF is at 10FPS which doesn’t do it justice, in reality it’s a smooth 60FPS)."
   },
   {
-    "objectID": "assets/Project/Sun Wolf.html#technical-breakdown",
-    "href": "assets/Project/Sun Wolf.html#technical-breakdown",
-    "title": "Sun Wolf ",
-    "section": "Technical breakdown",
-    "text": "Technical breakdown\n\nFur Color\nInspiration for this piece came from experimenting with coloring fur by different attributes to help me groom (see Groomviz). I mapped a rainbow gradient to the hair and it looked so cool, like rays of light. \nI want to make a realistic wolf, but haven’t finished texturing and I was itching to make an artpiece already! So I figured I could make something stylized using these colors.\n\n\nFur Styling\nTODO\n\n\n\nWind\n\n\n\nThe wind effect is done using my Hair Puff nodegroup, using a scrolling wave texture as the mask. I made a 2nd UVmap specifically for the wave texture, so that I could rotate the UVs to control the direction of the ripples to make them radiate out from the vortex in the center.\n\n\n\n\n\n\n\n\n\nHeat Distortion\n\n\n\nThis is a compositor Displace node with an upwards-scrolling noise texture. I masked the effect to only the hair tips, using an AOV to bring the hair “intercept” value into the compositor. \n\n\n\n\n\n\n\n\n\nI had an issue with the Displace node, where the outline of the original location of the fur was still visible. Reducing the pixel filter size to 0 fixes it, but that makes the render too crunchy. Instead, I used the Dilate node to increase the mask slightly and that worked ok.\n\n\n\n\n\n\n\n\nLighting\nThe frontal light is just the the builtin sunrise.exr HDRI. I didn’t even rotate it.\nThe fur is backlit by a single strong white point light. The light has some radius to avoid harsh shadows.\nI wanted nice rimlit/backlit fur, but I also wanted to turn shadows off on the fur b/c it doubles my rendertime :(\nSo I explored a few ways to light non-selfshadowing fur:\n\nFirst I compared SSS vs. the Translucent BSDF. Translucency had a harsh shadow terminator. SSS has a nicer smooth terminator, easily adjustable with the SSS Scale input. I was expecting SSS to be expensive but surprisingly rendertime was not so different. SSS wins! \nThen I compared SSS vs. a Diffuse BSDF + replacing the hair normals with the mesh surface normals. This is a popular trick for stylized fur. Basically it applies the rimlight of the body mesh directly onto the hair. The problem is that often hairs stick out beyond the silhouette of the mesh and should technically be catching the light, but with that approach they won’t. SSS wins again! \n\nIn the end, I mixed the SSS and diffuse + custom normals shaders together. The SSS contributes the backlight but looks too flat in the frontal light by itself. \n\n\nEyes\nThe eyes are a textured ball with a transparent cornea around it. Cool trick: make a simple hand-painted texture, extract the X/Y/Z channel (whichever looks coolest), then use that as the bumpmap. Free detail!\n(Left: Base texture. Middle: Z channel. Right: Final result.)\n   \n\nThe eyes are lit by only a single point light, using light linking. This way I had full control over those two little white dots on the eyes — they’re the two most important pixels in the image! The shape of the cornea mesh is important.\nA little problem I ran into: I had to increase raytracing resolution to 1:1 otherwise the eyes became foggy.\n\n\nNose\nSee my dog nose shader here: Dog Nose.\n\n\nBackground Particles\nThe particles were made using the Insydium NeXus add-on, inspired by this tutorial: \nI hate to use paid add-ons because it makes it harder to share, but this addon is just so tasty. I am very conflicted. Anyway, the setup is simple, just an nxEmitter circle emitting outwards, with nxTurbulence and nxRotate modifiers. The particles have the simplest possible emission material.\nHow did I make the simulation loop seamlessly? I used a similar trick to how Path of Exile 2 loops flowing materials. Basically I crossfade the vortex to itself a few frames in the past, except the crossfade is masked with noise. Same idea for the heat distortion and wind ripples by the way. \n\n\nPosing\nThe rig is a simple Rigify rig. I spent as little time on it as possible because I’m making a custom rig soon anyway. The hind paws are definitely not supposed to bend like that… but I was too lazy to weightpaint.\nEven with Blender 5.2’s improved Hair Dynamics modifier, I still ended up with some intersecting fur. I discovered that puffing the fur where the mesh has strong concave curvature is a fast and effective band-aid. Again see my Hair Puff nodegroup.\n\n\nCompositing\nOf course I threw an absolute truckload of bloom on there because everyone knows more bloom more better. The Glare node definitely carries this piece.\nTODO node implementation and before/after img\nTODO color grading\n\n\nRendering and Optimization\nRendered with EEVEE. This is necessary because I’m on a laptop, and hitting render and immediately seeing how the final thing looks is very important to my speed and morale. I was able to get my rendertime under 2s/frame on my M1 MacBook Pro.\nHow do you balance the pixel filter, resolution, sample count, and denoising to get the best quality renders in least time? I don’t know. I did a bunch of random tests and found simply rendering at higher resolution got the best quality fastest. I wish I knew some books to read about rendering optmization."
-  },
-  {
-    "objectID": "assets/Project/Sun Wolf.html#conclusion",
-    "href": "assets/Project/Sun Wolf.html#conclusion",
-    "title": "Sun Wolf ",
-    "section": "Conclusion",
-    "text": "Conclusion\nOverall I’m happy with it. It’s good enough for a first portfolio piece and I was able to finish in a reasonable amount of time. It was also an excuse to learn about fundamentals I was missing (lighting and compositing).\nOn to the next!"
-  },
-  {
-    "objectID": "assets/Node/Compositor/Glare Export.html",
-    "href": "assets/Node/Compositor/Glare Export.html",
-    "title": "Glare Export ",
+    "objectID": "art/listing.html",
+    "href": "art/listing.html",
+    "title": "tfAnimator",
     "section": "",
-    "text": "Before / after:\nManipulates the alpha mask to allow you to export an image with glare.\nExtra Spread adds some extra spread to the alpha mask to capture even more of the glare.\nBut beware, values near the max can start to darken the edges and look bad:"
+    "text": "TODO: a collage of art I’m most proud of arranged nicely, as lightbox figures. Followed by a Quarto listing of all the art. You can put a listing after the main content like this https://quarto.org/docs/websites/website-listings.html#listing-location Or maybe I’ll find a better idea. But, yeah this seems like it could be cool."
   },
   {
-    "objectID": "assets/Node/Compositor/Glare Export.html#credit",
-    "href": "assets/Node/Compositor/Glare Export.html#credit",
-    "title": "Glare Export ",
-    "section": "Credit",
-    "text": "Credit\nInitial implementation stolen from https://blender.stackexchange.com/a/337771."
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "tfAnimator",
+    "section": "",
+    "text": "Welcome to my site! I make 3D animals. And soon™, transformation animations.\nI release everything I can for free under a CC0/Public Domain license, enjoy!\nYour commissions sponsor new free assets for everyone.\n\n\n\nTechnical breakdown"
+  },
+  {
+    "objectID": "extensions/pcloudstream.html",
+    "href": "extensions/pcloudstream.html",
+    "title": "(WIP) pCloudstream",
+    "section": "",
+    "text": "Use an XBox Kinect to stream a 3D pointcloud directly into Blender, live!\nThe USB bandwidth of a single computer is limited, so I’m making it so that you can send data from Kinects connected to other computers over your local network.\nCurrently I can stream at about 5FPS. However, there are many optimizations still up for grabs:\n\nDon’t send dead points where xyz==0,0,0. These happen when a surface is too close/far to the Kinect.\nOptions to quantize XYZ and RGB data\nRandomly cull some proportion of the points before sending.\nSend info from the receiver (running Blender) to the senders (connected to Kinects) to:\n\nCull outside a camera’s frustom\nCull outside a certain box area (e.g. to only send a pointcloud of your body and not the walls of the room)\nCull points of a certain color (e.g. to precisely cull a room’s floor even if it is touching your feet)\n\nFix the memory leak in my current implementation…\n\nOverall these optimizations should easily quadruple the FPS at least, so I’m optimistic about being able to livestream pointclouds at high framerates and low performance cost.\nHere’s a picture of my room streamed into Blender. (The ugly striping will go away once I implement vsync.)"
+  },
+  {
+    "objectID": "extensions/sticky_gp.html",
+    "href": "extensions/sticky_gp.html",
+    "title": "(WIP) Sticky GP",
+    "section": "",
+    "text": "Lets you draw Grease Pencil on a deformed mesh, and have it stick as the mesh deforms further.\nHow it works: similar to the hair system, it simply records the UV coordinate of the mesh where a GP point is drawn. Then there is an accompanying geonodes group that sets the position of each GP point to the 3D position corresponding to that UV coordinate. It’s so simple, and I’ve seen so many people ask for this functionality, and yet no one has done it yet as far as I can tell?! There are a few solutions out there but they all require you to draw on the resting position of the mesh. There was a PR for a GP surface deform modifier a couple years ago, but it fizzled out.\nEspecially in combination with the Build modifier allows you to animate vertex groups in a very art-directible way!"
+  },
+  {
+    "objectID": "tos.html",
+    "href": "tos.html",
+    "title": "Terms of Service",
+    "section": "",
+    "text": "✓ 3D animal art and models (non-anthropomorphic animals only, but I can quadruped-ify anthro characters)\n~ Copyrighted characters (depends on the copyright owner’s fan art policy)\n✕ Anything you wouldn’t show grandma\n\nCharacters must have an established design (i.e. a refsheet or real-life photos)."
+  },
+  {
+    "objectID": "tos.html#will-wont",
+    "href": "tos.html#will-wont",
+    "title": "Terms of Service",
+    "section": "",
+    "text": "✓ 3D animal art and models (non-anthropomorphic animals only, but I can quadruped-ify anthro characters)\n~ Copyrighted characters (depends on the copyright owner’s fan art policy)\n✕ Anything you wouldn’t show grandma\n\nCharacters must have an established design (i.e. a refsheet or real-life photos)."
+  },
+  {
+    "objectID": "tos.html#rights",
+    "href": "tos.html#rights",
+    "title": "Terms of Service",
+    "section": "Rights",
+    "text": "Rights\nYou retain copyright of your character concepts of course, but I reserve the right to release assets and project files resulting or adapted from your commission under a CC0 (public domain) license. If you wish to remain anonymous you can choose to not be credited as a sponsor. If your character is recognizable I can make a separate anonymized version for public release with fur recolored, unique accessories removed, etc. (this has no extra cost).\nYou are free to use the commission result for commercial purposes. Attribution is appreciated but not required; however, if you make edits to the artwork then please do not publicly attribute me."
+  },
+  {
+    "objectID": "tos.html#typical-process",
+    "href": "tos.html#typical-process",
+    "title": "Terms of Service",
+    "section": "Typical Process",
+    "text": "Typical Process\n\nYou fill out the commission form (recommended), or email/message me.\nI reply and we reach agreement on the price, terms, expected product, and turnaround time.\nI send you an invoice via PayPal or Stripe to pay 50% upfront. Once paid, I begin work.\nAfter some time I send progress reports at the following stages, asking for revision comments.\nI may give extra revision rounds if a piece is complex and I need more feedback, it depends.\n\n3D models:\n\nBody model + fur/feathers/scales (1 revision round) \nColor and detailing (1 revision round) \n\nStill pieces:\n\nPosing (1 revision round).\nI’ll make a couple poses based on your description and you can pick your favorite. \nPost-processing (1 revision round) \n\n\nWhen done, I send a low-ish resolution, watermarked sample for final approval.\nIf happy with it, you pay the remaining 50%, and then I send you the unmarked full-res product."
+  },
+  {
+    "objectID": "tos.html#revisions",
+    "href": "tos.html#revisions",
+    "title": "Terms of Service",
+    "section": "Revisions",
+    "text": "Revisions\nDon’t hesitate to be detailed in your revision notes! :)\nPlease describe all desired changes in one email/message so I can do them together more efficiently.\nBeyond the free revisions, an extra minor revision costs $20 USD. (Max 3 extra paid revisions per commission.)\nI’ll let you know ahead of time if a revision would cost a fee, otherwise you can safely assume it’s free.\nRevisions that need to be made due to failure to supply relevant info (e.g. descriptive text, reference photos, or refsheet) until after the commission has started will incur a fee relative to the amount of work needed to amend the commission to specifications."
+  },
+  {
+    "objectID": "tos.html#refunds",
+    "href": "tos.html#refunds",
+    "title": "Terms of Service",
+    "section": "Refunds",
+    "text": "Refunds\nFull refunds are available before the following breakpoints (I’ll remind you):\n\n3D models: Before starting the first revision round.\nStill pieces: Before moving on from the posing stage.\nAnimations: TBD \n\nI reserve the right to cancel the commission due to breach of these terms, poor communication, or inappropriate behavior on part of the commissioner. If cancellation occurs before the above breakpoints, I issue a full refund. Otherwise, I may issue a partial refund if the piece is still less than 50% finished.\nIf I risk missing the agreed-upon due date, I will let you know as soon as possible and offer a more generous partial refund in case you wish to cancel. In the unlikely event I need to cancel for my own personal reasons (my own fault or emergency), I refund in full."
+  },
+  {
+    "objectID": "tos.html#previous-versions",
+    "href": "tos.html#previous-versions",
+    "title": "Terms of Service",
+    "section": "Previous versions",
+    "text": "Previous versions\nSee here for a log of how these terms have changed. The latest version existing prior to a commission’s start date, are the terms that apply to that commission."
+  },
+  {
+    "objectID": "assets/index.html",
+    "href": "assets/index.html",
+    "title": "3D Assets",
+    "section": "",
+    "text": "These are all under a CC0 (public domain) license.\nBlender users: add https://assets.tfanim.com as a remote asset library to see these directly in your asset browser!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTopo Marks \n\n\n\nGeo nodes\n\n\n\n\n\n\n\n\n\n\n\nSun Wolf \n\n\n\nProject Files\n\n\n\n\n\n\n\n\n\n\n\n\n\nGroomviz \n\n\n\nShader nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nGlare Export \n\n\n\nCompositor nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Strand UV \n\n\n\nShader nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nDog Nose \n\n\n\nShader nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Puff \n\n\n\nGeo nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Flatten \n\n\n\nGeo nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nHair Mask \n\n\n\nGeo nodes\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "assets/Environment/Image_or_HDRI.html",
+    "href": "assets/Environment/Image_or_HDRI.html",
+    "title": "Image/HDRI",
+    "section": "",
+    "text": "An HDRI is a 360° panoramic image, useful if you want the camera to rotate around the subject.\nFor example, see many free HDRIs here: https://polyhaven.com/hdris.\nYou can select any image for me to use as a background, or give a description of what you want and I can find one.\nA solid background color or simple gradient is fine too."
+  },
+  {
+    "objectID": "assets/Node/Compositor/Text Box.html",
+    "href": "assets/Node/Compositor/Text Box.html",
+    "title": "Text Box ",
+    "section": "",
+    "text": "This is a compositor-based text box that can be manipulated in 3D space. It can also be used more generally as a content box e.g. by using an image as the Background input.\nWhat’s the advantage over 3D text objects?:"
+  },
+  {
+    "objectID": "assets/Node/Compositor/Text Box.html#examples",
+    "href": "assets/Node/Compositor/Text Box.html#examples",
+    "title": "Text Box ",
+    "section": "Examples",
+    "text": "Examples\nWatermark (simple overlaid watermark, repeating watermark, then also Map UV’d repeating watermark)\nImage of the render overlayed on itself. You could use this to do easy comparison of various different compositing thingies simultaneously by literally placing the two composited images side by side in 3d space and updating them in realtime…!\nbingus"
+  },
+  {
+    "objectID": "assets/Node/Compositor/Text Box.html#implementation",
+    "href": "assets/Node/Compositor/Text Box.html#implementation",
+    "title": "Text Box ",
+    "section": "Implementation",
+    "text": "Implementation\nWho knew a simple text box would be so hard to make!"
+  },
+  {
+    "objectID": "assets/Node/Compositor/Text Box.html#todo",
+    "href": "assets/Node/Compositor/Text Box.html#todo",
+    "title": "Text Box ",
+    "section": "TODO",
+    "text": "TODO\n\nmake camera an input instead of assuming active cam\n\ngif example(s) better showing capabilities and cool stuff you can do (write-on effect, watermark decals, images, overlay vs. depth mode, etc.)\nSupport simpler 2d overlay transform mode too, not just 3d transform\nImages showing most important example setups e.g. pluggin in an object info node for the transform matrix input, or adding a compositor transform node after the nodegroup if you just want simple overlaid transforms, etc.\nComplicated to add, but maybe support all text justification options\nMake an option where text scale stays constant as you type (impossible w/o viewport camera data? I really tried)"
   },
   {
     "objectID": "assets/Node/Geo/Hair Mask.html",
     "href": "assets/Node/Geo/Hair Mask.html",
     "title": "Hair Mask ",
     "section": "",
-    "text": "This improves performance by deleting hairs based on distance to some “mask” empties. This allows you to groom small regions of fur with high density or heavy modifiers in real time, so you can immediately see how it will affect the final look."
+    "text": "Improves performance by deleting hairs based on distance to some “mask” empties. This allows grooming small regions of fur with high density and heavy modifiers in real time to immediately see how it will affect the final look."
   },
   {
     "objectID": "assets/Node/Geo/Hair Mask.html#inputs",
@@ -252,18 +322,18 @@
     "text": "Inputs\n\nMasks Collection: A collection of sphere empties. Hair will be deleted within a radius of 1m of each empty. Scale an empty to adjust its radius.\nInvert: Invert the masks, so instead only hair inside the radius of the empties is kept."
   },
   {
-    "objectID": "assets/Node/Geo/Hair Mask.html#improvements-for-a-future-version",
-    "href": "assets/Node/Geo/Hair Mask.html#improvements-for-a-future-version",
-    "title": "Hair Mask ",
-    "section": "Improvements for a future version:",
-    "text": "Improvements for a future version:\n\nOption for box or spherical masks\nCamera culling (instead of checking whether hairs fall inside the frustum, maybe would be faster to make a vgroup based on what parts of the surface mesh are inside the frustum. And then Sample UV Surface that vgroup.)"
-  },
-  {
     "objectID": "assets/Node/Geo/Hair Puff.html",
     "href": "assets/Node/Geo/Hair Puff.html",
     "title": "Hair Puff ",
     "section": "",
-    "text": "Makes hair stick straight out from its surface normal. Length is preserved.\nUseful with an animated vertex group to create hackles-raising or static electricity effects.\nAlso useful to avoid hairs intersecting each other or the surface mesh when the surface bends at concave angles, while being much lighter and more deterministic than hair physics.\nWhen used after Hair Curl, it uncurls the hairs. This can be used to fake springiness.\n\nResting Surface\nCheck/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.\nEither configuration is stable during animation.\n\n\nFactor\nMix factor between the hair’s original position and puffed position.\n\n\nConcavity Mask\nWhether to multiply the Factor by a concavity mask. The mask is 0 where the hair’s surface mesh is flat or convex, and 1 where it is ≥ Concavity Angle.\n\n\nConcavity Angle\nThe angle ∈ (0,180] which is maps to a concavity mask value of 1.\nI.e. where the surface mesh’s concavity is greater than this angle and Factor == 1, the hair will be fully puffed."
+    "text": "Makes hair stick straight out from its surface normal. Length is preserved.\nUseful with an animated vertex group to create hackles-raising or static electricity effects.\nAlso useful to avoid hairs intersecting each other or the surface mesh when the surface bends at concave angles, while being much lighter and more deterministic than hair physics.\nWhen used after Hair Curl, it uncurls the hairs. This can be used to fake springiness."
+  },
+  {
+    "objectID": "assets/Node/Geo/Hair Puff.html#inputs",
+    "href": "assets/Node/Geo/Hair Puff.html#inputs",
+    "title": "Hair Puff ",
+    "section": "Inputs",
+    "text": "Inputs\n\nResting Surface: Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively. Either configuration is stable during animation.\nFactor: Mix factor between the hair’s original position and puffed position.\nConcavity Mask: Whether to multiply the Factor by a concavity mask. The mask is 0 where the hair’s surface mesh is flat or convex, and 1 where it is ≥ Concavity Angle.\nConcavity Angle: The angle ∈ (0,180] which is maps to a concavity mask value of 1. I.e. where the surface mesh’s concavity is greater than this angle and Factor == 1, the hair will be fully puffed."
   },
   {
     "objectID": "assets/Node/Shader/Groomviz_versions/Groomviz_v1.html",
@@ -284,20 +354,20 @@
     "href": "assets/Node/Shader/Groomviz.html",
     "title": "Groomviz ",
     "section": "",
-    "text": "This colors hairs based on useful attributes, intended for use while working on a groom."
+    "text": "Colors hairs with useful attributes to help you while grooming."
   },
   {
     "objectID": "assets/Node/Shader/Groomviz.html#modes",
     "href": "assets/Node/Shader/Groomviz.html#modes",
     "title": "Groomviz ",
     "section": "Modes",
-    "text": "Modes\n\nHairtips\n Gives a good sense of hair density, volume, and direction while being easy on the eyes. \n\n\nTangent\n Colors hair depending on the direction it’s pointing. I have this active most of the time, it’s my favorite!\nGreat way to spot abrupt changes in hair direction which usually look bad. \n\n\nHairlength (animated)\n Great way to spot any abrupt changes in hair length which usually look bad. \n\n\nRainbow\n Another way to visualize hair length. Not as useful but looks cool. \n\n\nColor Attribute\n Color based on the attribute “Color” which you must define with a Store Named Attribute node in geonodes.\nBelow is an example of coloring clumps by their guide.  \n\n\nPassthrough\nSimply outputs the material given in the Passthrough input. This is so you can easily switch to your own hair material without the hassle of unplugging/replugging any connector noodles."
+    "text": "Modes\n\nHairtips\n Gives a good sense of hair density, volume, length, and direction while being easy on the eyes. \n\n\nTangent\n Colors hair depending on the direction it’s pointing. I have this active most of the time, it’s my favorite!\nGreat way to spot abrupt changes in hair direction which usually look bad. \n\n\nHairlength (animated)\n Great way to spot any abrupt changes in hair length which usually look bad. \n\n\nRainbow\n Another way to visualize hair length. Not as useful but looks cool. \n\n\nColor Attribute\n Color based on the attribute “Color” which defined by a Store Named Attribute node in geonodes.\nBelow is an example coloring clumps by their guide.  \n\n\nPassthrough\nSimply outputs the material given in the Passthrough input. This is so you can easily switch to your own hair material without the hassle of unplugging/replugging any connector noodles."
   },
   {
     "objectID": "assets/Node/Shader/Groomviz.html#implementation",
     "href": "assets/Node/Shader/Groomviz.html#implementation",
     "title": "Groomviz ",
     "section": "Implementation",
-    "text": "Implementation\nClick the image and scroll to see more. \n\n   \n\n\nOther versions\n\n\n\n\n\n\n \n\n\n\nLinks\n\n\n\nBlender Ver.\n\n\n\nChanges\n\n\n\nModified\n\n\n\n\n\n\n\n\nv2\n\n\nGroomviz \n\n\n5.3+\n\n\n• Add plain Color Output• Add Tangent mode Tippiness input\n\n\n2026-12-08\n\n\n\n\n\n\nv1\n\n\nGroomviz \n\n\n3.5 - 5.2\n\n\n \n\n\n2026-11-16\n\n\n\n\n\n\nNo matching items"
+    "text": "Implementation\nClick the image and scroll to see more. \n\n   \n\n\nVersions\n\n\n\n\n\n\n \n\n\n\nLinks\n\n\n\nBlender Ver.\n\n\n\nChanges\n\n\n\nModified\n\n\n\n\n\n\n\n\nv2\n\n\nGroomviz \n\n\n5.3+\n\n\n• Add plain Color Output• Add Tangent mode Tippiness input\n\n\n2026-12-08\n\n\n\n\n\n\nv1\n\n\nGroomviz \n\n\n3.5 - 5.2\n\n\n \n\n\n2026-11-16\n\n\n\n\n\n\nNo matching items"
   }
 ]

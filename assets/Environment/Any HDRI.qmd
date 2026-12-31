@@ -1,0 +1,8 @@
+---
+title: Any HDRI
+categories: Environment
+image: '/site_assets/images/any_hdri.webp'
+Price: '<span class="yellow">Free</span>'
+---
+
+HDRIs are like panoramic images. You can select one you like from https://polyhaven.com/hdris.

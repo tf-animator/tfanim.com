@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "asset_size_bytes": 15723423,
-  "asset_count": 15,
-  "file_count": 10,
+  "asset_size_bytes": 7179204,
+  "asset_count": 11,
+  "file_count": 11,
   "pages": [
     {
       "url": "_v1/assets-00000.json",
-      "hash": "SHA256:b32ec5ac4363a5e4ed4dcc816c010aa288160ac1c61b4729d8f522a18f7691c0"
+      "hash": "SHA256:25ab29d5708595503e5f92ccb999bab34f72095ba1c2e65107e6567ab7f7458e"
     }
   ],
   "catalogs": [
@@ -44,6 +44,13 @@
         "bd810b03-2dfb-4900-ac93-8c94b6e9c002"
       ],
       "simple_name": "Node-Shader"
+    },
+    {
+      "path": "Project",
+      "uuids": [
+        "a1b40f0b-cbb1-4a2a-92bc-c9d113e6c316"
+      ],
+      "simple_name": "Project"
     }
   ]
 }

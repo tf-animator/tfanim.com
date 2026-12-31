@@ -1,0 +1,15 @@
+---
+title: Blender Extensions
+listing:
+  type: grid
+  fields: [image, title, description]
+  grid-columns: 3
+  sort: date-modified
+  exclude:
+    exclude: true
+---
+
+<s>Add `https://extensions.tfanim.com` as a remote extensions repo to download/update directly from Blender!</s>\
+Soon™.
+
+[NOTE:]{.yellow} These are not complete yet, but you can still read a bit about them. Check again in a few months!

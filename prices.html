@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Dollar amounts in USD. Hover over “e.g.” for an example, click it for more.">
+<meta name="description" content="Dollar amounts in USD.">
 
 <title>Prices – tfAnimator</title>
 <style>
@@ -37,6 +37,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -78,8 +80,66 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-envs .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-Fee',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-envs'] = new List('listing-envs', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
 <script data-goatcounter="https://tfanim.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -105,11 +165,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="./assets/listing.html">
+    <a class="dropdown-item" href="./assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./extensions/listing.html">
+    <a class="dropdown-item" href="./extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -169,7 +229,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Dollar amounts in USD.<br>Hover over “<a href="#" id="gal1">e.g.</a>” for an example, click it for more.
+    Dollar amounts in USD.
   </div>
 </div>
 
@@ -186,74 +246,140 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<style>
+img {
+  background-image: repeating-conic-gradient(#222 0% 25%, #333 0% 50%);
+  background-size: 25px 25px;
+  background-attachment: fixed;
+}
+</style>
+<p>There are 6 steps to making a 3D animal:<br>
+1. Body modelling + 2. Fur/feathers/scales + 3. Coloring. Times 2, because head and body are done separately.<br>
+I can alter <a href="./assets/index.html#category=Project Files">existing characters</a> for <span class="yellow">$200</span> per step, or make a totally new character for <span class="yellow">$800</span> (33% discount).<br>
+Wings, accessories, etc. beyond a typical quadruped may cost extra depending on complexity.</p>
+<p>Once I have a character on file, you can commission 3D artwork of it. <!--For the purposes of transformation art, each character undergoing a transformation counts as 2 characters.--></p>
 <ul>
-<li><span style="color:#ff9">$50: 3D artwork</span>, using one of my <a href="./assets/listing.html#category=Characters">existing characters</a> or a 3D model I previously made for you.
+<li><span class="yellow">$50</span> per character: still piece (characters do not move). 4k resolution, usually 3840x2160.
 <ul>
-<li>4k resolution (3840×2160 by default).<br>
-+$20: Alternate format of the same render (adjusted to fit phone screen, profile picture, etc.).</li>
-<li>Your choice of a transparent, image, or <a href="https://polyhaven.com/hdris">panoramic</a> background.<br>
-+$30: Stylized background (<a href="#" id="gal-bkg">e.g.</a> particle effects).<br>
-More complex backgrounds/environments priced case-by-case.</li>
-<li>+$80: Fur/wings billowing in wind <sub>(<a href="#" id="gal-wind">e.g.</a>)</sub></li>
+<li><span class="yellow">+$10</span>: An additional alternate resolution, adjusted for phone screen, profile picture, etc..<br>
+</li>
+<li><span class="yellow">+$20</span>: Additional stereo 3D version<u>s</u>, for viewing cross-eyed or with 3D glasses! <sub>(<a href="#" id="gal-3d">e.g.</a>)</sub></li>
+<li><span class="yellow">+$80</span>: Wind animation. <sub>(<a href="#" id="gal-wind">e.g.</a>)</sub> <!--TODO: and breathing?--> <!--* [+$80]{.yellow}: Turntable. <sub>([e.g.](#){#gal-turntable})</sub>--></li>
 </ul></li>
+<li><span class="grey">Animations and comics: coming soon™</span></li>
 </ul>
-<section id="d-models" class="level3">
-<h3 class="anchored" data-anchor-id="d-models">3D Models</h3>
-<p>Each model comes with a complementary artpiece ($50 value) and <a href="#" id="turntable">turntable</a> (1920×1080 24FPS).<br>
-Extra bits beyond a typical quadruped such as accessories, wings, etc. priced case-by-case.</p>
-<ul>
-<li><span style="color:#ff9">$200: Paws</span> <sub>(<a href="#" id="gal-paw">e.g.</a>)</sub></li>
-<li><span style="color:#ff9">$400: Head+neck</span> <sub>(<a href="#" id="gal-bust">e.g.</a>)</sub>
-<ul>
-<li>+$100: Open mouth</li>
-</ul></li>
-<li><span style="color:#ff9">$900: Full body quadruped</span> <sub>(<a href="#" id="gal-fullbody">e.g.</a>)</sub>
-<ul>
-<li>Price reduced if you already ordered a bust/paws and are coming back to complete the animal.</li>
-</ul></li>
-</ul>
-<p><span style="color:#9b9"><u><strong>50% discount</strong></u></span> if your animal is similar to <a href="./assets/listing.html#category=Characters">one of my existing characters</a>. This has limits:<br>
-<span style="color:#9b9">✓</span> Recolored fur/eyes, added accessories, slightly longer limbs…<br>
-<span style="color:#f99">✕</span> Restyled fur, new limbs, major facial changes…<br>
-Example: a <a href="./assets/Character/Red Wolf.html">red wolf</a> is close enough to a <span style="color:#9b9">grey wolf</span>, but not a <span style="color:#f99">maned wolf</span>, <span style="color:#f99">coyote</span>, or <span style="color:#f99">dog</span>.<br>
+<section id="backgroundsenvironments" class="level3">
+<h3 class="anchored" data-anchor-id="backgroundsenvironments">Backgrounds/Environments</h3>
+<p>Below is a list of pre-made environments. <span class="green">Totally new environments</span> are double the cost of a similarly-complex pre-made; however, simple recolors have no additional fee — for example, I could make the Sun Vortex blue.<br>
+Animated environments are half price if you choose no animation.<br>
 </p>
-</section>
-<section id="transformation-comicsanimationsychs" class="level3">
-<h3 class="anchored" data-anchor-id="transformation-comicsanimationsychs">Transformation comics/animations/YCHs:</h3>
-<p>Coming soon™</p>
+<div id="listing-envs" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-5">
+<div class="g-col-1" data-index="0" data-categories="RW52aXJvbm1lbnRz" data-listing-file-modified-sort="1798080286009" data-listing-reading-time-sort="1" data-listing-word-count-sort="5">
+<a href="./assets/Environment/Transparent.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./site_assets/images/alpha.webp" class="thumbnail-image card-img" style="height: 1;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Transparent
+</h5>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Fee
+</td>
+<td class="Fee">
+<span class="yellow">Free</span>
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="RW52aXJvbm1lbnRz" data-listing-file-modified-sort="1798518949338" data-listing-reading-time-sort="1" data-listing-word-count-sort="58">
+<a href="./assets/Environment/Image_or_HDRI.html" class="quarto-grid-link">
+</a><div class="quarto-grid-item card h-100 card-left"><a href="./assets/Environment/Image_or_HDRI.html" class="quarto-grid-link">
+<p class="card-img-top">
+<img loading="lazy" src="./site_assets/images/bliss.png" class="thumbnail-image card-img" style="height: 1;">
+</p>
+</a><div class="card-body post-contents"><a href="./assets/Environment/Image_or_HDRI.html" class="quarto-grid-link">
+</a><h5 class="no-anchor card-title listing-title"><a href="./assets/Environment/Image_or_HDRI.html" class="quarto-grid-link">
+Image/</a><a href="https://polyhaven.com/hdris">HDRI</a>
+</h5>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Fee
+</td>
+<td class="Fee">
+<span class="yellow">Free</span>
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div>
+</div>
+<div class="g-col-1" data-index="2" data-categories="RW52aXJvbm1lbnRz" data-listing-file-modified-sort="1798178129604" data-listing-reading-time-sort="1" data-listing-word-count-sort="34">
+<a href="./assets/Environment/Sun Vortex.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top"><img loading='lazy' src="site_assets/images/sun_vortex.avif" style="height: 1;"  class="thumbnail-image card-img"/></p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Sun Vortex
+</h5>
+<table class="card-other-values">
+
+<tbody><tr>
+<td>
+Fee
+</td>
+<td class="Fee">
+<span class="yellow">+$30</span>
+</td>
+</tr>
+
+</tbody></table>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+<p>If you order a new environment, it may be added to this list for use in future work!</p>
 </section>
 <section id="turnaround-times" class="level2">
 <h2 class="anchored" data-anchor-id="turnaround-times">Turnaround times</h2>
 <ul>
-<li>3D artwork: ~1-2 weeks.</li>
-<li>3D models: ~4-12 weeks depending on whether it is partial or full-body.</li>
+<li>3D characters: ~12 weeks.</li>
+<li>Still pieces: ~1-2 weeks, if using a pre-made environment.</li>
 </ul>
-<p>Turnaround times vary widely depending on the project’s complexity, but these are roughly what you can expect. I will be able to give a better estimate once I hear your idea.</p>
+<p>Time taken varies depending on project complexity. I can give a better estimate once I hear your idea.</p>
 </section>
 <section id="technical-notes" class="level2">
 <h2 class="anchored" data-anchor-id="technical-notes">Technical notes</h2>
 <ul>
-<li>3D model topology will be suitable for animation, but not necessarily videogames/VRChat.</li>
+<li>3D model topology will be suitable for animation, but probably not videogames/VRChat.</li>
 <li>3D models come with a Rigify rig. If you plan to make your own Blender animations with it and require more functionality, let me know and we can discuss further.</li>
 </ul>
+<!--
+* 3D characters come with a custom Blender rig. My rigs usually include:
+  * A MetaHuman-like face rig
+  * Foot squish
+  * Hackles-raising control for fur/feathers
+  * If planning to make your own Blender animations and you require more, let me know and we can discuss. 
+-->
 <div style="display:none">
-<div class="gal1">
-<p><a href="site_assets/images/dog_nose.webp" class="lightbox" data-gallery="gal1" title="What’s your brand of shampoo?"><img src="site_assets/images/dog_nose.webp" class="img-fluid" alt="What’s your brand of shampoo?"></a> <a href="site_assets/images/examples_soon.webp" class="lightbox" data-gallery="gal1"><img src="site_assets/images/examples_soon.webp" class="img-fluid"></a></p>
-</div>
-<div class="gal-bkg">
-<p><a href="site_assets/images/testrender.avif" class="lightbox" data-gallery="gal-bkg"><img src="site_assets/images/testrender.avif" class="img-fluid"></a> <a href="site_assets/images/examples_soon.webp" class="lightbox" data-gallery="gal-bkg"><img src="site_assets/images/examples_soon.webp" class="img-fluid"></a></p>
+<div class="gal-3d">
+<p><a href="site_assets/images/sunwolf_crosseyed.avif" class="lightbox" data-gallery="gal-3d" title="Cross-eyed version. To see in 3D, cross your eyes to form one middle image and try to focus on it; it takes some practice!"><img src="site_assets/images/sunwolf_crosseyed.avif" class="img-fluid" alt="Cross-eyed version. To see in 3D, cross your eyes to form one middle image and try to focus on it; it takes some practice!"></a> <a href="site_assets/images/sunwolf_anaglyph.avif" class="lightbox" data-gallery="gal-3d" title="Red/Cyan anaglyph version. This one requires a pair of 3D glasses."><img src="site_assets/images/sunwolf_anaglyph.avif" class="img-fluid" alt="Red/Cyan anaglyph version. This one requires a pair of 3D glasses."></a></p>
 </div>
 <div class="gal-wind">
 <p><a href="site_assets/images/sunwolf_wind.webp" class="lightbox" data-gallery="gal-wind"><img src="site_assets/images/sunwolf_wind.webp" class="img-fluid"></a> <a href="site_assets/images/examples_soon.webp" class="lightbox" data-gallery="gal-wind"><img src="site_assets/images/examples_soon.webp" class="img-fluid"></a></p>
-</div>
-<div class="gal-paw">
-<p><a href="site_assets/images/examples_soon.webp" class="lightbox" data-gallery="gal-paw"><img src="site_assets/images/examples_soon.webp" class="img-fluid"></a></p>
-</div>
-<div class="gal-bust">
-<p><a href="site_assets/images/examples_soon.webp" class="lightbox" data-gallery="gal-bust"><img src="site_assets/images/examples_soon.webp" class="img-fluid"></a></p>
-</div>
-<div class="gal-fullbody">
-<p><a href="site_assets/images/Wolf.webp" class="lightbox" data-gallery="gal-fullbody"><img src="site_assets/images/Wolf.webp" class="img-fluid"></a> <a href="site_assets/images/examples_soon.webp" class="lightbox" data-gallery="gal-fullbody"><img src="site_assets/images/examples_soon.webp" class="img-fluid"></a></p>
 </div>
 </div>
 <script>
@@ -272,15 +398,12 @@ Example: a <a href="./assets/Character/Red Wolf.html">red wolf</a> is close enou
     });
   }
 
- setupGallery('gal1', "<center><img src='/site_assets/images/dog_nose.webp' width=100%><br>Why hello there.</center>"); 
- setupGallery('gal-bkg', "<center><img src='/site_assets/images/testrender.avif' width=100%><br>Example of a particle vortex in the background.</center>"); 
- setupGallery('gal-wind', "<center><img src='/site_assets/images/sunwolf_wind.webp' width=100%></center>"); 
- setupGallery('turntable', "<center><img src='/site_assets/images/examples_soon.webp' width=100%'><br>Note: this example is at low resolution for website performance reasons.</center>"); 
- setupGallery('gal-paw', "<center><img src='/site_assets/images/examples_soon.webp' width=100%></center>"); 
- setupGallery('gal-bust', "<center><img src='/site_assets/images/examples_soon.webp' width=100%></center>"); 
- setupGallery('gal-fullbody', "<center><img src='/site_assets/images/Wolf.webp' width=100%></center>"); 
+ setupGallery('gal-3d', "<center><img src='/site_assets/images/sunwolf_crosseyed.avif' width=100%><br><span style='color:#777'>(Click to see more examples.)</span><br><span style='color:#9b9'>Red/cyan, green/magenta, or cross-eye versions available.</span><br>This is example is a cross-eyed version. To see in 3D, cross your eyes to form one middle image and try to focus on it; it takes some practice! (Click to zoom in.)</center>"); 
+ setupGallery('gal-wind', "<center><img src='/site_assets/images/sunwolf_wind.webp' width=100%><span style='color:#777'>(Click to see more examples.)</span><br>Anything relatively simple and loopable, such as whipping gusts, slow ripples, wings billowing, etc..</center>"); 
+ setupGallery('gal-turntable', "<center><img src='/site_assets/images/examples_soon.webp' width=100%><span style='color:#777'>(Click to see more examples.)</span></center>"); 
 
 </script>
+
 
 
 </section>

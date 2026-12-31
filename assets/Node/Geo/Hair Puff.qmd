@@ -6,6 +6,7 @@ v: v1
 mtime: 2026-11-24
 ---
 
+[![](/site_assets/images/hair_puff_nodegroup.webp)]{.aside .nomobile}
 [![](/assets/Node/Geo/Hair Puff_thumbnails/Nodetree/hair-puff.webp)]{.aside}
 
 Makes hair stick straight out from its surface normal. Length is preserved.\
@@ -14,21 +15,8 @@ Also useful to avoid hairs intersecting each other or the surface mesh when the 
 
 When used after Hair Curl, it uncurls the hairs. This can be used to fake springiness.
 
-### Resting Surface
-
-Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.\
-Either configuration is stable during animation.
-
-### Factor
-
-Mix factor between the hair's original position and puffed position.
-
-### Concavity Mask
-
-Whether to multiply the Factor by a concavity mask. The mask is 0 where the hair's surface mesh is flat or convex, and 1 where it is ≥ Concavity Angle.
-
-### Concavity Angle
-
-The angle ∈ (0,180] which is maps to a concavity mask value of 1.\
-I.e. where the surface mesh's concavity is greater than this angle and Factor == 1, the hair will be fully puffed.
-
+## Inputs
+* [Resting Surface]{.blue}: Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively. Either configuration is stable during animation.
+* [Factor]{.blue}: Mix factor between the hair's original position and puffed position.
+* [Concavity Mask]{.blue}: Whether to multiply the Factor by a concavity mask. The mask is 0 where the hair's surface mesh is flat or convex, and 1 where it is ≥ Concavity Angle.
+* [Concavity Angle]{.blue}: The angle ∈ (0,180] which is maps to a concavity mask value of 1. I.e. where the surface mesh's concavity is greater than this angle and Factor == 1, the hair will be fully puffed.

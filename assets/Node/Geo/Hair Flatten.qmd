@@ -6,6 +6,7 @@ v: v1
 mtime: 2026-11-23
 ---
 
+[![](/site_assets/images/hair_flatten_nodegroup.webp)]{.aside .nomobile}
 [![](/assets/Node/Geo/Hair Flatten_thumbnails/Nodetree/hair-flatten.webp)]{.aside}
 
 Makes hair lay approximately flat along the surface mesh.\
@@ -14,26 +15,14 @@ A Restore Curve Segment Length node can be useful after this.
 
 Flattening hairs is an inexact science, so there are a few inputs to help fudge it into looking as nice as possible.
 
-### Resting Surface
-
-Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.\
+## Inputs
+* [Resting Surface]{.blue}: Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.\
 The former is recommended for stability during animation.
-
-### Factor
-
-Mix factor between the hair's original position and flattened position.
-
-### GeoProxiness
-
-This is the amount to which the hairs are shrunkwrap to the surface mesh (after some initial approximate flattening). This has pros and cons.
-
-<span style="color:#9b9">+</span> Gets the hair to lay really flat.\
-<span style="color:#f99">-</span> Tips of hairs can jump across gaps and stick to the wrong part of the surface.\
-<span style="color:#f99">-</span> Roughly triples the performance cost. <span style="color:#777">(If GeoProxiness == 0, it is skipped to avoid the the performance hit.)</span>
-
-If you're trying to emulate wetness, in areas like the tip of a tail you want a droopy clump, not sticking to surface. GeoProxiness works against you here. Therefore, you may want to use a vertex group as input to remove GeoProxiness influence in the tip of the tail.
-
-### Surface Offset
-
-Lifts the hairs off the surface mesh a little bit (except for the hair root points). A little bit of helps avoid intersection.
+* [Factor]{.blue}: Mix factor between the hair's original position and flattened position.
+* [GeoProxiness]{.blue}: This is the amount to which the hairs are shrunkwrap to the surface mesh (after some initial approximate flattening). This has pros and cons.
+  * [+]{.green} Gets the hair to lay really flat.\
+  * [-]{.red} Tips of hairs can jump across gaps and stick to the wrong part of the surface.\
+  * [-]{.red} Roughly triples performance cost. [(If GeoProxiness == 0, it is skipped to avoid the the performance hit.)]{.grey}
+  * If you're trying to emulate wetness, in areas like the tip of a tail you want a droopy clump, not sticking to surface. GeoProxiness works against you here. Therefore, you may want to use a vertex group as input to remove GeoProxiness influence in the tip of the tail.
+* [Surface Offset]{.blue}: Lifts the hairs off the surface mesh a little bit (except for the hair root points). A little bit helps avoid intersection.
 

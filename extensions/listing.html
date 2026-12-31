@@ -237,15 +237,16 @@ window.Quarto = {
 </header>
 
 
-<p>Add <code>https://extensions.tfanim.com</code> as a remote extensions repo to download/update directly from Blender!</p>
-<p><span style="color:#ff9">NOTE:</span> None of these are complete yet, but you can still read a bit about them. Check again in a couple months and hopefully at least One Hand will be ready enough for a v1.0 release.</p>
+<p><s>Add <code>https://extensions.tfanim.com</code> as a remote extensions repo to download/update directly from Blender!</s><br>
+Soon™.</p>
+<p><span class="yellow">NOTE:</span> These are not complete yet, but you can still read a bit about them. Check again in a few months!</p>
 
 
 
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-listing-file-modified-sort="1796915965681" data-listing-reading-time-sort="2" data-listing-word-count-sort="259">
+<div class="g-col-1" data-index="0" data-listing-file-modified-sort="1797205908337" data-listing-reading-time-sort="2" data-listing-word-count-sort="259">
 <a href="../extensions/leap4blender.html" class="quarto-grid-link">
 </a><div class="quarto-grid-item card h-100 card-left"><a href="../extensions/leap4blender.html" class="quarto-grid-link">
 <p class="card-img-top">
@@ -273,34 +274,6 @@ window.Quarto = {
 </h5>
 </a><div class="card-text listing-description delink"><a href="../extensions/pcloudstream.html" class="quarto-grid-link">
 </a><p><a href="../extensions/pcloudstream.html" class="quarto-grid-link"></a><a href="https://codeberg.org/tfAnimator/pcloudstream">Source code</a></p>
-</div>
-</div>
-</div>
-</div>
-<div class="g-col-1" data-index="2" data-listing-file-modified-sort="1796915973931" data-listing-reading-time-sort="1" data-listing-word-count-sort="148">
-<a href="../extensions/sticky_gp.html" class="quarto-grid-link">
-</a><div class="quarto-grid-item card h-100 card-left"><a href="../extensions/sticky_gp.html" class="quarto-grid-link">
-<div class="listing-item-img-placeholder card-img-top" style="height: 150px;">&nbsp;</div>
-</a><div class="card-body post-contents"><a href="../extensions/sticky_gp.html" class="quarto-grid-link">
-<h5 class="no-anchor card-title listing-title">
-(WIP) Sticky GP
-</h5>
-</a><div class="card-text listing-description delink"><a href="../extensions/sticky_gp.html" class="quarto-grid-link">
-</a><p><a href="../extensions/sticky_gp.html" class="quarto-grid-link"></a><a href="https://codeberg.org/tfAnimator/sticky-gp">Source code</a></p>
-</div>
-</div>
-</div>
-</div>
-<div class="g-col-1" data-index="3" data-listing-file-modified-sort="1796915954030" data-listing-reading-time-sort="1" data-listing-word-count-sort="100">
-<a href="../extensions/one_hand.html" class="quarto-grid-link">
-</a><div class="quarto-grid-item card h-100 card-left"><a href="../extensions/one_hand.html" class="quarto-grid-link">
-<div class="listing-item-img-placeholder card-img-top" style="height: 150px;">&nbsp;</div>
-</a><div class="card-body post-contents"><a href="../extensions/one_hand.html" class="quarto-grid-link">
-<h5 class="no-anchor card-title listing-title">
-(WIP) One Hand
-</h5>
-</a><div class="card-text listing-description delink"><a href="../extensions/one_hand.html" class="quarto-grid-link">
-</a><p><a href="../extensions/one_hand.html" class="quarto-grid-link"></a><a href="https://codeberg.org/tfAnimator/one-hand">Source code</a></p>
 </div>
 </div>
 </div>
@@ -381,7 +354,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/tfanim\.com");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

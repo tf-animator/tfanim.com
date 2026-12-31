@@ -101,11 +101,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../../../assets/listing.html">
+    <a class="dropdown-item" href="../../../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../extensions/listing.html">
+    <a class="dropdown-item" href="../../../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -183,20 +183,19 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside"><img src="../../../assets/Node/Geo/Hair Mask_thumbnails/Nodetree/hair-mask.webp" class="img-fluid"></span></div></div>
-<p>This improves performance by deleting hairs based on distance to some “mask” empties. This allows you to groom small regions of fur with high density or heavy modifiers in real time, so you can immediately see how it will affect the final look.</p>
+<p>Improves performance by deleting hairs based on distance to some “mask” empties. This allows grooming small regions of fur with high density and heavy modifiers in real time to immediately see how it will affect the final look.</p>
 <section id="inputs" class="level2">
 <h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
 <ul>
-<li>Masks Collection: A collection of sphere empties. Hair will be deleted within a radius of 1m of each empty. Scale an empty to adjust its radius.</li>
-<li>Invert: Invert the masks, so instead only hair inside the radius of the empties is kept.</li>
+<li><span class="blue">Masks Collection</span>: A collection of sphere empties. Hair will be deleted within a radius of 1m of each empty. Scale an empty to adjust its radius.</li>
+<li><span class="blue">Invert</span>: Invert the masks, so instead only hair inside the radius of the empties is kept.</li>
 </ul>
-</section>
-<section id="improvements-for-a-future-version" class="level2">
-<h2 class="anchored" data-anchor-id="improvements-for-a-future-version">Improvements for a future version:</h2>
-<ul>
-<li>Option for box or spherical masks</li>
-<li>Camera culling (instead of checking whether hairs fall inside the frustum, maybe would be faster to make a vgroup based on what parts of the <em>surface mesh</em> are inside the frustum. And then Sample UV Surface that vgroup.)</li>
-</ul>
+<!--
+## Improvements for a future version:
+* Option for box-shaped masks
+* Option for camera culling
+-->
+<!-- Examples: GIF of fur appearing in an animated way as if for a cool technical breakdown. And add a GIF of grooming some heavy fur in real time -->
 
 
 </section>

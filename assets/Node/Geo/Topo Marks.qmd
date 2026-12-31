@@ -2,59 +2,70 @@
 title: Topo Marks <a href="/assets/Node/Geo/Topo Marks.blend">{{< iconify simple-icons:blender title=".blend" >}}</a>
 categories: Geo nodes
 image: '/assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp'
-v: v1
-mtime: 2026-11-24
+mtime: 2026-12-22
 ---
 
-::: {.nomobile layout=[50,30,-20]}
-This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.<br>\
-For colors to show, create a color attribute named Color, and select it. Then in Solid view viewport shading options, set Object color to Attribute.<br>\
-![](/assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp)
+[![](/site_assets/images/topo_marks_nodegroup.webp){.lightbox group=main}]{.aside .nomobile}
+[![](/assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp){.lightbox group=main}]{.aside}
 
-![](/site_assets/images/select_Color_attr.png){.lightbox group='gal1'}<br>\
+::: {.nomobile layout=[50,30,-20]}
+Useful to vizualize poles during retopology, or do mesh analysis.<br>\
+For colors to show, create a color attribute named Color, and select it. Then in Solid view viewport shading options, set Object color to Attribute.<br>\
+![](/site_assets/images/select_Color_attr.png){.lightbox group='gal1'}
+
 ![](/site_assets/images/solid_attr_colors.png){.lightbox group='gal1'}
 :::
 
 :::{.nodesktop}
-This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.
+Useful to vizualize poles during retopology, or do mesh analysis.
 :::
 
-### <u>Pole Mark modes</u>
-
+## Pole Mark modes
 :::{layout=[80,20]}
 ![](/site_assets/images/polemark_types.webp)
 
-<span style="color:#f99">Red</span> = 3-pole\
-<span style="color:#ff9">Yellow</span> = 5-pole\
-<span style="color:#9b9">Green</span> = 6-pole\
-<span style="color:#777">Black</span> = ≥7pole
+[Red]{.red} = 3-pole\
+[Yellow]{.yellow} = 5-pole\
+[Green]{.green} = 6-pole\
+[Black]{.grey} = ≥7pole
 :::
 
-### <u>Loop Color modes</u>
+## Loop Color modes
+* [Individual loop]{.blue}\
+  ![](/site_assets/images/topo_marks_individual.avif){.lightbox group=loopcol width=20%}
+* [Random]{.blue}: Gives every faceloop a random color. Can give a better idea of how faceloops wrap around the mesh, even just looking from one angle.\
+  ![](/site_assets/images/topo_marks_random.avif){.lightbox group=loopcol width=20%}
+* [Grouped by length]{.blue}: gives every faceloop a random color, but grouped by faceloop length. The most useful mode.\
+  ![](/site_assets/images/topo_marks_random_grouped.avif){.lightbox group=loopcol width=20%}
+* [No poles touched]{.blue}: colors faceloops that never touch a pole. More color == simpler cylinder-like topology.\
+  ![](/site_assets/images/topo_marks_notouch.avif){.lightbox group=loopcol width=20%}
 
-* None
-* Individual loop
-* Random: Gives every faceloop a random color.
-* Grouped by length: gives every faceloop a random color, grouped by length. Can give a better idea of how faceloops wrap around the mesh, even just looking from one angle. The most useful mode. 
-* No poles touched: colors faceloops that never touch a pole. More color == simpler cylinder-like topology. 
+## Highlight modes
+Can be used in combination with a color mode.
 
-### <u>Highlight modes</u>
-
-* None
-* Face area: useful to check face area uniformness.
-* Loop length: useful to identify any unintentionally long faceloops, such as a spiral loop running up a limb.
+* [Face area]{.blue}: useful to check face area uniformness.\
+  ![](/site_assets/images/topo_marks_facearea.avif){.lightbox group=highlight width=20%}
+* [Loop length]{.blue}: useful to identify any unintentionally long faceloops, such as a spiral loop running up a limb.\
+  ![](/site_assets/images/topo_marks_looplength.avif){.lightbox group=highlight width=20%}
 
 ## Usage during retopology
-
 1. Make a vertex group called `pole_weight`, and __select it in the vertex group listing__.\
-   ![](/site_assets/images/pole_weight_vg.png)
+   ![](/site_assets/images/pole_weight_vg.png){.lightbox group=retopo width=30%}
 2. Set the Topo Marks modifier to be visible in edit mode, but not on cage.\
-   ![](/site_assets/images/topo_marks_modifier_enable_in_editmode.png)
+   ![](/site_assets/images/topo_marks_modifier_enable_in_editmode.png){.lightbox group=retopo width=30%}
 3. In edit mode, turn on solid view, and the Retopology & Vertex Group Weights overlays.\
-   ![](/site_assets/images/editmode_overlays.png)
+   ![](/site_assets/images/editmode_overlays.png){.lightbox group=retopo width=30%}
 4. Put a subdivision modifier __before__ the Topo Marks modifier, and enable it for edit mode.\
    Simple mode and 1 subdiv level is sufficient.\
-   ![](/site_assets/images/subdiv_mod_b4.png)
+   ![](/site_assets/images/subdiv_mod_b4.png){.lightbox group=retopo width=30%}
 5. Set the topo marks Show Poles mode to Cyl, with sufficient cylinder height so that it doesn't disappear behind the Retopology overlay.
 
-Now poles and n-gons/tris are marked in real-time as you retopologize! (Since #-gons become #-poles when subdivided and we added a subdivision modifier, n-gons and tris become marked with a cylinder at the center of the face.)
+Now poles and n-gons/tris are marked in real-time as you retopologize! (#-gons become #-poles when subdivided. We added a subdivision modifier, so n-gons and tris become marked at the center of their face.)
+
+## Implementation
+These nodes are a doozy! The most confusing part the edgeloop detection at the beginning.
+
+How do you detect an edgeloop? Assume a quad-only mesh. The idea is to create a couple mesh lines for each vertex of the mesh, and set the position of the two ends of each mesh line to the index of the vertex's 1st+3rd edge or 2nd+4th edge (the two directions along which an edgeloop can run). Yes, set the _position_ to the _index_. That doesn't make any sense right? But now we can Merge by Distance, and suddenly, we have Mesh Islands representing the edgeloops! After that, we just need to set the positions back to the original vertex positions, and we can transfer the edgeloop (mesh island index) information back onto the original mesh via Sample Nearest.
+
+It's confusing, but hopefully this opens your mind to the power of this Merge by Distance + Mesh Island idea — you can temporarily set points' position to _any_ attribute then Merge By Distance to create groups.
+![](/site_assets/images/topo_marks_nodes.webp){.lightbox}

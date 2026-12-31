@@ -1,0 +1,14 @@
+---
+title: Image/<a href="https://polyhaven.com/hdris">HDRI</a>
+image: /site_assets/images/bliss.png
+categories: Environments
+Fee: '<span class="yellow">Free</span>'
+order: 2
+---
+
+An [HDRI]{.blue} is a 360° panoramic image, useful if you want the camera to rotate around the subject.\
+For example, see many free HDRIs here: [https://polyhaven.com/hdris](https://polyhaven.com/hdris).
+
+You can select any image for me to use as a background, or give a description of what you want and I can find one.
+
+A solid background color or simple gradient is fine too.

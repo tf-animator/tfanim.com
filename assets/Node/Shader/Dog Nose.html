@@ -104,11 +104,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../../../assets/listing.html">
+    <a class="dropdown-item" href="../../../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../extensions/listing.html">
+    <a class="dropdown-item" href="../../../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -189,13 +189,13 @@ ul.task-list li input[type="checkbox"] {
 <section id="inputs" class="level3">
 <h3 class="anchored" data-anchor-id="inputs">Inputs</h3>
 <ul>
-<li>Vector: hook this up to a Texture Coordinate node.</li>
-<li>Wetness: How shiny the nose is overall. Elevated parts dry out faster than the ravines.<br>
+<li><span class="blue">Vector</span>: hook this up to a Texture Coordinate node.</li>
+<li><span class="blue">Wetness</span>: How shiny the nose is overall. Elevated parts dry out faster than the ravines.<br>
 <a href="../../../site_assets/images/nose_wetness.webp" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/nose_wetness.webp" class="img-fluid"></a></li>
-<li>Microbump scale: size of microbump detail.<br>
+<li><span class="blue">Microbump scale</span>: size of microbump detail.<br>
 <a href="../../../site_assets/images/nose_microbump.webp" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/nose_microbump.webp" class="img-fluid"></a></li>
-<li>Microbump strength</li>
-<li>Use SSS: whether to use subsurf or not. Good for pink noses but not black ones.</li>
+<li><span class="blue">Microbump strength</span></li>
+<li><span class="blue">Use SSS</span>: whether to use subsurf or not. Good for pink noses but not black ones.</li>
 </ul>
 </section>
 <section id="implementation" class="level2">
@@ -204,20 +204,18 @@ ul.task-list li input[type="checkbox"] {
 The former approach has edges that look too sharp. The latter has rounder edges but suffers occassional gaps.<br>
 To get the best of both worlds, I compute both and Overlay them.<br>
 <a href="../../../site_assets/images/dog_nose_nodes.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../../../site_assets/images/dog_nose_nodes.webp" class="img-fluid"></a></p>
-</section>
-<section id="areas-for-improvement-for-future-version" class="level2">
-<h2 class="anchored" data-anchor-id="areas-for-improvement-for-future-version">Areas for improvement for future version:</h2>
-<ul>
-<li>Finer control over the of the voronoi bumps’ bevel/profile (using a closure input w/ a float curve node?)</li>
-<li>Finer control over the depth of the divots at the center of each voronoi cell</li>
-<li>Finer control over ravine shinyness individually</li>
-<li>Also add a control for an overall shiny coat of moisture, like a clearcoat</li>
-<li>Support displacement</li>
-<li>Ravines too straight. Add noise to make them waver a little (or better, distort the voronoi’s texture coords)</li>
-<li>SSS needs a lot more tuning (I just slapped it on last minute so pink noses don’t look like <em>total</em> garbage)</li>
-<li>Layering of multiple scales of microbumps with a repeat zone?</li>
-<li>Maybe I can somehow eliminate one of the voronoi noise texture nodes to make it more performant</li>
-</ul>
+<!--
+## Areas for improvement for future version:
+* Finer control over the of the voronoi bumps' bevel/profile (using a closure input w/ a float curve node?)
+* Finer control over the depth of the divots at the center of each voronoi cell
+* Finer control over ravine shinyness individually
+* Also add a control for an overall shiny coat of moisture, like a clearcoat
+* Support displacement
+* Ravines too straight. Add noise to make them waver a little (or better, distort the voronoi's texture coords)
+* SSS needs a lot more tuning (I just slapped it on last minute so pink noses don't look like _total_ garbage)
+* Layering of multiple scales of microbumps with a repeat zone?
+* Maybe I can somehow eliminate one of the voronoi noise texture nodes to make it more performant
+-->
 
 
 </section>

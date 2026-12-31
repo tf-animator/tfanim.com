@@ -1,0 +1,36 @@
+---
+title: 3D Assets
+format:
+  html:
+    page-layout: full
+    grid:
+      #gutter-width: 1.5em
+      #margin-width: 250px
+      #sidebar-width: 250px 
+      body-width: 1200px
+listing:
+    type: grid
+    sort: mtime desc
+    grid-columns: 5
+    image-height: '1'
+    categories: unnumbered
+    fields: [image, title, categories]
+    contents:
+      - "*.qmd"
+      - "!**/*_versions/*.qmd"
+      - "!**/Environment/**/*.qmd"
+    exclude:
+      exclude: true
+    #filter-ui: true # Maybe enable later when there are more assets.
+---
+
+<style>
+img {
+  background-image: repeating-conic-gradient(#222 0% 25%, #333 0% 50%);
+  background-size: 25px 25px;
+  background-attachment: fixed;
+}
+</style>
+
+These are all under a [CC0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain) license.\
+Blender users: add `https://assets.tfanim.com` as a remote asset library to see these directly in your asset browser!

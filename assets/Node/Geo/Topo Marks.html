@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../../styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -104,11 +104,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../../../assets/listing.html">
+    <a class="dropdown-item" href="../../../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../extensions/listing.html">
+    <a class="dropdown-item" href="../../../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -157,9 +157,11 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -183,16 +185,16 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="page-columns page-full"><p> </p><div class="no-row-height column-margin column-container"><span class="nomobile margin-aside"><a href="../../../site_assets/images/topo_marks_nodegroup.webp" class="lightbox" data-gallery="main"><img src="../../../site_assets/images/topo_marks_nodegroup.webp" class="img-fluid"></a></span><span class="margin-aside"><a href="../../../assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp" class="lightbox" data-gallery="main"><img src="../../../assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp" class="img-fluid"></a></span></div></div>
 <div class="nomobile quarto-layout-panel" data-layout="[50,30,-20]">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<p>This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.<br><br>
+<p>Useful to vizualize poles during retopology, or do mesh analysis.<br><br>
 For colors to show, create a color attribute named Color, and select it. Then in Solid view viewport shading options, set Object color to Attribute.<br><br>
-<img src="../../../assets/Node/Geo/Topo Marks_thumbnails/Nodetree/topo-marks.webp" class="img-fluid"></p>
+<a href="../../../site_assets/images/select_Color_attr.png" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/select_Color_attr.png" class="img-fluid"></a></p>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 30.0%;justify-content: flex-start;">
-<p><a href="../../../site_assets/images/select_Color_attr.png" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/select_Color_attr.png" class="img-fluid"></a><br><br>
-<a href="../../../site_assets/images/solid_attr_colors.png" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/solid_attr_colors.png" class="img-fluid"></a></p>
+<div class="quarto-layout-cell" style="flex-basis: 30.0%;justify-content: center;">
+<p><a href="../../../site_assets/images/solid_attr_colors.png" class="lightbox" data-gallery="gal1"><img src="../../../site_assets/images/solid_attr_colors.png" class="img-fluid"></a></p>
 </div>
 <div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 20.0%;justify-content: flex-start;">
 <p>&nbsp;</p>
@@ -200,57 +202,68 @@ For colors to show, create a color attribute named Color, and select it. Then in
 </div>
 </div>
 <div class="nodesktop">
-<p>This nodegroup helps visualize topology. I find it most useful to highlight poles while retopologizing.</p>
+<p>Useful to vizualize poles during retopology, or do mesh analysis.</p>
 </div>
-<section id="pole-mark-modes" class="level3">
-<h3 class="anchored" data-anchor-id="pole-mark-modes"><u>Pole Mark modes</u></h3>
+<section id="pole-mark-modes" class="level2">
+<h2 class="anchored" data-anchor-id="pole-mark-modes">Pole Mark modes</h2>
 <div class="quarto-layout-panel" data-layout="[80,20]">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 80.0%;justify-content: center;">
 <p><img src="../../../site_assets/images/polemark_types.webp" class="img-fluid"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 20.0%;justify-content: flex-start;">
-<p><span style="color:#f99">Red</span> = 3-pole<br>
-<span style="color:#ff9">Yellow</span> = 5-pole<br>
-<span style="color:#9b9">Green</span> = 6-pole<br>
-<span style="color:#777">Black</span> = ≥7pole</p>
+<p><span class="red">Red</span> = 3-pole<br>
+<span class="yellow">Yellow</span> = 5-pole<br>
+<span class="green">Green</span> = 6-pole<br>
+<span class="grey">Black</span> = ≥7pole</p>
 </div>
 </div>
 </div>
 </section>
-<section id="loop-color-modes" class="level3">
-<h3 class="anchored" data-anchor-id="loop-color-modes"><u>Loop Color modes</u></h3>
+<section id="loop-color-modes" class="level2">
+<h2 class="anchored" data-anchor-id="loop-color-modes">Loop Color modes</h2>
 <ul>
-<li>None</li>
-<li>Individual loop</li>
-<li>Random: Gives every faceloop a random color.</li>
-<li>Grouped by length: gives every faceloop a random color, grouped by length. Can give a better idea of how faceloops wrap around the mesh, even just looking from one angle. The most useful mode.</li>
-<li>No poles touched: colors faceloops that never touch a pole. More color == simpler cylinder-like topology.</li>
+<li><span class="blue">Individual loop</span><br>
+<a href="../../../site_assets/images/topo_marks_individual.avif" class="lightbox" data-gallery="loopcol"><img src="../../../site_assets/images/topo_marks_individual.avif" class="img-fluid" style="width:20.0%"></a></li>
+<li><span class="blue">Random</span>: Gives every faceloop a random color. Can give a better idea of how faceloops wrap around the mesh, even just looking from one angle.<br>
+<a href="../../../site_assets/images/topo_marks_random.avif" class="lightbox" data-gallery="loopcol"><img src="../../../site_assets/images/topo_marks_random.avif" class="img-fluid" style="width:20.0%"></a></li>
+<li><span class="blue">Grouped by length</span>: gives every faceloop a random color, but grouped by faceloop length. The most useful mode.<br>
+<a href="../../../site_assets/images/topo_marks_random_grouped.avif" class="lightbox" data-gallery="loopcol"><img src="../../../site_assets/images/topo_marks_random_grouped.avif" class="img-fluid" style="width:20.0%"></a></li>
+<li><span class="blue">No poles touched</span>: colors faceloops that never touch a pole. More color == simpler cylinder-like topology.<br>
+<a href="../../../site_assets/images/topo_marks_notouch.avif" class="lightbox" data-gallery="loopcol"><img src="../../../site_assets/images/topo_marks_notouch.avif" class="img-fluid" style="width:20.0%"></a></li>
 </ul>
 </section>
-<section id="highlight-modes" class="level3">
-<h3 class="anchored" data-anchor-id="highlight-modes"><u>Highlight modes</u></h3>
+<section id="highlight-modes" class="level2">
+<h2 class="anchored" data-anchor-id="highlight-modes">Highlight modes</h2>
+<p>Can be used in combination with a color mode.</p>
 <ul>
-<li>None</li>
-<li>Face area: useful to check face area uniformness.</li>
-<li>Loop length: useful to identify any unintentionally long faceloops, such as a spiral loop running up a limb.</li>
+<li><span class="blue">Face area</span>: useful to check face area uniformness.<br>
+<a href="../../../site_assets/images/topo_marks_facearea.avif" class="lightbox" data-gallery="highlight"><img src="../../../site_assets/images/topo_marks_facearea.avif" class="img-fluid" style="width:20.0%"></a></li>
+<li><span class="blue">Loop length</span>: useful to identify any unintentionally long faceloops, such as a spiral loop running up a limb.<br>
+<a href="../../../site_assets/images/topo_marks_looplength.avif" class="lightbox" data-gallery="highlight"><img src="../../../site_assets/images/topo_marks_looplength.avif" class="img-fluid" style="width:20.0%"></a></li>
 </ul>
 </section>
 <section id="usage-during-retopology" class="level2">
 <h2 class="anchored" data-anchor-id="usage-during-retopology">Usage during retopology</h2>
 <ol type="1">
 <li>Make a vertex group called <code>pole_weight</code>, and <strong>select it in the vertex group listing</strong>.<br>
-<img src="../../../site_assets/images/pole_weight_vg.png" class="img-fluid"></li>
+<a href="../../../site_assets/images/pole_weight_vg.png" class="lightbox" data-gallery="retopo"><img src="../../../site_assets/images/pole_weight_vg.png" class="img-fluid" style="width:30.0%"></a></li>
 <li>Set the Topo Marks modifier to be visible in edit mode, but not on cage.<br>
-<img src="../../../site_assets/images/topo_marks_modifier_enable_in_editmode.png" class="img-fluid"></li>
+<a href="../../../site_assets/images/topo_marks_modifier_enable_in_editmode.png" class="lightbox" data-gallery="retopo"><img src="../../../site_assets/images/topo_marks_modifier_enable_in_editmode.png" class="img-fluid" style="width:30.0%"></a></li>
 <li>In edit mode, turn on solid view, and the Retopology &amp; Vertex Group Weights overlays.<br>
-<img src="../../../site_assets/images/editmode_overlays.png" class="img-fluid"></li>
+<a href="../../../site_assets/images/editmode_overlays.png" class="lightbox" data-gallery="retopo"><img src="../../../site_assets/images/editmode_overlays.png" class="img-fluid" style="width:30.0%"></a></li>
 <li>Put a subdivision modifier <strong>before</strong> the Topo Marks modifier, and enable it for edit mode.<br>
 Simple mode and 1 subdiv level is sufficient.<br>
-<img src="../../../site_assets/images/subdiv_mod_b4.png" class="img-fluid"></li>
+<a href="../../../site_assets/images/subdiv_mod_b4.png" class="lightbox" data-gallery="retopo"><img src="../../../site_assets/images/subdiv_mod_b4.png" class="img-fluid" style="width:30.0%"></a></li>
 <li>Set the topo marks Show Poles mode to Cyl, with sufficient cylinder height so that it doesn’t disappear behind the Retopology overlay.</li>
 </ol>
-<p>Now poles and n-gons/tris are marked in real-time as you retopologize! (Since #-gons become #-poles when subdivided and we added a subdivision modifier, n-gons and tris become marked with a cylinder at the center of the face.)</p>
+<p>Now poles and n-gons/tris are marked in real-time as you retopologize! (#-gons become #-poles when subdivided. We added a subdivision modifier, so n-gons and tris become marked at the center of their face.)</p>
+</section>
+<section id="implementation" class="level2">
+<h2 class="anchored" data-anchor-id="implementation">Implementation</h2>
+<p>These nodes are a doozy! The most confusing part the edgeloop detection at the beginning.</p>
+<p>How do you detect an edgeloop? Assume a quad-only mesh. The idea is to create a couple mesh lines for each vertex of the mesh, and set the position of the two ends of each mesh line to the index of the vertex’s 1st+3rd edge or 2nd+4th edge (the two directions along which an edgeloop can run). Yes, set the <em>position</em> to the <em>index</em>. That doesn’t make any sense right? But now we can Merge by Distance, and suddenly, we have Mesh Islands representing the edgeloops! After that, we just need to set the positions back to the original vertex positions, and we can transfer the edgeloop (mesh island index) information back onto the original mesh via Sample Nearest.</p>
+<p>It’s confusing, but hopefully this opens your mind to the power of this Merge by Distance + Mesh Island idea — you can temporarily set points’ position to <em>any</em> attribute then Merge By Distance to create groups. <a href="../../../site_assets/images/topo_marks_nodes.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="../../../site_assets/images/topo_marks_nodes.webp" class="img-fluid"></a></p>
 
 
 </section>

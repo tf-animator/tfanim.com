@@ -8,12 +8,16 @@ mtime: 2026-11-16
 
 [![](/assets/Node/Geo/Hair Mask_thumbnails/Nodetree/hair-mask.webp)]{.aside}
 
-This improves performance by deleting hairs based on distance to some "mask" empties. This allows you to groom small regions of fur with high density or heavy modifiers in real time, so you can immediately see how it will affect the final look.
+Improves performance by deleting hairs based on distance to some "mask" empties. This allows grooming small regions of fur with high density and heavy modifiers in real time to immediately see how it will affect the final look.
 
 ## Inputs
-* Masks Collection: A collection of sphere empties. Hair will be deleted within a radius of 1m of each empty. Scale an empty to adjust its radius.
-* Invert: Invert the masks, so instead only hair inside the radius of the empties is kept.
+* [Masks Collection]{.blue}: A collection of sphere empties. Hair will be deleted within a radius of 1m of each empty. Scale an empty to adjust its radius.
+* [Invert]{.blue}: Invert the masks, so instead only hair inside the radius of the empties is kept.
 
+<!--
 ## Improvements for a future version:
-* Option for box or spherical masks
-* Camera culling (instead of checking whether hairs fall inside the frustum, maybe would be faster to make a vgroup based on what parts of the _surface mesh_ are inside the frustum. And then Sample UV Surface that vgroup.)
+* Option for box-shaped masks
+* Option for camera culling
+-->
+
+<!-- Examples: GIF of fur appearing in an animated way as if for a cool technical breakdown. And add a GIF of grooming some heavy fur in real time -->

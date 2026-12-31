@@ -101,11 +101,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../../../assets/listing.html">
+    <a class="dropdown-item" href="../../../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../../extensions/listing.html">
+    <a class="dropdown-item" href="../../../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -182,31 +182,28 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside"><img src="../../../assets/Node/Geo/Hair Flatten_thumbnails/Nodetree/hair-flatten.webp" class="img-fluid"></span></div></div>
+<div class="page-columns page-full"><p> </p><div class="no-row-height column-margin column-container"><span class="nomobile margin-aside"><img src="../../../site_assets/images/hair_flatten_nodegroup.webp" class="img-fluid"></span><span class="margin-aside"><img src="../../../assets/Node/Geo/Hair Flatten_thumbnails/Nodetree/hair-flatten.webp" class="img-fluid"></span></div></div>
 <p>Makes hair lay approximately flat along the surface mesh.<br>
 Useful to fake wetness or hair being pressed down, without heavy physics simulation.<br>
 A Restore Curve Segment Length node can be useful after this.</p>
 <p>Flattening hairs is an inexact science, so there are a few inputs to help fudge it into looking as nice as possible.</p>
-<section id="resting-surface" class="level3">
-<h3 class="anchored" data-anchor-id="resting-surface">Resting Surface</h3>
-<p>Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.<br>
-The former is recommended for stability during animation.</p>
-</section>
-<section id="factor" class="level3">
-<h3 class="anchored" data-anchor-id="factor">Factor</h3>
-<p>Mix factor between the hair’s original position and flattened position.</p>
-</section>
-<section id="geoproxiness" class="level3">
-<h3 class="anchored" data-anchor-id="geoproxiness">GeoProxiness</h3>
-<p>This is the amount to which the hairs are shrunkwrap to the surface mesh (after some initial approximate flattening). This has pros and cons.</p>
-<p><span style="color:#9b9">+</span> Gets the hair to lay really flat.<br>
-<span style="color:#f99">-</span> Tips of hairs can jump across gaps and stick to the wrong part of the surface.<br>
-<span style="color:#f99">-</span> Roughly triples the performance cost. <span style="color:#777">(If GeoProxiness == 0, it is skipped to avoid the the performance hit.)</span></p>
-<p>If you’re trying to emulate wetness, in areas like the tip of a tail you want a droopy clump, not sticking to surface. GeoProxiness works against you here. Therefore, you may want to use a vertex group as input to remove GeoProxiness influence in the tip of the tail.</p>
-</section>
-<section id="surface-offset" class="level3">
-<h3 class="anchored" data-anchor-id="surface-offset">Surface Offset</h3>
-<p>Lifts the hairs off the surface mesh a little bit (except for the hair root points). A little bit of helps avoid intersection.</p>
+<section id="inputs" class="level2">
+<h2 class="anchored" data-anchor-id="inputs">Inputs</h2>
+<ul>
+<li><span class="blue">Resting Surface</span>: Check/Uncheck this if using this nodegroup before/after Hair Dynamics, respectively.<br>
+The former is recommended for stability during animation.</li>
+<li><span class="blue">Factor</span>: Mix factor between the hair’s original position and flattened position.</li>
+<li><span class="blue">GeoProxiness</span>: This is the amount to which the hairs are shrunkwrap to the surface mesh (after some initial approximate flattening). This has pros and cons.
+<ul>
+<li><span class="green">+</span> Gets the hair to lay really flat.<br>
+</li>
+<li><span class="red">-</span> Tips of hairs can jump across gaps and stick to the wrong part of the surface.<br>
+</li>
+<li><span class="red">-</span> Roughly triples performance cost. <span class="grey">(If GeoProxiness == 0, it is skipped to avoid the the performance hit.)</span></li>
+<li>If you’re trying to emulate wetness, in areas like the tip of a tail you want a droopy clump, not sticking to surface. GeoProxiness works against you here. Therefore, you may want to use a vertex group as input to remove GeoProxiness influence in the tip of the tail.</li>
+</ul></li>
+<li><span class="blue">Surface Offset</span>: Lifts the hairs off the surface mesh a little bit (except for the hair root points). A little bit helps avoid intersection.</li>
+</ul>
 
 
 </section>

@@ -18,6 +18,8 @@ listing:
     contents:
       - "*.qmd"
       - "!**/*_versions/*.qmd"
+    exclude:
+      exclude: true
     #filter-ui: true # Maybe enable later when there are more assets.
 ---
 

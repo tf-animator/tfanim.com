@@ -1,0 +1,8 @@
+---
+title: Transparent Background
+categories: Environment
+image: '/site_assets/images/alpha.webp'
+Price: '<span class="yellow">Free</span>'
+---
+
+It's see-through! That's about it.

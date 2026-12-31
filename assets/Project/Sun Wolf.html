@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -104,11 +104,11 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../../assets/listing.html">
+    <a class="dropdown-item" href="../../assets/index.html">
  <span class="dropdown-text">Free 3D Assets</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../extensions/listing.html">
+    <a class="dropdown-item" href="../../extensions/index.html">
  <span class="dropdown-text"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon> Extensions</span></a>
   </li>  
         <li>
@@ -157,13 +157,15 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Sun Wolf <a href="TODO.blend"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title="Icon blender from simple-icons Iconify.design set."></iconify-icon></a></h1>
+<h1 class="title">Sun Wolf <a href="../../assets/Project/Sun Wolf.blend"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title=".blend"></iconify-icon></a></h1>
   <div class="quarto-categories">
     <div class="quarto-category">Project Files</div>
   </div>
@@ -183,40 +185,60 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>My first serious piece ever!</p>
-<p><a href="../../site_assets/images/testrender.avif" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../../site_assets/images/testrender.avif" class="img-fluid"></a></p>
-<section id="technical-breakdown" class="level2">
+<p><a href="../../site_assets/images/sunwolf_loop.avif" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../../site_assets/images/sunwolf_loop.avif" class="img-fluid"></a></p>
+<section id="sappy-intro" class="level2">
+<h2 class="anchored" data-anchor-id="sappy-intro">Sappy intro</h2>
+<p>I always wanted to be an animator, but doubt made me pursue biology + programming instead (which I also love, but still). Then I found 3D art, the perfect intersection of all my interests. I absorbed many tutorials over the years and began thinking about it constantly. But I have no art talent, and art isn’t a stable career.</p>
+<p>Then academic funding cuts + A.I. happened, and suddenly science &amp; software aren’t stable either. By now I knew enough 3D to make what I wanted… except the artsy parts like sculpting and texturing. <em>If only I could sculpt my own stuff instead of relying on free models online. I’d be unstoppable…</em> so I gave art a shot.</p>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<p>I bought <a href="https://www.vfxgrace.com/blender-animal-tutorial/">VFXGrace’s animal creation course</a>. And I learned anyone can do art! The most important thing is to carefully study good references and keep turning your piece over, continually identifying what looks bad and why, and compare to reference to help fix it. With this and patience, you literally cannot lose. I was blown away by my first sculpt. My anatomy isn’t perfect but I’m still very proud and have no doubt I could learn to draw now as well. Reference analysis is everything.<br><br>
+I love 3D with all my heart, and with this newfound confidence I’m determined to make it my career one way or another, so expect more from me!</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="../../site_assets/images/sunwolf_sculpt.avif" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../site_assets/images/sunwolf_sculpt.avif" class="img-fluid"></a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="technical-breakdown" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="technical-breakdown">Technical breakdown</h2>
 <section id="fur-color" class="level3">
 <h3 class="anchored" data-anchor-id="fur-color">Fur Color</h3>
-<p>Inspiration for this piece came from experimenting with coloring fur by different attributes to help me groom (see <a href="../../assets/Node/Shader/Groomviz.html">Groomviz</a>). I mapped a rainbow gradient to the hair and it looked so cool, like rays of light. <img src="../../site_assets/images/rainbow_example.webp" class="img-fluid"></p>
-<p>I want to make a realistic wolf, but haven’t finished texturing and I was itching to make an artpiece already! So I figured I could make something stylized using these colors.</p>
+<p>Inspiration for this piece came from experimenting with coloring fur by different attributes to help me groom. I mapped a rainbow gradient to the hair and it looked cool, like rays of light. I want to make a realistic wolf, but haven’t finished texturing and I was itching to make an artpiece already! So I figured I could make something stylized using these colors. <img src="../../site_assets/images/rainbow_example.webp" class="img-fluid"></p>
 </section>
 <section id="fur-styling" class="level3">
 <h3 class="anchored" data-anchor-id="fur-styling">Fur Styling</h3>
-<p>TODO</p>
-<!--The wrist and lower leg fur need work, and I will fix it as I keep working on this wolf character. But the current state was _good enough_ to get this first piece out the door, and that's all that matters.-->
+<p>My general approach is Interpolate -&gt; big Clumps -&gt; small Clumps -&gt; length variation. Then it’s just a matter of doing arithmetic on some vertex groups to adjust each modifier’s intensity on this or that bodypart.<br>
+<a href="../../site_assets/images/sunwolf_fur_nodes.webp" class="lightbox" data-gallery="groom"><img src="../../site_assets/images/sunwolf_fur_nodes.webp" class="img-fluid" style="width:60.0%"></a> <a href="../../site_assets/images/sunwolf_groom_progression.avif" class="lightbox" data-gallery="groom"><img src="../../site_assets/images/sunwolf_groom_progression.avif" class="img-fluid" style="width:39.0%"></a></p>
+<p>Frizz was not done in geonodes but in the shader using vertex displacement. This is a special EEVEE-only trick; under the hood hairs are instances, and only rasterizing renderers can do per-instance displacement. All my hairs are only 3 vertices, but with the Set Spline Resolution node set to 20, this becomes <em>60</em> per hair on GPU. Thus can I get a ridiculous amount of bends in the strands for that nice wooly look, yet without my laptop exploding.<br>
+<a href="../../site_assets/images/sunwolf_nofrizz.avif" class="lightbox" data-gallery="frizz"><img src="../../site_assets/images/sunwolf_nofrizz.avif" class="img-fluid" style="width:49.0%"></a> <a href="../../site_assets/images/sunwolf_frizz.avif" class="lightbox" data-gallery="frizz"><img src="../../site_assets/images/sunwolf_frizz.avif" class="img-fluid" style="width:49.0%"></a><br>
+<a href="../../site_assets/images/sunwolf_frizz_nodes.webp" class="lightbox" data-gallery="frizz"><img src="../../site_assets/images/sunwolf_frizz_nodes.webp" class="img-fluid"></a></p>
+<p>This project opened my eyes to the power of EEVEE for fur. I definitely want to implement other hair modifiers like Curl and Roll as shaders in the future.</p>
 </section>
 <section id="wind" class="level3">
 <h3 class="anchored" data-anchor-id="wind">Wind</h3>
-<div class="quarto-layout-panel" data-layout="[1.5,1]">
+<div class="quarto-layout-panel" data-layout="[1.6,1]">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: flex-start;">
-<p>The wind effect is done using my <a href="../../assets/Node/Geo/Hair Puff.html">Hair Puff</a> nodegroup, using a scrolling wave texture as the mask. I made a 2nd UVmap specifically for the wave texture, so that I could rotate the UVs to control the direction of the ripples to make them radiate out from the vortex in the center.<br>
+<div class="quarto-layout-cell" style="flex-basis: 61.5%;justify-content: flex-start;">
+<p>The wind is done by puffing the hairs using a scrolling wave texture as the mask. I made a 2nd UVmap specifically for this wave texture and rotated the UVs to direct the ripples away from the sun in the center.<br>
 <a href="../../site_assets/images/sunwolf_wind_nodes.webp" class="lightbox" data-gallery="wind"><img src="../../site_assets/images/sunwolf_wind_nodes.webp" class="img-fluid"></a></p>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: center;">
+<div class="quarto-layout-cell" style="flex-basis: 38.5%;justify-content: center;">
 <p><a href="../../site_assets/images/sunwolf_wind.webp" class="lightbox" data-gallery="wind"><img src="../../site_assets/images/sunwolf_wind.webp" class="img-fluid"></a></p>
 </div>
 </div>
 </div>
+<p>Here’s the gist of the hair puff nodegroup:<br>
+<a href="../../site_assets/images/hairpuff_nodes_simple.webp" class="lightbox" data-gallery="wind"><img src="../../site_assets/images/hairpuff_nodes_simple.webp" class="img-fluid"></a></p>
 </section>
 <section id="heat-distortion" class="level3">
 <h3 class="anchored" data-anchor-id="heat-distortion">Heat Distortion</h3>
 <div class="quarto-layout-panel" data-layout="[2.5,1]">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 71.4%;justify-content: flex-start;">
-<p>This is a compositor Displace node with an upwards-scrolling noise texture. I masked the effect to only the hair tips, using an AOV to bring the hair “intercept” value into the compositor. <a href="../../site_assets/images/displacement_flame_nodes.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../../site_assets/images/displacement_flame_nodes.webp" class="img-fluid"></a></p>
+<p>This is a compositor Displace node with an upwards-scrolling noise texture. The effect is masked to only the hair tips. <a href="../../site_assets/images/displacement_flame_nodes.webp" class="lightbox" data-gallery="flame"><img src="../../site_assets/images/displacement_flame_nodes.webp" class="img-fluid"></a></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 28.6%;justify-content: center;">
 <p><a href="../../site_assets/images/sunwolf_heatdistortion.webp" class="lightbox" data-gallery="flame"><img src="../../site_assets/images/sunwolf_heatdistortion.webp" class="img-fluid"></a></p>
@@ -226,7 +248,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-panel" data-layout="[5,1]">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 83.3%;justify-content: flex-start;">
-<p>I had an issue with the Displace node, where the outline of the original location of the fur was still visible. Reducing the pixel filter size to 0 fixes it, but that makes the render too crunchy. Instead, I used the Dilate node to increase the mask slightly and that worked ok.</p>
+<p>I had an issue with the Displace node, where the outline of the original location of the fur was still visible. Reducing the pixel filter size to 0 fixes it, but that makes the render too crunchy. Instead, I used the Dilate node to widen the mask slightly and that worked ok.</p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 16.7%;justify-content: center;">
 <p><a href="../../site_assets/images/displace_outline_problem.webp" class="lightbox" data-gallery="flame"><img src="../../site_assets/images/displace_outline_problem.webp" class="img-fluid"></a></p>
@@ -236,56 +258,92 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="lighting" class="level3">
 <h3 class="anchored" data-anchor-id="lighting">Lighting</h3>
-<p>The frontal light is just the the builtin <code>sunrise.exr</code> HDRI. I didn’t even rotate it.</p>
-<p>The fur is backlit by a single strong white point light. The light has some radius to avoid harsh shadows.<br>
-I wanted nice rimlit/backlit fur, but I also wanted to turn shadows off on the fur b/c it doubles my rendertime :(<br>
-So I explored a few ways to light non-selfshadowing fur:</p>
-<ul>
-<li>First I compared SSS vs.&nbsp;the Translucent BSDF. Translucency had a harsh shadow terminator. SSS has a nicer smooth terminator, easily adjustable with the SSS Scale input. I was expecting SSS to be expensive but surprisingly rendertime was not so different. SSS wins! <a href="../../site_assets/images/sss_vs_translucent_falloff.webp" class="lightbox" data-gallery="sss"><img src="../../site_assets/images/sss_vs_translucent_falloff.webp" class="img-fluid"></a></li>
-<li>Then I compared SSS vs.&nbsp;a Diffuse BSDF + replacing the hair normals with the mesh surface normals. This is a popular trick for stylized fur. Basically it applies the rimlight of the body mesh directly onto the hair. The problem is that often hairs stick out beyond the silhouette of the mesh and should technically be catching the light, but with that approach they won’t. SSS wins again! <a href="../../site_assets/images/sss_vs_diffuse_custom_normals.webp" class="lightbox" data-gallery="sss"><img src="../../site_assets/images/sss_vs_diffuse_custom_normals.webp" class="img-fluid"></a></li>
-</ul>
-<p>In the end, I mixed the SSS and diffuse + custom normals shaders together. The SSS contributes the backlight but looks too flat in the frontal light by itself. <a href="../../site_assets/images/sss_diffuse_mix.webp" class="lightbox" data-gallery="sss"><img src="../../site_assets/images/sss_diffuse_mix.webp" class="img-fluid"></a></p>
+<p>The frontal light is the the built-in <code>sunrise.exr</code> HDRI.<br>
+The fur is backlit by a single strong white point light. The light has radius to avoid harsh shadows. I really wanted to turn the fur’s shadows off because it doubled my rendertime, so I explored ways to light non-selfshadowing fur:</p>
+<div class="quarto-layout-panel" data-layout="[1,1.2]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 45.5%;justify-content: flex-start;">
+<p>I compared Subsurface Scattering (SSS) vs.&nbsp;the Translucent BSDF. Translucency had a harsh shadow terminator. SSS has a nicer terminator, easily adjustable with the SSS’s Scale input. I was expecting SSS to be expensive but surprisingly rendertime/noisiness was not so different. SSS wins!</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 54.6%;justify-content: center;">
+<p><a href="../../site_assets/images/sss_vs_translucent_falloff.webp" class="lightbox" data-gallery="sss"><img src="../../site_assets/images/sss_vs_translucent_falloff.webp" class="img-fluid"></a></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 45.5%;justify-content: flex-start;">
+<p>Then I tried a Diffuse BSDF + replacing the hair normals with the mesh’s surface normals. This is a popular trick for stylized fur. Problem is often hairtips stick out beyond the silhouette of the body and should be catching the light even when the body isn’t. SSS wins again!</p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 54.6%;justify-content: center;">
+<p><a href="../../site_assets/images/sss_vs_diffuse_custom_normals.webp" class="lightbox" data-gallery="sss"><img src="../../site_assets/images/sss_vs_diffuse_custom_normals.webp" class="img-fluid"></a></p>
+</div>
+</div>
+</div>
+<p>In the end, I mixed custom normal diffuse and SSS shaders together. The SSS contributes the backlight but looks too flat in the frontal light by itself. <a href="../../site_assets/images/sss_diffuse_mix.webp" class="lightbox" data-gallery="sss"><img src="../../site_assets/images/sss_diffuse_mix.webp" class="img-fluid"></a></p>
 </section>
 <section id="eyes" class="level3">
 <h3 class="anchored" data-anchor-id="eyes">Eyes</h3>
-<p>The eyes are a textured ball with a transparent cornea around it. Cool trick: make a simple hand-painted texture, extract the X/Y/Z channel (whichever looks coolest), then use that as the bumpmap. Free detail!<br>
-(Left: Base texture. Middle: Z channel. Right: Final result.)<br>
+<p>The eyes are a textured ball with a transparent cornea around it. Cool trick: make a simple hand-painted texture, extract the R/G/B channel (whichever looks coolest), and use that as the bumpmap. Free detail!<br>
+(Left: Base texture. Middle: blue (Z) channel. Right: Final result.)<br>
 <a href="../../site_assets/images/sunwolf_eye_basecolor.webp" class="lightbox" data-gallery="eye"><img src="../../site_assets/images/sunwolf_eye_basecolor.webp" class="img-fluid" style="width:30.0%"></a> <a href="../../site_assets/images/sunwolf_eye_zcolor.webp" class="lightbox" data-gallery="eye"><img src="../../site_assets/images/sunwolf_eye_zcolor.webp" class="img-fluid" style="width:30.0%"></a> <a href="../../site_assets/images/sunwolf_eye_finalcolor.webp" class="lightbox" data-gallery="eye"><img src="../../site_assets/images/sunwolf_eye_finalcolor.webp" class="img-fluid" style="width:30.0%"></a> <img src="../../site_assets/images/sunwolf_iris_shader.webp" class="img-fluid" style="width:50.0%"><br>
 </p>
-<p>The eyes are lit by only a single point light, using light linking. This way I had full control over those two little white dots on the eyes — they’re the two most important pixels in the image! The shape of the cornea mesh is important.<br>
-A little problem I ran into: I had to increase raytracing resolution to 1:1 otherwise the eyes became foggy.</p>
+<p>The eyes are lit by a single point light using light linking. This way I had full control over those two little white dots on the eyes — they’re the two most important pixels in the image! The shape of the cornea mesh is also important.<br>
+Little problem I ran into: I had to increase EEVEE’s raytracing resolution to 1:1 otherwise the eyes became foggy.</p>
 </section>
 <section id="nose" class="level3">
 <h3 class="anchored" data-anchor-id="nose">Nose</h3>
-<p>See my dog nose shader here: <a href="../../assets/Node/Shader/Dog Nose.html">Dog Nose</a>.</p>
+<p>Procedural material using voronoi, more details here: <a href="../../assets/Node/Shader/Dog Nose.html">Dog Nose</a>. This is how it looks up close:<br>
+<a href="../../site_assets/images/sunwolf_nose_closeup.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="../../site_assets/images/sunwolf_nose_closeup.webp" class="img-fluid"></a></p>
 </section>
 <section id="background-particles" class="level3">
 <h3 class="anchored" data-anchor-id="background-particles">Background Particles</h3>
-<p>The particles were made using the Insydium NeXus add-on, inspired by this tutorial: </p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/SLUkMBqGfZg?si=36CshsRiYEJSNdRU" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div><p></p>
-<p>I hate to use paid add-ons because it makes it harder to share, but this addon is just so tasty. I am very conflicted. Anyway, the setup is simple, just an nxEmitter circle emitting outwards, with nxTurbulence and nxRotate modifiers. The particles have the simplest possible emission material.</p>
-<p>How did I make the simulation loop seamlessly? I used a similar trick to how Path of Exile 2 loops flowing materials. Basically I crossfade the vortex to itself a few frames in the past, except the crossfade is masked with noise. Same idea for the heat distortion and wind ripples by the way. </p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/TrHHTQqmAaM?si=qPRYnH-G43lOpPPc&amp;t=54" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div><p></p>
+<p>Particles made using the Insydium NeXus add-on, inspired by the tutorial below. I hate to use paid add-ons because it makes things harder to share, but this one is just so tasty… I am very conflicted. Anyways the setup is an nxEmitter disk emitting outwards, with nxTurbulence and nxRotate modifiers. The particles have the simplest possible emission material. </p><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/SLUkMBqGfZg?si=36CshsRiYEJSNdRU" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div><p></p>
+</section>
+<section id="seamless-looping" class="level3">
+<h3 class="anchored" data-anchor-id="seamless-looping">Seamless looping</h3>
+<div class="quarto-layout-panel" data-layout="[1.5,1]">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: flex-start;">
+<p>I just crossfade the whole animation to itself a 21 frames in the past (which happens to be the period of one wind ripple in the fur). I tried masking the crossfade with noise as shown here so it would be less noticable, but actually a uniform crossfade looked better.<br>
+<a href="../../site_assets/images/sunwolf_crossfade.webp" class="lightbox" data-gallery="fade"><img src="../../site_assets/images/sunwolf_crossfade.webp" class="img-fluid" style="width:100.0%"></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: center;">
+<p><a href="../../site_assets/images/sunwolf_crossfade_nodes.webp" class="lightbox" data-gallery="fade"><img src="../../site_assets/images/sunwolf_crossfade_nodes.webp" class="img-fluid"></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="posing" class="level3">
 <h3 class="anchored" data-anchor-id="posing">Posing</h3>
-<p>The rig is a simple Rigify rig. I spent as little time on it as possible because I’m making a custom rig soon anyway. <span style="color:#777">The hind paws are definitely not supposed to bend like that… but I was too lazy to weightpaint.</span></p>
-<p>Even with Blender 5.2’s improved Hair Dynamics modifier, I still ended up with some intersecting fur. I discovered that puffing the fur where the mesh has strong concave curvature is a fast and effective band-aid. Again see my <a href="../../assets/Node/Geo/Hair Puff.html">Hair Puff</a> nodegroup.</p>
+<p>The rig is a simple Rigify rig with a Corrective Smooth slapped ontop. I spent little time on it because I’m making a custom rig later anyway.<br>
+Even with Blender 5.2’s improved Hair Dynamics modifier, I still ended up with some intersecting fur. I discovered puffing the fur where the mesh has strong concave curvature is a great band-aid.</p>
 </section>
-<section id="compositing" class="level3">
-<h3 class="anchored" data-anchor-id="compositing">Compositing</h3>
-<p>Of course I threw an absolute truckload of bloom on there because everyone knows more bloom more better. The Glare node definitely carries this piece.<br>
-TODO node implementation and before/after img</p>
-<p>TODO color grading</p>
+<section id="color-grading" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="color-grading">Color grading</h3>
+<p>At first I was a hater. “Grading can’t be <em>that</em> important. It’s just pushing some sliders around right? I can’t believe it’s some peoples’ entire job. But fine I guess I’ll learn a little about—wait OH MY GOsh that looks SO much better”<br>
+<a href="../../site_assets/images/sunwolf_ungraded.avif" class="lightbox" data-gallery="grade"><img src="../../site_assets/images/sunwolf_ungraded.avif" class="img-fluid" style="width:40.0%"></a> <a href="../../site_assets/images/sunwolf_graded.avif" class="lightbox" data-gallery="grade"><img src="../../site_assets/images/sunwolf_graded.avif" class="img-fluid" style="width:40.0%"></a><br>
+That was the improvement from a single Color Balance node!</p>
+<p>Then I switched to the ACES2.0 view transform and added more nodes….<br>
+<a href="../../site_assets/images/sunwolf_grading_nodes.webp" class="lightbox" data-gallery="grade"><img src="../../site_assets/images/sunwolf_grading_nodes.webp" class="img-fluid"></a> <a href="../../site_assets/images/sunwolf_standard_linear.avif" class="lightbox" data-gallery="grade"><img src="../../site_assets/images/sunwolf_standard_linear.avif" class="img-fluid" style="width:49.0%"></a> <a href="../../site_assets/images/sunwolf_aces_log.avif" class="lightbox" data-gallery="grade"><img src="../../site_assets/images/sunwolf_aces_log.avif" class="img-fluid" style="width:49.0%"></a></p>
+<div class="page-columns page-full"><p> The particles are greatly improved, but honestly I prefer the fur on the left. View transforms like ACES compress highlights so bright values don’t clip, to retain detail in bright areas. However, this guy is in front of the <em>sun</em>, the backlit fur <em>should</em> be clipping! IMO, left looks closer to what you would see with your own eyes, whereas right has that Hollywood “look”. Maybe I have bad taste but I think I’ll grade inside the Standard view transform next time.</p><div class="no-row-height column-margin column-container"><span class="margin-aside">Example of backlit fur clipping to pure white: <a href="../../site_assets/images/backlit-furry-cat-facing-camera-600w-2308265585.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-28" title="This cat is plotting your demise."><img src="../../site_assets/images/backlit-furry-cat-facing-camera-600w-2308265585.webp" class="img-fluid" alt="This cat is plotting your demise."></a></span></div></div>
+</section>
+<section id="glare" class="level3">
+<h3 class="anchored" data-anchor-id="glare">Glare</h3>
+<p>Of course I threw a ton of Bloom on there because everyone knows more bloom = more better. Then Ghosts were critical to make the center look like the sun. Finally, the particles get red-tinted Sun Beams which I think look fabulous. The Glare node absolutely carries the piece.<br>
+<a href="../../site_assets/images/sunwolf_glare_nodes.webp" class="lightbox" data-gallery="glare"><img src="../../site_assets/images/sunwolf_glare_nodes.webp" class="img-fluid" style="width:40.0%"></a> <a href="../../site_assets/images/sunwolf_glare_progression.avif" class="lightbox" data-gallery="glare"><img src="../../site_assets/images/sunwolf_glare_progression.avif" class="img-fluid" style="width:59.0%"></a></p>
+<p>Also turns out exporting images with glare is not straightforward. I made a nodegroup for this: <a href="../../assets/Node/Compositor/Glare Export.html">Glare Export</a></p>
 </section>
 <section id="rendering-and-optimization" class="level3">
 <h3 class="anchored" data-anchor-id="rendering-and-optimization">Rendering and Optimization</h3>
-<p>Rendered with EEVEE. This is necessary because I’m on a laptop, and hitting render and immediately seeing how the final thing looks is very important to my speed and morale. I was able to get my rendertime under 2s/frame on my M1 MacBook Pro.</p>
-<p>How do you balance the pixel filter, resolution, sample count, and denoising to get the best quality renders in least time? I don’t know. I did a bunch of random tests and found simply rendering at higher resolution got the best quality fastest. I wish I knew some books to read about rendering optmization. <a href="../../site_assets/images/sunwolf_supersampling_test.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="../../site_assets/images/sunwolf_supersampling_test.webp" class="img-fluid"></a></p>
+<p>Rendered with EEVEE. This is necessary because I’m on a laptop, and hitting render and immediately seeing how the final thing looks is very important to my speed and morale. On my M1 MacBook Pro I got my rendertime to &lt;8s/frame at 4k resolution (&lt;3s without the frizz shader).</p>
+<p>I don’t know much rendering theory, I just did random tests adjusting resolution, sample count, and pixel filter size until I got best quality in least time. I kept the pixel filter small (1px) and didn’t use denoising because those smoothed away nose and eye detail — I could’ve used a mask or separate layers for that but the extra work+rendertime was not worth it to me.</p>
+<p>To optimize filesize, I rendered to <code>.png</code> then used <code>avifenc sunwolf{01..21}.png sunwolf.avif</code> to convert it to animated <code>.avif</code> which is the best image format for web AFAIK. I fiddled with settings for hours and finally managed to get pretty decent quality in 5.5MB.</p>
 </section>
 </section>
-<section id="conclusion" class="level2">
+<section id="conclusion" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>Overall I’m happy with it. It’s good enough for a first portfolio piece and I was able to finish in a reasonable amount of time. It was also an excuse to learn about fundamentals I was missing (lighting and compositing).<br>
-On to the next!</p>
+<div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside"><img src="../../site_assets/images/dog_of_optimism.webp" class="img-fluid"></span></div></div>
+<p>The project file is CC0 license if you want it: <a href="../../assets/Project/Sun Wolf.blend"><iconify-icon role="img" inline="" icon="simple-icons:blender" aria-label="Icon blender from simple-icons Iconify.design set." title=".blend"></iconify-icon></a>. There are no big textures so the whole thing is only 5MB! The Insydium NeXus addon is required to animate the particles, but I baked them at a frame so you can at least render stills. Just open and press F12.</p>
+<p>Thank you for reading. I hope this made you feel something or learn something. Onto the next!</p>
 
 
 </section>

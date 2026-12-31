@@ -1,0 +1,8 @@
+---
+title: Any Image Background
+categories: Environment
+image: '/site_assets/images/any_image.webp'
+Price: '<span class="yellow">Free</span>'
+---
+
+You can provide me an image to use, or provide a description and I can find one.

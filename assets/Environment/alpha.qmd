@@ -1,0 +1,29 @@
+---
+title: Transparent Background
+categories: Environment
+image: '/site_assets/images/alpha.webp'
+v: v1
+mtime: 2026-11-25
+Blender Ver.: 3.5+
+Changes: 'Initial release:<br>Basemesh, UVMap, fur, Rigify rig.<br>No oral cavity.'
+listing:
+  id: vs
+  type: table
+  sort-ui: false
+  filter-ui: false
+  fields: [v, title, Blender Ver., Changes, mtime]
+  contents:
+    - Wolf Basemesh_versions/*.qmd
+    - ./Wolf Basemesh.qmd
+  field-display-names:
+    v: ' '
+    title: 'Links'
+    mtime: 'Modified'
+  exclude: true
+---
+
+This is my first model! It is modeled to the proportions of a red wolf, which are slightly smaller and lankier.
+
+### Other versions
+:::{#vs}
+:::

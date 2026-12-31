@@ -13,6 +13,7 @@ The advantage of accellerometer-based devices like gloves over optical devices l
 Demo below (the GIF is at 10FPS which doesn't do it justice, in reality it's a smooth 60FPS).
 ![](/site_assets/images/leap2.webp)
 
+<!--
 ### TODO
 
 * Can't bundle/redistrib the Leap SDK so I have to make an auto-downloader that grabs the SDK from their site. Has to work for Mac/Linux/Windows (pain)
@@ -22,3 +23,4 @@ Demo below (the GIF is at 10FPS which doesn't do it justice, in reality it's a s
   * Make it toggleable so that the user doesn't accidentlally possess bones when hovering over them
   * Also make it so that you have to hold-hover over a bone for some interval before possession happens
   * Also make it so that only the "tippiest" bone of each finger is able to possess, before the lower knuckles are allowed to possess.
+-->

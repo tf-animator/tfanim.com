@@ -1,0 +1,9 @@
+---
+title: Sun Vortex
+categories: Environments
+Fee: '<span class="yellow">+$30</span>'
+---
+
+![](/site_assets/images/sun_vortex.avif)
+
+<!--Blender users: animating this is only possible with the Insydium Nexus Blender add-on. However, I have baked the pointcloud at a frame so you can use it for still renders even without the add-on.-->
